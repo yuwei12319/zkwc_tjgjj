@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushSystemlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushSystemlistTmp">
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+        <result column="SYSTEM_NAME" jdbcType="VARCHAR" property="systemName"/>
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode"/>
+        <result column="SYSTEM_PARENT_NAME" jdbcType="VARCHAR" property="systemParentName"/>
+        <result column="SYSTEM_PARENT_CODE" jdbcType="VARCHAR" property="systemParentCode"/>
+        <result column="DEPARTMENT" jdbcType="VARCHAR" property="department"/>
+        <result column="SYSTEM_GROUP_NAME" jdbcType="VARCHAR" property="systemGroupName"/>
+        <result column="SYSTEM_OFFICE_NAME" jdbcType="VARCHAR" property="systemOfficeName"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushSystemlistTmp">
+        insert into t_push_systemlist_tmp (SYSTEM_ID, SYSTEM_NAME, SYSTEM_CODE,
+                                           SYSTEM_PARENT_NAME, SYSTEM_PARENT_CODE, DEPARTMENT,
+                                           SYSTEM_GROUP_NAME, SYSTEM_OFFICE_NAME, VERSION_ID)
+        values (#{systemId,jdbcType=VARCHAR}, #{systemName,jdbcType=VARCHAR}, #{systemCode,jdbcType=VARCHAR},
+                #{systemParentName,jdbcType=VARCHAR}, #{systemParentCode,jdbcType=VARCHAR},
+                #{department,jdbcType=VARCHAR},
+                #{systemGroupName,jdbcType=VARCHAR}, #{systemOfficeName,jdbcType=VARCHAR},
+                #{versionId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushSystemlistTmp">
+        insert into t_push_systemlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+            <if test="systemName != null">
+                SYSTEM_NAME,
+            </if>
+            <if test="systemCode != null">
+                SYSTEM_CODE,
+            </if>
+            <if test="systemParentName != null">
+                SYSTEM_PARENT_NAME,
+            </if>
+            <if test="systemParentCode != null">
+                SYSTEM_PARENT_CODE,
+            </if>
+            <if test="department != null">
+                DEPARTMENT,
+            </if>
+            <if test="systemGroupName != null">
+                SYSTEM_GROUP_NAME,
+            </if>
+            <if test="systemOfficeName != null">
+                SYSTEM_OFFICE_NAME,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+            <if test="systemName != null">
+                #{systemName,jdbcType=VARCHAR},
+            </if>
+            <if test="systemCode != null">
+                #{systemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="systemParentName != null">
+                #{systemParentName,jdbcType=VARCHAR},
+            </if>
+            <if test="systemParentCode != null">
+                #{systemParentCode,jdbcType=VARCHAR},
+            </if>
+            <if test="department != null">
+                #{department,jdbcType=VARCHAR},
+            </if>
+            <if test="systemGroupName != null">
+                #{systemGroupName,jdbcType=VARCHAR},
+            </if>
+            <if test="systemOfficeName != null">
+                #{systemOfficeName,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_systemlist_tmp (SYSTEM_ID, SYSTEM_NAME, SYSTEM_CODE,
+        SYSTEM_PARENT_NAME, SYSTEM_PARENT_CODE, DEPARTMENT,
+        SYSTEM_GROUP_NAME, SYSTEM_OFFICE_NAME, VERSION_ID
+        )
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (
+            #{item.systemId,jdbcType=VARCHAR},
+            #{item.systemName,jdbcType=VARCHAR},
+            #{item.systemCode,jdbcType=VARCHAR},
+            #{item.systemParentName,jdbcType=VARCHAR},
+            #{item.systemParentCode,jdbcType=VARCHAR},
+            #{item.department,jdbcType=VARCHAR},
+            #{item.systemGroupName,jdbcType=VARCHAR},
+            #{item.systemOfficeName,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete
+        from t_push_systemlist_tmp
+        where VERSION_ID = #{versionId}
+    </delete>
+
+    <select id="selectListBySystemCode" resultType="com.zhhr.entity.TPushSystemlistTmp">
+        select SYSTEM_ID as systemId,
+               SYSTEM_NAME as systemName,
+               SYSTEM_CODE as systemCode,
+               SYSTEM_PARENT_NAME as systemParentName,
+               SYSTEM_PARENT_CODE as systemParentCode,
+               DEPARTMENT as department,
+               SYSTEM_GROUP_NAME as systemGroupName,
+               SYSTEM_OFFICE_NAME as systemOfficeName,
+               VERSION_ID as versionId
+        from t_push_systemlist_tmp where SYSTEM_CODE = #{systemCode}
+    </select>
+
+    <select id="selectBySystemId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            SYSTEM_ID, SYSTEM_NAME, SYSTEM_CODE,
+            SYSTEM_PARENT_NAME, SYSTEM_PARENT_CODE, DEPARTMENT,
+            SYSTEM_GROUP_NAME, SYSTEM_OFFICE_NAME, VERSION_ID
+        from t_push_systemlist_tmp
+        where SYSTEM_ID = #{systemId,jdbcType=VARCHAR}
+    </select>
+
+
+    <select id="selectSystemAll" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            SYSTEM_ID, SYSTEM_NAME, SYSTEM_CODE,
+            SYSTEM_PARENT_NAME, SYSTEM_PARENT_CODE, DEPARTMENT,
+            SYSTEM_GROUP_NAME, SYSTEM_OFFICE_NAME, VERSION_ID
+        from t_push_systemlist_tmp
+    </select>
+
+</mapper>

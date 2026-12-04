@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DictionaryMapper">
+	<resultMap id="BaseResultMap" type="com.zhhr.entity.Dictionary">
+		<id column="ID" jdbcType="VARCHAR" property="id" />
+		<result column="NAME" jdbcType="VARCHAR" property="name" />
+		<result column="CODE" jdbcType="VARCHAR" property="code" />
+		<result column="VALUE" jdbcType="VARCHAR" property="value" />
+		<result column="TYPE" jdbcType="VARCHAR" property="type" />
+		<result column="PARENT_ID" jdbcType="VARCHAR" property="parentId" />
+		<result column="ENABLED_FLAG" jdbcType="CHAR" property="enabledFlag" />
+		<result column="START_DATE_ACTIVE" jdbcType="TIMESTAMP"
+			property="startDateActive" />
+		<result column="END_DATE_ACTIVE" jdbcType="TIMESTAMP" property="endDateActive" />
+		<result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+		<result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+		<result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+		<result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP"
+			property="lastUpdateDate" />
+		<result column="SEQ" jdbcType="INTEGER" property="seq" />
+		<result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+		<result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+		<result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+		<result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+		<result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+		<result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, NAME, CODE, VALUE, TYPE, PARENT_ID, ENABLED_FLAG,
+		START_DATE_ACTIVE,
+		END_DATE_ACTIVE,
+		CREATED_BY, CREATION_DATE,
+		LAST_UPDATED_BY, LAST_UPDATE_DATE, SEQ, DESCRIPTION,
+		ATTRIBUTE1,
+		ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5
+  </sql>
+	<select id="selectByPrimaryKey" parameterType="java.lang.String"
+		resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_dictionary
+		where ID = #{id,jdbcType=VARCHAR}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+		delete from
+		hd_dictionary
+		where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+	<insert id="insert" parameterType="com.zhhr.entity.Dictionary">
+		insert into hd_dictionary (ID,
+		NAME, CODE,
+		VALUE, TYPE, PARENT_ID,
+		ENABLED_FLAG, START_DATE_ACTIVE,
+		END_DATE_ACTIVE,
+		CREATED_BY, CREATION_DATE, LAST_UPDATED_BY,
+		LAST_UPDATE_DATE, SEQ, DESCRIPTION,
+		ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3,
+		ATTRIBUTE4, ATTRIBUTE5)
+		values (#{id,jdbcType=VARCHAR},
+		#{name,jdbcType=VARCHAR},
+		#{code,jdbcType=VARCHAR},
+		#{value,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR},
+		#{parentId,jdbcType=VARCHAR},
+		#{enabledFlag,jdbcType=CHAR},
+		#{startDateActive,jdbcType=TIMESTAMP},
+		#{endDateActive,jdbcType=TIMESTAMP},
+		#{createdBy,jdbcType=VARCHAR},
+		#{creationDate,jdbcType=TIMESTAMP},
+		#{lastUpdatedBy,jdbcType=VARCHAR},
+		#{lastUpdateDate,jdbcType=TIMESTAMP}, #{seq,jdbcType=INTEGER},
+		#{description,jdbcType=VARCHAR},
+		#{attribute1,jdbcType=VARCHAR},
+		#{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR},
+		#{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR})
+	</insert>
+	<insert id="insertSelective" parameterType="com.zhhr.entity.Dictionary">
+		insert into hd_dictionary
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+      </if>
+			<if test="name != null">
+				NAME,
+      </if>
+			<if test="code != null">
+				CODE,
+      </if>
+			<if test="value != null">
+				VALUE,
+      </if>
+			<if test="type != null">
+				TYPE,
+      </if>
+			<if test="parentId != null">
+				PARENT_ID,
+      </if>
+			<if test="enabledFlag != null">
+				ENABLED_FLAG,
+      </if>
+			<if test="startDateActive != null">
+				START_DATE_ACTIVE,
+      </if>
+			<if test="endDateActive != null">
+				END_DATE_ACTIVE,
+      </if>
+			<if test="createdBy != null">
+				CREATED_BY,
+      </if>
+			<if test="creationDate != null">
+				CREATION_DATE,
+      </if>
+			<if test="lastUpdatedBy != null">
+				LAST_UPDATED_BY,
+      </if>
+			<if test="lastUpdateDate != null">
+				LAST_UPDATE_DATE,
+      </if>
+			<if test="seq != null">
+				SEQ,
+      </if>
+			<if test="description != null">
+				DESCRIPTION,
+      </if>
+			<if test="attribute1 != null">
+				ATTRIBUTE1,
+      </if>
+			<if test="attribute2 != null">
+				ATTRIBUTE2,
+      </if>
+			<if test="attribute3 != null">
+				ATTRIBUTE3,
+      </if>
+			<if test="attribute4 != null">
+				ATTRIBUTE4,
+      </if>
+			<if test="attribute5 != null">
+				ATTRIBUTE5,
+      </if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=VARCHAR},
+      </if>
+			<if test="name != null">
+				#{name,jdbcType=VARCHAR},
+      </if>
+			<if test="code != null">
+				#{code,jdbcType=VARCHAR},
+      </if>
+			<if test="value != null">
+				#{value,jdbcType=VARCHAR},
+      </if>
+			<if test="type != null">
+				#{type,jdbcType=VARCHAR},
+      </if>
+			<if test="parentId != null">
+				#{parentId,jdbcType=VARCHAR},
+      </if>
+			<if test="enabledFlag != null">
+				#{enabledFlag,jdbcType=CHAR},
+      </if>
+			<if test="startDateActive != null">
+				#{startDateActive,jdbcType=TIMESTAMP},
+      </if>
+			<if test="endDateActive != null">
+				#{endDateActive,jdbcType=TIMESTAMP},
+      </if>
+			<if test="createdBy != null">
+				#{createdBy,jdbcType=VARCHAR},
+      </if>
+			<if test="creationDate != null">
+				#{creationDate,jdbcType=TIMESTAMP},
+      </if>
+			<if test="lastUpdatedBy != null">
+				#{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+			<if test="lastUpdateDate != null">
+				#{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+			<if test="seq != null">
+				#{seq,jdbcType=INTEGER},
+      </if>
+			<if test="description != null">
+				#{description,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute1 != null">
+				#{attribute1,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute2 != null">
+				#{attribute2,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute3 != null">
+				#{attribute3,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute4 != null">
+				#{attribute4,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute5 != null">
+				#{attribute5,jdbcType=VARCHAR},
+      </if>
+		</trim>
+	</insert>
+	<update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Dictionary">
+		update hd_dictionary
+		<set>
+			<if test="name != null">
+				NAME = #{name,jdbcType=VARCHAR},
+      </if>
+			<if test="code != null">
+				CODE = #{code,jdbcType=VARCHAR},
+      </if>
+			<if test="value != null">
+				VALUE = #{value,jdbcType=VARCHAR},
+      </if>
+			<if test="type != null">
+				TYPE = #{type,jdbcType=VARCHAR},
+      </if>
+			<if test="parentId != null">
+				PARENT_ID = #{parentId,jdbcType=VARCHAR},
+      </if>
+			<if test="enabledFlag != null">
+				ENABLED_FLAG = #{enabledFlag,jdbcType=CHAR},
+      </if>
+			<if test="startDateActive != null">
+				START_DATE_ACTIVE =
+				#{startDateActive,jdbcType=TIMESTAMP},
+      </if>
+			<if test="endDateActive != null">
+				END_DATE_ACTIVE = #{endDateActive,jdbcType=TIMESTAMP},
+			</if>
+			<if test="createdBy != null">
+				CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+			<if test="creationDate != null">
+				CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+			<if test="lastUpdatedBy != null">
+				LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+			<if test="lastUpdateDate != null">
+				LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+			</if>
+			<if test="seq != null">
+				SEQ = #{seq,jdbcType=INTEGER},
+      </if>
+			<if test="description != null">
+				DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute1 != null">
+				ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute2 != null">
+				ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute3 != null">
+				ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute4 != null">
+				ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+			<if test="attribute5 != null">
+				ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+		</set>
+		where ID = #{id,jdbcType=VARCHAR}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Dictionary">
+		update
+		hd_dictionary
+		set NAME = #{name,jdbcType=VARCHAR},
+		CODE =
+		#{code,jdbcType=VARCHAR},
+		VALUE = #{value,jdbcType=VARCHAR},
+		TYPE =
+		#{type,jdbcType=VARCHAR},
+		PARENT_ID = #{parentId,jdbcType=VARCHAR},
+		ENABLED_FLAG = #{enabledFlag,jdbcType=CHAR},
+		START_DATE_ACTIVE =
+		#{startDateActive,jdbcType=TIMESTAMP},
+		END_DATE_ACTIVE =
+		#{endDateActive,jdbcType=TIMESTAMP},
+		CREATED_BY =
+		#{createdBy,jdbcType=VARCHAR},
+		CREATION_DATE =
+		#{creationDate,jdbcType=TIMESTAMP},
+		LAST_UPDATED_BY =
+		#{lastUpdatedBy,jdbcType=VARCHAR},
+		LAST_UPDATE_DATE =
+		#{lastUpdateDate,jdbcType=TIMESTAMP},
+		SEQ = #{seq,jdbcType=INTEGER},
+		DESCRIPTION = #{description,jdbcType=VARCHAR},
+		ATTRIBUTE1 =
+		#{attribute1,jdbcType=VARCHAR},
+		ATTRIBUTE2 =
+		#{attribute2,jdbcType=VARCHAR},
+		ATTRIBUTE3 =
+		#{attribute3,jdbcType=VARCHAR},
+		ATTRIBUTE4 =
+		#{attribute4,jdbcType=VARCHAR},
+		ATTRIBUTE5 =
+		#{attribute5,jdbcType=VARCHAR}
+		where ID = #{id,jdbcType=VARCHAR}
+	</update>
+	<!-- 分页查询主节点数据 -->
+	<select id="getParentPage" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_dictionary where parent_id = '-1'
+		<if test="search !=null and !search.isEmpty() ">
+			and (Upper(seq) like CONCAT('%',#{search},'%')
+			or Upper(name) like
+			CONCAT('%',#{search},'%')
+			or Upper(code) like CONCAT('%',#{search},'%')
+			or
+			Upper(value) like CONCAT('%',#{search},'%')
+			or Upper(description) like
+			CONCAT('%',#{search},'%'))
+      </if>
+		order by seq asc
+	</select>
+	<!-- 主节点code的数码，判断是否唯一 -->
+	<select id="getParentCodeNum" resultType="java.lang.Integer">
+		select count(1)
+		from
+		hd_dictionary where parent_id='-1'
+		and code=#{code}
+  </select>
+	<!-- 主节点name的数码，判断是否唯一 -->
+	<select id="getParentValueNum" resultType="java.lang.Integer">
+		select count(1)
+		from
+		hd_dictionary where parent_id='-1'
+		and NAME=#{name}
+  </select>
+
+	<!-- 删除及批量删除 -->
+	<delete id="deleteDictByPrimaryKey" parameterType="java.lang.String">
+		delete from hd_dictionary where id in
+		<foreach collection="array" item="id" open="(" separator=","
+			close=")">
+			#{id}
+	 </foreach>
+	</delete>
+
+	<!-- 查询子节点字典参数 -->
+	<select id="getPageByParentId" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_dictionary where parent_id = #{parentId}
+		order by seq asc
+	</select>
+
+	<!-- 根据parentId和关键字查询 -->
+	<select id="getByParentIdSearch" resultMap="BaseResultMap">
+		select <include refid="Base_Column_List" />
+		from hd_dictionary where parent_id = #{parentId}
+		<if test="search !=null and !search.isEmpty() ">
+			and (name like CONCAT('%',#{search},'%')
+			or code like CONCAT('%',#{search},'%')
+			or value like CONCAT('%',#{search},'%')
+			or description like CONCAT('%',#{search},'%'))
+		</if>
+		order by seq asc
+	</select>
+	<!-- 子节点value的数码，判断是否唯一 -->
+	<select id="getValueNum" resultType="java.lang.Integer">
+		select count(1)
+		from
+		hd_dictionary where parent_id=#{parentId}
+		and value=#{value}
+  	</select>
+	<!-- 主节点code的数码，判断是否唯一 -->
+	<select id="getCodeNum" resultType="java.lang.Integer">
+		select count(1)
+		from
+		hd_dictionary where parent_id=#{parentId}
+		and code=#{code}
+  	</select>
+  	
+  	<!-- 根据父id删除子节点数据 -->
+	<delete id="deleteByParentId" parameterType="java.lang.String">
+		delete from hd_dictionary where parent_id=#{parentId}
+	</delete>
+	
+	<!-- 根据父节点code查询子节点数据 -->
+	<select id="getdictByParentValue" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_dictionary where parent_id = (
+		select id from hd_dictionary where code=#{code} and parent_id='-1')
+		and ENABLED_FLAG='0' order by seq asc
+	</select>
+	
+	<!-- 获取父节点所有code -->
+	<select id="getParentCodes" resultType="java.lang.String">
+		select code from hd_dictionary where parent_id ='-1'
+	</select>
+	
+	<!-- 主节点name的数码，判断是否唯一 -->
+	<select id="getNameNum" resultType="java.lang.Integer">
+		select count(1)
+		from
+		hd_dictionary where parent_id=#{parentId}
+		and name=#{name}
+  	</select>
+  	
+  	<!-- 通过CODE获取VALUE -->
+	<select id="getDictByCode" resultMap="BaseResultMap" parameterType="java.lang.String">
+		select 
+		<include refid="Base_Column_List" />
+		from
+		hd_dictionary where code = #{code}
+  	</select>
+  	
+  	<!-- 获取父节点所有code -->
+	<select id="getDictByCodeAndParentID" resultMap="BaseResultMap">
+		select 
+		<include refid="Base_Column_List" />
+		from
+		hd_dictionary where code = #{code} and parent_id = #{parentId}
+	</select>
+	<!-- seq max parent -->
+		<select id="getSeqNum" resultType="java.lang.Integer">
+		select max(SEQ)
+		from
+		hd_dictionary where parent_id='-1'
+  	</select>
+  	
+  		<!-- 查询子节点字典参数 -->
+	<select id="getEnabledPageByParentId" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_dictionary where ENABLED_FLAG='0' and  parent_id = #{parentId}
+		order by seq asc
+	</select>
+	<!-- 通过NAME获取Dictionary -->
+	<select id="getDictByName" resultMap="BaseResultMap" parameterType="java.lang.String">
+		select
+		<include refid="Base_Column_List" />
+		from
+		hd_dictionary where name = #{name}
+	</select>
+
+	<select id="getDictByNameAndParentID" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from
+		hd_dictionary where name = #{name} and parent_id = #{parentId}
+	</select>
+</mapper>

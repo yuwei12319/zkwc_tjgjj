@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ComparTableInfoMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ComparTableInfo">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="SOURCE_TABLE_OWNER" jdbcType="VARCHAR" property="sourceTableOwner" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+    <result column="DATA_LENGTH" jdbcType="INTEGER" property="dataLength" />
+    <result column="TARGET_COLUMN_NAME" jdbcType="VARCHAR" property="targetColumnName" />
+    <result column="TARGET_DATA_TYPE" jdbcType="VARCHAR" property="targetDataType" />
+    <result column="TARGET_DATA_LENGTH" jdbcType="INTEGER" property="targetDataLength" />
+    <result column="PK_FLAG" jdbcType="CHAR" property="pkFlag" />
+    <result column="UNIQUE_INDEX_FLAG" jdbcType="CHAR" property="uniqueIndexFlag" />
+    <result column="NULLABLE" jdbcType="CHAR" property="nullable" />
+    <result column="UNIQUE_KEY" jdbcType="CHAR" property="uniqueKey" />
+    <result column="SOURCE_COUNT" jdbcType="BIGINT" property="sourceCount" />
+    <result column="TARGET_COUNT" jdbcType="BIGINT" property="targetCount" />
+    <result column="STORE_SIZE" jdbcType="BIGINT" property="storeSize" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="MAIN_SUB_KEY" jdbcType="CHAR" property="mainSubKey" />
+    <result column="IDENTITY_INSERT_KEY" jdbcType="CHAR" property="identityInsertKey" />
+    <result column="PARTITION_TABLE" jdbcType="CHAR" property="partitionTable" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="TABLESPACE" jdbcType="VARCHAR" property="tablespace" />
+    <result column="LAST_ANALYZED" jdbcType="TIMESTAMP" property="lastAnalyzed" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, TASK_ID, SOURCE_TABLE_OWNER, TARGET_TABLE_OWNER, TABLE_NAME, TARGET_TABLE_NAME, 
+    COLUMN_NAME, DATA_TYPE, DATA_LENGTH, TARGET_COLUMN_NAME, TARGET_DATA_TYPE, TARGET_DATA_LENGTH, 
+    PK_FLAG, UNIQUE_INDEX_FLAG, NULLABLE, UNIQUE_KEY, SOURCE_COUNT, TARGET_COUNT, STORE_SIZE, 
+    START_DATE, END_DATE, STATUS, MAIN_SUB_KEY, IDENTITY_INSERT_KEY, PARTITION_TABLE, 
+    RETMESSAGE, TABLESPACE, LAST_ANALYZED, DESCRIPTION, LAST_UPDATE_DATE, LAST_UPDATED_BY, 
+    CREATION_DATE, CREATED_BY, ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, 
+    ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_compare_table_info
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_compare_table_info
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.ComparTableInfo">
+    insert into hd_compare_table_info (ID, TASK_ID, SOURCE_TABLE_OWNER, 
+      TARGET_TABLE_OWNER, TABLE_NAME, TARGET_TABLE_NAME, 
+      COLUMN_NAME, DATA_TYPE, DATA_LENGTH, 
+      TARGET_COLUMN_NAME, TARGET_DATA_TYPE, TARGET_DATA_LENGTH, 
+      PK_FLAG, UNIQUE_INDEX_FLAG, NULLABLE, 
+      UNIQUE_KEY, SOURCE_COUNT, TARGET_COUNT, 
+      STORE_SIZE, START_DATE, END_DATE, 
+      STATUS, MAIN_SUB_KEY, IDENTITY_INSERT_KEY, 
+      PARTITION_TABLE, RETMESSAGE, TABLESPACE, 
+      LAST_ANALYZED, DESCRIPTION, LAST_UPDATE_DATE, 
+      LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, 
+      ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, 
+      ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, 
+      ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, 
+      ATTRIBUTE10)
+    values (#{id,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, #{sourceTableOwner,jdbcType=VARCHAR}, 
+      #{targetTableOwner,jdbcType=VARCHAR}, #{tableName,jdbcType=VARCHAR}, #{targetTableName,jdbcType=VARCHAR}, 
+      #{columnName,jdbcType=VARCHAR}, #{dataType,jdbcType=VARCHAR}, #{dataLength,jdbcType=INTEGER}, 
+      #{targetColumnName,jdbcType=VARCHAR}, #{targetDataType,jdbcType=VARCHAR}, #{targetDataLength,jdbcType=INTEGER}, 
+      #{pkFlag,jdbcType=CHAR}, #{uniqueIndexFlag,jdbcType=CHAR}, #{nullable,jdbcType=CHAR}, 
+      #{uniqueKey,jdbcType=CHAR}, #{sourceCount,jdbcType=BIGINT}, #{targetCount,jdbcType=BIGINT}, 
+      #{storeSize,jdbcType=BIGINT}, #{startDate,jdbcType=TIMESTAMP}, #{endDate,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=INTEGER}, #{mainSubKey,jdbcType=CHAR}, #{identityInsertKey,jdbcType=CHAR}, 
+      #{partitionTable,jdbcType=CHAR}, #{retmessage,jdbcType=VARCHAR}, #{tablespace,jdbcType=VARCHAR}, 
+      #{lastAnalyzed,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, 
+      #{attribute8,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ComparTableInfo">
+    insert into hd_compare_table_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="sourceTableOwner != null">
+        SOURCE_TABLE_OWNER,
+      </if>
+      <if test="targetTableOwner != null">
+        TARGET_TABLE_OWNER,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="targetTableName != null">
+        TARGET_TABLE_NAME,
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME,
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE,
+      </if>
+      <if test="dataLength != null">
+        DATA_LENGTH,
+      </if>
+      <if test="targetColumnName != null">
+        TARGET_COLUMN_NAME,
+      </if>
+      <if test="targetDataType != null">
+        TARGET_DATA_TYPE,
+      </if>
+      <if test="targetDataLength != null">
+        TARGET_DATA_LENGTH,
+      </if>
+      <if test="pkFlag != null">
+        PK_FLAG,
+      </if>
+      <if test="uniqueIndexFlag != null">
+        UNIQUE_INDEX_FLAG,
+      </if>
+      <if test="nullable != null">
+        NULLABLE,
+      </if>
+      <if test="uniqueKey != null">
+        UNIQUE_KEY,
+      </if>
+      <if test="sourceCount != null">
+        SOURCE_COUNT,
+      </if>
+      <if test="targetCount != null">
+        TARGET_COUNT,
+      </if>
+      <if test="storeSize != null">
+        STORE_SIZE,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="mainSubKey != null">
+        MAIN_SUB_KEY,
+      </if>
+      <if test="identityInsertKey != null">
+        IDENTITY_INSERT_KEY,
+      </if>
+      <if test="partitionTable != null">
+        PARTITION_TABLE,
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE,
+      </if>
+      <if test="tablespace != null">
+        TABLESPACE,
+      </if>
+      <if test="lastAnalyzed != null">
+        LAST_ANALYZED,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceTableOwner != null">
+        #{sourceTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableOwner != null">
+        #{targetTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableName != null">
+        #{targetTableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataType != null">
+        #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="dataLength != null">
+        #{dataLength,jdbcType=INTEGER},
+      </if>
+      <if test="targetColumnName != null">
+        #{targetColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="targetDataType != null">
+        #{targetDataType,jdbcType=VARCHAR},
+      </if>
+      <if test="targetDataLength != null">
+        #{targetDataLength,jdbcType=INTEGER},
+      </if>
+      <if test="pkFlag != null">
+        #{pkFlag,jdbcType=CHAR},
+      </if>
+      <if test="uniqueIndexFlag != null">
+        #{uniqueIndexFlag,jdbcType=CHAR},
+      </if>
+      <if test="nullable != null">
+        #{nullable,jdbcType=CHAR},
+      </if>
+      <if test="uniqueKey != null">
+        #{uniqueKey,jdbcType=CHAR},
+      </if>
+      <if test="sourceCount != null">
+        #{sourceCount,jdbcType=BIGINT},
+      </if>
+      <if test="targetCount != null">
+        #{targetCount,jdbcType=BIGINT},
+      </if>
+      <if test="storeSize != null">
+        #{storeSize,jdbcType=BIGINT},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="mainSubKey != null">
+        #{mainSubKey,jdbcType=CHAR},
+      </if>
+      <if test="identityInsertKey != null">
+        #{identityInsertKey,jdbcType=CHAR},
+      </if>
+      <if test="partitionTable != null">
+        #{partitionTable,jdbcType=CHAR},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="tablespace != null">
+        #{tablespace,jdbcType=VARCHAR},
+      </if>
+      <if test="lastAnalyzed != null">
+        #{lastAnalyzed,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ComparTableInfo">
+    update hd_compare_table_info
+    <set>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceTableOwner != null">
+        SOURCE_TABLE_OWNER = #{sourceTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableOwner != null">
+        TARGET_TABLE_OWNER = #{targetTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableName != null">
+        TARGET_TABLE_NAME = #{targetTableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME = #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE = #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="dataLength != null">
+        DATA_LENGTH = #{dataLength,jdbcType=INTEGER},
+      </if>
+      <if test="targetColumnName != null">
+        TARGET_COLUMN_NAME = #{targetColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="targetDataType != null">
+        TARGET_DATA_TYPE = #{targetDataType,jdbcType=VARCHAR},
+      </if>
+      <if test="targetDataLength != null">
+        TARGET_DATA_LENGTH = #{targetDataLength,jdbcType=INTEGER},
+      </if>
+      <if test="pkFlag != null">
+        PK_FLAG = #{pkFlag,jdbcType=CHAR},
+      </if>
+      <if test="uniqueIndexFlag != null">
+        UNIQUE_INDEX_FLAG = #{uniqueIndexFlag,jdbcType=CHAR},
+      </if>
+      <if test="nullable != null">
+        NULLABLE = #{nullable,jdbcType=CHAR},
+      </if>
+      <if test="uniqueKey != null">
+        UNIQUE_KEY = #{uniqueKey,jdbcType=CHAR},
+      </if>
+      <if test="sourceCount != null">
+        SOURCE_COUNT = #{sourceCount,jdbcType=BIGINT},
+      </if>
+      <if test="targetCount != null">
+        TARGET_COUNT = #{targetCount,jdbcType=BIGINT},
+      </if>
+      <if test="storeSize != null">
+        STORE_SIZE = #{storeSize,jdbcType=BIGINT},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="mainSubKey != null">
+        MAIN_SUB_KEY = #{mainSubKey,jdbcType=CHAR},
+      </if>
+      <if test="identityInsertKey != null">
+        IDENTITY_INSERT_KEY = #{identityInsertKey,jdbcType=CHAR},
+      </if>
+      <if test="partitionTable != null">
+        PARTITION_TABLE = #{partitionTable,jdbcType=CHAR},
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="tablespace != null">
+        TABLESPACE = #{tablespace,jdbcType=VARCHAR},
+      </if>
+      <if test="lastAnalyzed != null">
+        LAST_ANALYZED = #{lastAnalyzed,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ComparTableInfo">
+    update hd_compare_table_info
+    set TASK_ID = #{taskId,jdbcType=VARCHAR},
+      SOURCE_TABLE_OWNER = #{sourceTableOwner,jdbcType=VARCHAR},
+      TARGET_TABLE_OWNER = #{targetTableOwner,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      TARGET_TABLE_NAME = #{targetTableName,jdbcType=VARCHAR},
+      COLUMN_NAME = #{columnName,jdbcType=VARCHAR},
+      DATA_TYPE = #{dataType,jdbcType=VARCHAR},
+      DATA_LENGTH = #{dataLength,jdbcType=INTEGER},
+      TARGET_COLUMN_NAME = #{targetColumnName,jdbcType=VARCHAR},
+      TARGET_DATA_TYPE = #{targetDataType,jdbcType=VARCHAR},
+      TARGET_DATA_LENGTH = #{targetDataLength,jdbcType=INTEGER},
+      PK_FLAG = #{pkFlag,jdbcType=CHAR},
+      UNIQUE_INDEX_FLAG = #{uniqueIndexFlag,jdbcType=CHAR},
+      NULLABLE = #{nullable,jdbcType=CHAR},
+      UNIQUE_KEY = #{uniqueKey,jdbcType=CHAR},
+      SOURCE_COUNT = #{sourceCount,jdbcType=BIGINT},
+      TARGET_COUNT = #{targetCount,jdbcType=BIGINT},
+      STORE_SIZE = #{storeSize,jdbcType=BIGINT},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      MAIN_SUB_KEY = #{mainSubKey,jdbcType=CHAR},
+      IDENTITY_INSERT_KEY = #{identityInsertKey,jdbcType=CHAR},
+      PARTITION_TABLE = #{partitionTable,jdbcType=CHAR},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      TABLESPACE = #{tablespace,jdbcType=VARCHAR},
+      LAST_ANALYZED = #{lastAnalyzed,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  
+   <delete id="deleteByTaskId" parameterType="java.lang.String">
+    delete from hd_compare_table_info
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </delete>
+  
+    <select id="getDifferenceTabStructure" resultMap="BaseResultMap">
+    select * from hd_compare_table_info where 1=1 
+      and  TASK_ID = #{taskId,jdbcType=VARCHAR} 
+      order by SOURCE_TABLE_OWNER,TARGET_TABLE_OWNER,TABLE_NAME
+    </select>
+  
+</mapper>

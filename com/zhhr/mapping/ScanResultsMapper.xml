@@ -1,0 +1,1307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ScanResultsMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ScanResults">
+    <id column="SCAN_RESULTS_ID" jdbcType="VARCHAR" property="scanResultsId" />
+    <result column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="ELEMENT_NAME" jdbcType="VARCHAR" property="elementName" />
+    <result column="MATCHING_TYPE" jdbcType="INTEGER" property="matchingType" />
+    <result column="SELECTED_ALGORITHM" jdbcType="VARCHAR" property="selectedAlgorithm" />
+    <result column="SCAN_DATE" jdbcType="TIMESTAMP" property="scanDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="SOURCE_TYPE" jdbcType="VARCHAR" property="sourceType" />
+    <result column="SEARCHED_CRITERIA" jdbcType="INTEGER" property="searchedCriteria" />
+    <result column="EXPORT_STATUS" jdbcType="INTEGER" property="exportStatus" />
+    <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="SCAN_WAY" jdbcType="INTEGER" property="scanWay" />
+    <!-- zxs 修改 -->
+    <result column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="securityRuleName" />
+  </resultMap>
+  
+   <resultMap id="ScanResultCountVoDetailMap" type="com.zhhr.vo.ScanResultCountVo">
+    <id column="TODAYSUM" jdbcType="INTEGER" property="todaySum" />
+    <id column="YESTERDAYSUM" jdbcType="INTEGER" property="yesterdaySum" />
+    <id column="WEEKSUM" jdbcType="INTEGER" property="weekSum" />
+    <id column="MONTHSUM" jdbcType="INTEGER" property="monthSum" />
+    <id column="COUNT1" jdbcType="INTEGER" property="count1" />
+    <result column="COUNT2" jdbcType="INTEGER" property="count2" />
+    <result column="COUNT3" jdbcType="INTEGER" property="count3" />
+    <result column="COUNT4" jdbcType="INTEGER" property="count4" />
+    <result column="COUNT5" jdbcType="CHAR" property="count5" />
+    <result column="COUNT6" jdbcType="CHAR" property="count6" />
+  </resultMap>
+  
+  <sql id="Base_Column_List">
+    SCAN_RESULTS_ID, SCAN_TASK_ID, TABLE_OWNER, TABLE_NAME, COLUMN_NAME, ELEMENT_ID, 
+    ELEMENT_NAME, SELECTED_ALGORITHM, SCAN_DATE, STATUS, SOURCE_TYPE, SEARCHED_CRITERIA, 
+    EXPORT_STATUS, DATA_TYPE, ATTRIBUTE10, ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+    ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, CREATED_BY, CREATION_DATE, 
+    LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION,MATCHING_TYPE,SCAN_WAY
+  </sql>
+  
+  
+  <sql id="Base_Columns">
+   <if test="scanTaskId != null and !scanTaskId.isEmpty() ">
+        and SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+      </if>
+      <if test="tableOwner != null and !tableOwner.isEmpty()">
+        and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+      </if>
+      <if test="tableName != null and !tableName.isEmpty()">
+        and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+      </if>
+      <if test="columnName != null and !columnName.isEmpty()">
+        and COLUMN_NAME = #{columnName,jdbcType=VARCHAR}
+      </if>
+      <if test="elementId != null and !elementId.isEmpty()">
+        and ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+      </if>
+      <if test="elementName != null and !elementName.isEmpty()">
+        and ELEMENT_NAME = #{elementName,jdbcType=VARCHAR}
+      </if>
+      <if test="selectedAlgorithm != null and !selectedAlgorithm.isEmpty()">
+        and SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR}
+      </if>
+      <if test="scanDate != null and !scanDate.isEmpty()">
+        and SCAN_DATE = #{scanDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="status != null and !status.isEmpty()">
+        and STATUS = #{status,jdbcType=INTEGER}
+      </if>
+      <if test="sourceType != null and !sourceType.isEmpty()">
+        and SOURCE_TYPE = #{sourceType,jdbcType=VARCHAR}
+      </if>
+      <if test="searchedCriteria != null and !searchedCriteria.isEmpty()">
+        and SEARCHED_CRITERIA = #{searchedCriteria,jdbcType=INTEGER}
+      </if>
+      <if test="exportStatus != null and !exportStatus.isEmpty()">
+        and EXPORT_STATUS = #{exportStatus,jdbcType=INTEGER}
+      </if>
+      <if test="dataType != null and !dataType.isEmpty()">
+        and DATA_TYPE = #{dataType,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute10 != null and !scanTaskId.isEmpty()">
+        and ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute9 != null and !attribute9.isEmpty()">
+        and ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute1 != null and !attribute1.isEmpty()">
+        and ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute2 != null and !attribute2.isEmpty()">
+       and  ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute3 != null and !attribute3.isEmpty()">
+        and ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute4 != null and !attribute4.isEmpty()">
+       and  ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute5 != null and !attribute5.isEmpty()">
+        and ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute6 != null and !attribute6.isEmpty()">
+        and ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute7 != null and !attribute7.isEmpty()">
+        and ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute8 != null and !attribute8.isEmpty()">
+        and ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+      </if>
+      <if test="createdBy != null and !createdBy.isEmpty()">
+        and CREATED_BY = #{createdBy,jdbcType=VARCHAR}
+      </if>
+      <if test="creationDate != null and !creationDate.isEmpty()">
+        and CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="lastUpdatedBy != null and !lastUpdatedBy.isEmpty()">
+        and LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR}
+      </if>
+      <if test="lastUpdateDate != null and !lastUpdateDate.isEmpty()">
+        and LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="description != null and !description.isEmpty()">
+       and  DESCRIPTION = #{description,jdbcType=VARCHAR}
+      </if>
+      <if test="matchingType != null and !matching_type.isEmpty()">
+        and MATCHING_TYPE = #{matchingType,jdbcType=INTEGER}
+      </if>
+       <if test="scanWay != null and !scanWay.isEmpty()">
+        and SCAN_WAY = #{scanWay,jdbcType=INTEGER}
+      </if>
+  </sql>
+  
+  
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_RESULTS_ID = #{scanResultsId,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="selectByScanResults" parameterType="com.zhhr.entity.ScanResults" resultType="Integer">
+    select 
+    count(1) 
+    from hd_scan_results
+    where  1=1 
+ <include refid="Base_Columns" />
+  </select>
+
+  <select id="selectScanResultByScanResult" parameterType="com.zhhr.entity.ScanResults" resultMap="BaseResultMap">
+    select
+      <include refid="Base_Column_List" />
+    from hd_scan_results
+    where  1=1
+    <include refid="Base_Columns" />
+  </select>
+  
+  
+  
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_scan_results
+    where SCAN_RESULTS_ID = #{scanResultsId,jdbcType=VARCHAR}
+  </delete>
+
+  <delete id="deleteByScanResult" parameterType="com.zhhr.entity.ScanResults" >
+    delete from hd_scan_results
+    where  1=1
+    <include refid="Base_Columns" />
+  </delete>
+  
+  <delete id="deleteByTaskId" parameterType="java.lang.String">
+    delete from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </delete>
+  
+  <insert id="insert" parameterType="com.zhhr.entity.ScanResults">
+    insert into hd_scan_results (SCAN_RESULTS_ID, SCAN_TASK_ID, TABLE_OWNER, 
+      TABLE_NAME, COLUMN_NAME, ELEMENT_ID, 
+      ELEMENT_NAME, SELECTED_ALGORITHM, SCAN_DATE, 
+      STATUS, SOURCE_TYPE, SEARCHED_CRITERIA, 
+      EXPORT_STATUS, DATA_TYPE, ATTRIBUTE10, 
+      ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION,MATCHING_TYPE,
+      SCAN_WAY)
+    values (#{scanResultsId,jdbcType=VARCHAR}, #{scanTaskId,jdbcType=VARCHAR}, #{tableOwner,jdbcType=VARCHAR}, 
+      #{tableName,jdbcType=VARCHAR}, #{columnName,jdbcType=VARCHAR}, #{elementId,jdbcType=VARCHAR}, 
+      #{elementName,jdbcType=VARCHAR}, #{selectedAlgorithm,jdbcType=VARCHAR}, #{scanDate,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=INTEGER}, #{sourceType,jdbcType=VARCHAR}, #{searchedCriteria,jdbcType=INTEGER}, 
+      #{exportStatus,jdbcType=INTEGER}, #{dataType,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR},#{matchingType,jdbcType=INTEGER},#{scanWay,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ScanResults">
+    insert into hd_scan_results
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="scanResultsId != null">
+        SCAN_RESULTS_ID,
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID,
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME,
+      </if>
+      <if test="elementId != null">
+        ELEMENT_ID,
+      </if>
+      <if test="elementName != null">
+        ELEMENT_NAME,
+      </if>
+      <if test="selectedAlgorithm != null">
+        SELECTED_ALGORITHM,
+      </if>
+      <if test="scanDate != null">
+        SCAN_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="sourceType != null">
+        SOURCE_TYPE,
+      </if>
+      <if test="searchedCriteria != null">
+        SEARCHED_CRITERIA,
+      </if>
+      <if test="exportStatus != null">
+        EXPORT_STATUS,
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+       <if test="matchingType != null">
+        MATCHING_TYPE,
+      </if>
+       <if test="scanWay != null">
+        SCAN_WAY,
+      </if>
+      
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="scanResultsId != null">
+        #{scanResultsId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="elementId != null">
+        #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="elementName != null">
+        #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="selectedAlgorithm != null">
+        #{selectedAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="scanDate != null">
+        #{scanDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sourceType != null">
+        #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchedCriteria != null">
+        #{searchedCriteria,jdbcType=INTEGER},
+      </if>
+      <if test="exportStatus != null">
+        #{exportStatus,jdbcType=INTEGER},
+      </if>
+      <if test="dataType != null">
+        #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="matchingType != null">
+        #{matchingType,jdbcType=INTEGER},
+      </if>
+       <if test="scanWay != null">
+        #{scanWay,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ScanResults">
+    update hd_scan_results
+    <set>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME = #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="elementId != null">
+        ELEMENT_ID = #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="elementName != null">
+        ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="selectedAlgorithm != null">
+        SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="scanDate != null">
+        SCAN_DATE = #{scanDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sourceType != null">
+        SOURCE_TYPE = #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchedCriteria != null">
+        SEARCHED_CRITERIA = #{searchedCriteria,jdbcType=INTEGER},
+      </if>
+      <if test="exportStatus != null">
+        EXPORT_STATUS = #{exportStatus,jdbcType=INTEGER},
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE = #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="matchingType != null">
+        MATCHING_TYPE = #{matchingType,jdbcType=INTEGER},
+      </if>
+       <if test="scanWay != null">
+        SCAN_WAY = #{scanWay,jdbcType=INTEGER},
+      </if>
+      
+    </set>
+    where SCAN_RESULTS_ID = #{scanResultsId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ScanResults">
+    update hd_scan_results
+    set SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      COLUMN_NAME = #{columnName,jdbcType=VARCHAR},
+      ELEMENT_ID = #{elementId,jdbcType=VARCHAR},
+      ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR},
+      SCAN_DATE = #{scanDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      SOURCE_TYPE = #{sourceType,jdbcType=VARCHAR},
+      SEARCHED_CRITERIA = #{searchedCriteria,jdbcType=INTEGER},
+      EXPORT_STATUS = #{exportStatus,jdbcType=INTEGER},
+      DATA_TYPE = #{dataType,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      MATCHING_TYPE = #{matchingType,jdbcType=INTEGER},
+      SCAN_WAY = #{scanWay,jdbcType=INTEGER}
+    where SCAN_RESULTS_ID = #{scanResultsId,jdbcType=VARCHAR}
+  </update>
+  
+  <!-- 根据任务id查询详情 -->
+  <select id="queryTaskDetails" parameterType="java.lang.String" resultMap="BaseResultMap">
+  <!-- 
+  SELECT a.SCAN_RESULTS_ID,a.table_owner,a.table_name ,a.column_name ,a.element_id,a.ELEMENT_NAME,a.SELECTED_ALGORITHM,a.STATUS  from hd_scan_results a where a.SCAN_TASK_ID=#{scanTaskId,jdbcType=VARCHAR}
+   -->
+SELECT a.SCAN_RESULTS_ID,a.table_owner,a.table_name ,a.column_name ,a.element_id,a.ELEMENT_NAME,a.SELECTED_ALGORITHM,a.STATUS,b.security_rule_name  from hd_scan_results a left join hd_security_rules b on a.SELECTED_ALGORITHM=b.SECURITY_RULE_ID where a.SCAN_TASK_ID=#{scanTaskId,jdbcType=VARCHAR}
+  </select>
+  
+   <!-- 扫描结果对应的实体类 -->
+  <resultMap id="scanResultsMap" type="com.zhhr.vo.ScanResultsBean">
+    <id column="SCAN_RESULTS_ID" jdbcType="VARCHAR" property="scanResultsId" />
+    <result column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="SCAN_NO" jdbcType="VARCHAR" property="scanNo" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="ELEMENT_NAME" jdbcType="VARCHAR" property="elementName" />
+    <result column="SELECTED_ALGORITHM" jdbcType="VARCHAR" property="selectedAlgorithm" />
+    <result column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="securityRuleName" />
+      <result column="SEARCHED_CRITERIA" jdbcType="INTEGER" property="searchedCriteria" />
+    <result column="SCAN_DATE" jdbcType="TIMESTAMP" property="scanDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="SCAN_WAY" jdbcType="INTEGER" property="scanWay" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+  </resultMap>
+  <!-- 扫描配置结果回显  -->
+  <!-- <select id="getScanConfResult" resultMap="scanResultsMap">
+ 	select a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1 from
+	hd_scan_results a,hd_element_search_details b,hd_security_rules c where 
+	a.element_id=b.element_id and a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID and a.SCAN_TASK_ID=#{scanTaskId}
+	<if test="scanResultsBean.tableOwner!=null and !scanResultsBean.tableOwner.isEmpty()">
+		and a.TABLE_OWNER like CONCAT('%',#{scanResultsBean.tableOwner},'%')
+	</if>
+	<if test="scanResultsBean.tableName!=null and !scanResultsBean.tableName.isEmpty()">
+		and a.TABLE_NAME like CONCAT('%',#{scanResultsBean.tableName},'%')
+	</if>
+	<if test="scanResultsBean.scanWay!=null">
+		and a.SCAN_WAY=#{scanResultsBean.scanWay}
+	</if>
+	<if test="scanResultsBean.startDate!=null">
+		and a.SCAN_DATE &gt; #{scanResultsBean.startDate}
+	</if>
+	<if test="scanResultsBean.endDate!=null">
+		and a.SCAN_DATE &lt; #{scanResultsBean.endDate}
+	</if>
+  </select> -->
+  <!-- 中信银行依赖脱敏没有配具体的算法 用以下sql查询扫描结果 -->
+    <select id="getScanConfResult" resultMap="scanResultsMap">
+ 	SELECT a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,a.SEARCHED_CRITERIA,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1 FROM (hd_scan_results a
+    LEFT JOIN hd_element_search_details b ON a.element_id=b.element_id)
+    LEFT JOIN hd_security_rules c ON a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID WHERE  a.SCAN_TASK_ID=#{scanTaskId}
+	<if test="scanResultsBean.tableOwner!=null and !scanResultsBean.tableOwner.isEmpty()">
+		and a.TABLE_OWNER like CONCAT('%',#{scanResultsBean.tableOwner},'%')
+	</if>
+	<if test="scanResultsBean.tableName!=null and !scanResultsBean.tableName.isEmpty()">
+		and a.TABLE_NAME like CONCAT('%',#{scanResultsBean.tableName},'%')
+	</if>
+	<if test="scanResultsBean.scanWay!=null">
+		and a.SCAN_WAY=#{scanResultsBean.scanWay}
+	</if>
+	<if test="scanResultsBean.startDate!=null">
+		and a.SCAN_DATE &gt; #{scanResultsBean.startDate}
+	</if>
+	<if test="scanResultsBean.endDate!=null">
+		and a.SCAN_DATE &lt; #{scanResultsBean.endDate}
+	</if>
+  </select>
+  <select id="getScanConfResultSort" resultMap="scanResultsMap">
+ 	SELECT a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,a.SEARCHED_CRITERIA,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.ATTRIBUTE3,a.ATTRIBUTE4,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1,
+	a.ATTRIBUTE5 
+		<choose>
+	<when test="onSortColumn!=null and onOrderColumn!=null and onSortColumn!='attribute1'">
+	</when>
+	<otherwise >
+	    , a.ATTRIBUTE1*100 as newa1  
+	</otherwise>
+	</choose>
+	
+	FROM (hd_scan_results a
+    LEFT JOIN hd_element_search_details b ON a.element_id=b.element_id)
+    LEFT JOIN hd_security_rules c ON a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID WHERE  a.SCAN_TASK_ID=#{scanTaskId}
+	
+	and a.`STATUS` in (3,4) 
+	<if test="scanResultsBean.tableOwner!=null and !scanResultsBean.tableOwner.isEmpty()">
+		and a.TABLE_OWNER like CONCAT('%',#{scanResultsBean.tableOwner},'%')
+	</if>
+	<if test="scanResultsBean.tableName!=null and !scanResultsBean.tableName.isEmpty()">
+		and a.TABLE_NAME like CONCAT('%',#{scanResultsBean.tableName},'%')
+	</if>
+	<if test="scanResultsBean.elementName!=null and !scanResultsBean.elementName.isEmpty()">
+		and b.ELEMENT_NAME like CONCAT('%',#{scanResultsBean.elementName},'%')
+	</if>
+	
+	<if test="scanResultsBean.scanWay!=null">
+		and a.SCAN_WAY=#{scanResultsBean.scanWay}
+	</if>
+	<if test="scanResultsBean.startDate!=null">
+		and a.SCAN_DATE &gt; #{scanResultsBean.startDate}
+	</if>
+	<if test="scanResultsBean.endDate!=null">
+		and a.SCAN_DATE &lt; #{scanResultsBean.endDate}
+	</if>
+	<choose>
+	<when test="onSortColumn!=null and onOrderColumn!=null and onSortColumn!='attribute1'">
+	     order by  ${onSortColumn}    ${onOrderColumn}
+	</when>
+	<otherwise >
+	     order by newa1   ${onOrderColumn}
+	</otherwise>
+	</choose>
+	
+  </select>
+  
+  
+  <select id="getScanConfResultSortByAll" resultMap="scanResultsMap">
+ 	SELECT a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,a.SEARCHED_CRITERIA,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.ATTRIBUTE3,a.ATTRIBUTE4,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1,
+	a.ATTRIBUTE5 
+		<choose>
+	<when test="onSortColumn!=null and onOrderColumn!=null and onSortColumn!='attribute1'">
+	</when>
+	<otherwise >
+	    , a.ATTRIBUTE1*100 as newa1  
+	</otherwise>
+	</choose>
+	
+	FROM (hd_scan_results a
+    LEFT JOIN hd_element_search_details b ON a.element_id=b.element_id)
+    LEFT JOIN hd_security_rules c ON a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID WHERE  a.SCAN_TASK_ID=#{scanTaskId}
+	
+	<if test="scanResultsBean.tableOwner!=null and !scanResultsBean.tableOwner.isEmpty()">
+		and a.TABLE_OWNER like CONCAT('%',#{scanResultsBean.tableOwner},'%')
+	</if>
+	<if test="scanResultsBean.tableName!=null and !scanResultsBean.tableName.isEmpty()">
+		and a.TABLE_NAME like CONCAT('%',#{scanResultsBean.tableName},'%')
+	</if>
+	<if test="scanResultsBean.elementName!=null and !scanResultsBean.elementName.isEmpty()">
+		and b.ELEMENT_NAME like CONCAT('%',#{scanResultsBean.elementName},'%')
+	</if>
+	
+	<if test="scanResultsBean.scanWay!=null">
+		and a.SCAN_WAY=#{scanResultsBean.scanWay}
+	</if>
+	<if test="scanResultsBean.startDate!=null">
+		and a.SCAN_DATE &gt; #{scanResultsBean.startDate}
+	</if>
+	<if test="scanResultsBean.endDate!=null">
+		and a.SCAN_DATE &lt; #{scanResultsBean.endDate}
+	</if>
+	<choose>
+	<when test="onSortColumn!=null and onOrderColumn!=null and onSortColumn!='attribute1'">
+	     order by  ${onSortColumn}    ${onOrderColumn}
+	</when>
+	<otherwise >
+	     order by a.TABLE_OWNER,a.TABLE_NAME,newa1   ${onOrderColumn}
+	</otherwise>
+	</choose>
+	
+  </select>
+  
+  <delete id="delScanResults" parameterType="java.lang.String">
+  		delete from hd_scan_results where scan_results_id in 
+  		<foreach collection="array" item="scanResultsId" open="(" separator="," close=")" >
+  			#{scanResultsId}
+  		</foreach>
+  </delete>
+  
+   <delete id="batchDeleteByScanTaskIds" parameterType="java.lang.String">
+  		delete from hd_scan_results where SCAN_TASK_ID in 
+  		<foreach collection="array" item="scanTaskId" open="(" separator="," close=")" >
+  			#{scanTaskId}
+  		</foreach>
+  </delete>
+
+  <!-- 通过taskId查询扫描结果  -->
+  <select id="getScanConfResultAll" resultMap="scanResultsMap">
+	SELECT d.SCAN_NO,a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.ATTRIBUTE3,a.ATTRIBUTE4,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1,
+	a.ATTRIBUTE5 
+FROM (hd_scan_results a
+    LEFT JOIN hd_element_search_details b ON a.element_id=b.element_id)
+    LEFT JOIN hd_security_rules c ON a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID
+     LEFT JOIN hd_scan_task d ON a.SCAN_TASK_ID = d.SCAN_TASK_ID
+      WHERE  a.SCAN_TASK_ID=#{scanTaskId}
+   order by a.TABLE_OWNER,a.TABLE_NAME
+   
+   
+  </select>
+  
+   <!-- 通过taskId查询扫描结果  -->
+  <select id="getScanConfResultSensitive" resultMap="scanResultsMap">
+ 	select a.SCAN_RESULTS_ID,d.SCAN_NO,a.SCAN_TASK_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1,a.ATTRIBUTE3,a.ATTRIBUTE4,a.ATTRIBUTE5 from
+	hd_scan_results a,hd_element_search_details b,hd_security_rules c,hd_scan_task d where 
+	a.element_id=b.element_id and a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID and a.SCAN_TASK_ID = d.SCAN_TASK_ID and a.SCAN_TASK_ID=#{scanTaskId} 
+	 and a.`STATUS` in (3,4) 
+	order by a.TABLE_OWNER,a.TABLE_NAME
+  </select>
+  
+  <!-- zxs add -->
+  <!-- 批量插入手工配置的扫描结果 -->
+  <insert id="batchAddScanResults" parameterType="java.util.List">
+  	insert into hd_scan_results 
+  	(SCAN_RESULTS_ID, SCAN_TASK_ID, TABLE_OWNER, 
+      TABLE_NAME, COLUMN_NAME, ELEMENT_ID, 
+      ELEMENT_NAME, SELECTED_ALGORITHM, SCAN_DATE, 
+      STATUS, SOURCE_TYPE, SEARCHED_CRITERIA, 
+      EXPORT_STATUS, DATA_TYPE, ATTRIBUTE10, 
+      ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION,MATCHING_TYPE,
+      SCAN_WAY)
+    values 
+  	<foreach collection="list" item="item" index="index" separator="," > 
+  	(#{item.scanResultsId,jdbcType=VARCHAR}, #{item.scanTaskId,jdbcType=VARCHAR}, #{item.tableOwner,jdbcType=VARCHAR}, 
+      #{item.tableName,jdbcType=VARCHAR}, #{item.columnName,jdbcType=VARCHAR}, #{item.elementId,jdbcType=VARCHAR}, 
+      #{item.elementName,jdbcType=VARCHAR}, #{item.selectedAlgorithm,jdbcType=VARCHAR}, #{item.scanDate,jdbcType=TIMESTAMP}, 
+      #{item.status,jdbcType=INTEGER}, #{item.sourceType,jdbcType=VARCHAR}, #{item.searchedCriteria,jdbcType=INTEGER}, 
+      #{item.exportStatus,jdbcType=INTEGER}, #{item.dataType,jdbcType=VARCHAR}, #{item.attribute10,jdbcType=VARCHAR}, 
+      #{item.attribute9,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, #{item.attribute2,jdbcType=VARCHAR}, 
+      #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, #{item.attribute5,jdbcType=VARCHAR}, 
+      #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR}, #{item.attribute8,jdbcType=VARCHAR}, 
+      #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.description,jdbcType=VARCHAR},#{item.matchingType,jdbcType=INTEGER},#{item.scanWay,jdbcType=INTEGER})
+    </foreach> 
+  
+  </insert>
+   <!-- 根据扫描任务id 查询出该任务id下的所有扫描结果，用于修改页面的回显 -->
+  <select id="queryScanResultsInfo" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select a.* ,b.security_rule_name from hd_scan_results a left join hd_security_rules b on a.SELECTED_ALGORITHM =b.SECURITY_RULE_ID WHERE A.SCAN_TASK_ID=#{scanTaskId}
+  </select>
+  <!-- zxs add end -->
+  
+  <!-- 表级样本获取列名 -->
+  <select id="tableSampleView" resultType="java.lang.String">
+  	select COLUMN_NAME from hd_scan_results where SCAN_TASK_ID=#{scanTaskId} 
+  	and TABLE_OWNER=#{owner} and TABLE_NAME=#{tableName} 
+  </select>
+  
+  <!-- 获取扫描结果(不分页)查询去重的表名,表拥有者 -->
+   <select id="getScanResults" resultMap="BaseResultMap">
+  	select DISTINCT TABLE_OWNER,TABLE_NAME from hd_scan_results where SCAN_TASK_ID=#{scanTaskId} 
+  </select>
+   <select id="getScanResultsByScanId" resultMap="BaseResultMap">
+  	select DISTINCT TABLE_OWNER,TABLE_NAME,COLUMN_NAME from hd_scan_results where SCAN_TASK_ID=#{scanTaskId} 
+  </select>
+  <!-- 查询扫描结果(不分页)根据表拥有者,表名查询 -->
+  <select id="getScanConfResultNoPage" resultMap="scanResultsMap">
+ 	select a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.`STATUS`,a.SCAN_WAY from
+	hd_scan_results a,hd_element_search_details b,hd_security_rules c where 
+	a.element_id=b.element_id and a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID and a.SCAN_TASK_ID=#{scanTaskId}
+	<if test="scanResultsBean.tableOwner!=null and !scanResultsBean.tableOwner.isEmpty()">
+		and a.TABLE_OWNER = #{scanResultsBean.tableOwner}
+	</if>
+	<if test="scanResultsBean.tableName!=null and !scanResultsBean.tableName.isEmpty()">
+		and a.TABLE_NAME = #{scanResultsBean.tableName}
+	</if>
+  </select>
+  <!-- 更新扫描结果(批量更新) -->
+  <update id="saveTableSampleEdit" parameterType="java.util.List">
+   	update hd_scan_results
+    <trim prefix="set" suffixOverrides=",">
+     <trim prefix="ELEMENT_ID =case" suffix="end,">
+         <foreach collection="list" item="i" index="index">
+                 <if test="i.elementId!=null and !i.elementId.isEmpty()">
+                  when SCAN_RESULTS_ID=#{i.scanResultsId} then #{i.elementId}
+                 </if>
+         </foreach>
+      </trim>
+      <trim prefix=" STATUS =case" suffix="end,">
+         <foreach collection="list" item="i" index="index">
+                 <if test="i.status!=null">
+                  when SCAN_RESULTS_ID=#{i.scanResultsId} then #{i.status}
+                 </if>
+         </foreach>
+      </trim>
+      <trim prefix=" SELECTED_ALGORITHM =case" suffix="end,">
+         <foreach collection="list" item="i" index="index">
+                 <if test="i.selectedAlgorithm!=null and !i.selectedAlgorithm.isEmpty()">
+                  when SCAN_RESULTS_ID=#{i.scanResultsId} then #{i.selectedAlgorithm}
+                 </if>
+         </foreach>
+      </trim>
+     </trim>
+    where
+    <foreach collection="list" separator="or" item="i" index="index" >
+      SCAN_RESULTS_ID=#{i.scanResultsId}
+  	</foreach>
+ </update>  
+ <insert id="insertAllData" parameterType="java.util.List">
+ 	insert into hd_scan_results 
+  	(SCAN_RESULTS_ID, SCAN_TASK_ID, TABLE_OWNER, 
+      TABLE_NAME, COLUMN_NAME, ELEMENT_ID, 
+      ELEMENT_NAME, SELECTED_ALGORITHM, SCAN_DATE, 
+      STATUS, SOURCE_TYPE, SEARCHED_CRITERIA, 
+      EXPORT_STATUS, DATA_TYPE, ATTRIBUTE10, 
+      ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION,MATCHING_TYPE,
+      SCAN_WAY)
+    values  
+    <foreach collection="list" item="item" index="index" separator="," >  
+      (#{item.scanResultsId,jdbcType=VARCHAR}, #{item.scanTaskId,jdbcType=VARCHAR}, #{item.tableOwner,jdbcType=VARCHAR}, 
+      #{item.tableName,jdbcType=VARCHAR}, #{item.columnName,jdbcType=VARCHAR}, #{item.elementId,jdbcType=VARCHAR}, 
+      #{item.elementName,jdbcType=VARCHAR}, #{item.selectedAlgorithm,jdbcType=VARCHAR}, #{item.scanDate,jdbcType=TIMESTAMP}, 
+      #{item.status,jdbcType=INTEGER}, #{item.sourceType,jdbcType=VARCHAR}, #{item.searchedCriteria,jdbcType=INTEGER}, 
+      #{item.exportStatus,jdbcType=INTEGER}, #{item.dataType,jdbcType=VARCHAR}, #{item.attribute10,jdbcType=VARCHAR}, 
+      #{item.attribute9,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, #{item.attribute2,jdbcType=VARCHAR}, 
+      #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, #{item.attribute5,jdbcType=VARCHAR}, 
+      #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR}, #{item.attribute8,jdbcType=VARCHAR}, 
+      #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.description,jdbcType=VARCHAR},#{item.matchingType,jdbcType=INTEGER},#{item.scanWay,jdbcType=INTEGER})
+    </foreach>
+ </insert>
+  <select id="getScanResultsByTableName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    and STATUS=3
+  </select>
+  <select id="getScanResultsByColumnName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    and COLUMN_NAME = #{columnName,jdbcType=VARCHAR} and STATUS=3
+  </select>
+  
+  
+  <select id="getLikeScanResultsByXmlColumnName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    and COLUMN_NAME like
+     CONCAT('xml☆☆',#{columnName,jdbcType=VARCHAR},'☆☆%')
+      and STATUS=3
+  </select>
+  
+  
+   <resultMap id="ScanResults" type="com.zhhr.vo.ScanResultsVo">
+     <result column="col_key" jdbcType="VARCHAR" property="key" />
+      <result column="element_id" jdbcType="VARCHAR" property="elementId" />
+   </resultMap>
+  
+   <select id="getFileScanResultsByScanTaskId"  resultMap="ScanResults">
+   select concat(table_name,'^',column_name) col_key,element_id from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+  </select>
+  
+   <select id="getDBScanResultsByScanTaskId"  resultMap="ScanResults">
+   select concat(table_owner,'^',table_name,'^',column_name) col_key,element_id from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+  </select>
+  
+  <select id="getTableScanResultsByScanTaskId"  resultMap="ScanResults">
+   select distinct concat(table_owner,'^',table_name) col_key,'element_id' element_id from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+  </select>
+  
+    <select id="getScanTableByTableOwner"  resultMap="BaseResultMap">
+   select distinct TABLE_NAME from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and TABLE_OWNER = #{tableOwner}
+  </select>
+  <!-- getTableNamesByScanTaskIdAndTableOwner -->
+  
+    <select id="getTableNamesByScanTaskIdAndTableOwner"  resultType="java.lang.String">
+   select distinct TABLE_NAME from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and STATUS = #{status,jdbcType=INTEGER}
+  </select>
+  <!-- lgw添加 获取已配置的脱敏表 -->
+  <select id="selectScanedTable" resultType="java.util.Map">
+  	select distinct TABLE_NAME tableName,TABLE_OWNER tableOwner 
+  	from hd_scan_results where SCAN_TASK_ID in  
+  	(select SCAN_TASK_ID from hd_scan_task where SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR})
+  </select>
+  
+  <!-- 查询插入AS400临时表(TMFLDCA表)的数据(只查询敏感的) -->
+  <select id="getAS400_TMFLDCA_ScanConfResult" resultMap="scanResultsMap">
+ 	select a.SCAN_RESULTS_ID,d.SCAN_NO,a.SCAN_TASK_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.`STATUS`,a.SCAN_WAY from
+	hd_scan_results a,hd_element_search_details b,hd_security_rules c,hd_scan_task d where 
+	a.element_id=b.element_id and a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID and a.SCAN_TASK_ID = d.SCAN_TASK_ID and a.SCAN_TASK_ID=#{scanTaskId}
+	and a.`STATUS`=3 and a.TABLE_OWNER=#{tableOwner} AND a.TABLE_NAME=#{tableName}
+  </select>
+  
+    <!-- 获取扫描结果(不分页)查询去重的表名,表拥有者 (只查询敏感的)-->
+   <select id="getScanResultOwnerAndNameByScanTaskId" resultMap="BaseResultMap">
+  	select DISTINCT TABLE_OWNER,TABLE_NAME from hd_scan_results where SCAN_TASK_ID=#{scanTaskId} 
+  	and `STATUS`=3
+  </select>
+   <!-- 获取表名包含敏感误扫的-->
+  <select id="getAllTableNamesByScanTaskIdAndTableOwner"  resultType="java.lang.String">
+   select distinct TABLE_NAME from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
+    TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and status in (3)
+  </select>
+  <select id="selectMaskTable" parameterType="java.lang.String" resultType="java.util.HashMap">
+  SELECT TABLE_NAME tableName,COUNT(table_name) num FROM hd_scan_results WHERE table_owner=#{tableOwner}
+  AND scan_task_id = #{scanTaskId} GROUP BY table_name ORDER BY COUNT(table_name) DESC
+  </select>
+  
+  <select id="getPassScanResultsByColumnName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    and COLUMN_NAME = #{columnName,jdbcType=VARCHAR} and STATUS=3 
+    and ATTRIBUTE5 = 'PASS'
+  </select>
+  
+   <select id="getPassScanResultsByTableName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR} 
+    and STATUS=3 and ATTRIBUTE5 = 'PASS'
+  </select>
+    <select id="scanCombinResult" resultMap="scanResultsMap">
+ 	SELECT a.SCAN_RESULTS_ID,a.TABLE_OWNER,a.TABLE_NAME,a.COLUMN_NAME,a.ELEMENT_ID,b.ELEMENT_NAME,
+	a.SELECTED_ALGORITHM,c.SECURITY_RULE_NAME,a.SCAN_DATE,a.ATTRIBUTE3,a.ATTRIBUTE4,a.`STATUS`,a.SCAN_WAY,a.ATTRIBUTE1,
+	a.ATTRIBUTE5  , a.ATTRIBUTE1*100 as newa1  
+	FROM (hd_scan_results a
+    LEFT JOIN hd_element_search_details b ON a.element_id=b.element_id)
+    LEFT JOIN hd_security_rules c ON a.SELECTED_ALGORITHM=c.SECURITY_RULE_ID WHERE  a.SCAN_TASK_ID  in 
+     <foreach collection="scanTaskIds" item="scanTaskId" open="(" close=")" separator=",">
+   			#{scanTaskId}
+   		</foreach>
+  </select>
+    <update id="updateByscanTaskIds">
+       update hd_scan_results set scan_task_id=#{uuid}  where scan_task_id in 
+       <foreach collection="scanTaskIds" item="scanTaskId" open="(" close=")" separator=",">
+            #{scanTaskId}
+       </foreach>
+  </update>
+    <update id="saveOldScanTaskId">
+       update hd_scan_results set attribute2=#{scanTaskId}  where scan_task_id = #{scanTaskId}   
+  </update>
+  
+  
+  <select id="getScanResultsByOwnerTableColumnName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    and COLUMN_NAME = #{columnName,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="getScanResultsByScanTaskIds" resultMap="BaseResultMap">
+   	select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results where SCAN_TASK_ID in
+    <foreach collection="ids" open="(" close=")" separator="," item="id" >
+    	#{id}
+    </foreach>
+  </select>
+  
+  <insert id="insertAllDatas" parameterType="java.util.Set" >
+ 	insert into hd_scan_results 
+  	(SCAN_RESULTS_ID, SCAN_TASK_ID, TABLE_OWNER, 
+      TABLE_NAME, COLUMN_NAME, ELEMENT_ID, 
+      ELEMENT_NAME, SELECTED_ALGORITHM, SCAN_DATE, 
+      STATUS, SOURCE_TYPE, SEARCHED_CRITERIA, 
+      EXPORT_STATUS, DATA_TYPE, ATTRIBUTE10, 
+      ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION,MATCHING_TYPE,
+      SCAN_WAY)
+    values  
+    <foreach collection="results" item="item" index="index" separator="," >  
+      (#{item.scanResultsId,jdbcType=VARCHAR}, #{item.scanTaskId,jdbcType=VARCHAR}, #{item.tableOwner,jdbcType=VARCHAR}, 
+      #{item.tableName,jdbcType=VARCHAR}, #{item.columnName,jdbcType=VARCHAR}, #{item.elementId,jdbcType=VARCHAR}, 
+      #{item.elementName,jdbcType=VARCHAR}, #{item.selectedAlgorithm,jdbcType=VARCHAR}, #{item.scanDate,jdbcType=TIMESTAMP}, 
+      #{item.status,jdbcType=INTEGER}, #{item.sourceType,jdbcType=VARCHAR}, #{item.searchedCriteria,jdbcType=INTEGER}, 
+      #{item.exportStatus,jdbcType=INTEGER}, #{item.dataType,jdbcType=VARCHAR}, #{item.attribute10,jdbcType=VARCHAR}, 
+      #{item.attribute9,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, #{item.attribute2,jdbcType=VARCHAR}, 
+      #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, #{item.attribute5,jdbcType=VARCHAR}, 
+      #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR}, #{item.attribute8,jdbcType=VARCHAR}, 
+      #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.description,jdbcType=VARCHAR},#{item.matchingType,jdbcType=INTEGER},#{item.scanWay,jdbcType=INTEGER})
+    </foreach>
+ </insert>
+ 
+  <!-- 修改状态 -->
+	<update id="updateStatus" parameterType="java.lang.String">
+		update hd_scan_results set status=#{status,jdbcType=VARCHAR} where SCAN_RESULTS_ID=#{scanResultId}
+	</update>
+	
+	
+	  
+  <!-- 表级样本获取列名 只取敏感字段-->
+  <select id="tableSampleSensitiveView" resultType="java.lang.String">
+  	select COLUMN_NAME from hd_scan_results where SCAN_TASK_ID=#{scanTaskId} 
+  	and TABLE_OWNER=#{owner} and TABLE_NAME=#{tableName}  and element_id!='-1'
+  </select>
+  
+  <update id="updateByScanResults" parameterType="com.zhhr.entity.ScanResults">
+    update hd_scan_results
+    <set>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME = #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="elementId != null">
+        ELEMENT_ID = #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="elementName != null">
+        ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="selectedAlgorithm != null">
+        SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="scanDate != null">
+        SCAN_DATE = #{scanDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sourceType != null">
+        SOURCE_TYPE = #{sourceType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchedCriteria != null">
+        SEARCHED_CRITERIA = #{searchedCriteria,jdbcType=INTEGER},
+      </if>
+      <if test="exportStatus != null">
+        EXPORT_STATUS = #{exportStatus,jdbcType=INTEGER},
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE = #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="matchingType != null">
+        MATCHING_TYPE = #{matchingType,jdbcType=INTEGER},
+      </if>
+       <if test="scanWay != null">
+        SCAN_WAY = #{scanWay,jdbcType=INTEGER},
+      </if>
+      
+    </set>
+    where 1=1 
+    <if test="scanTaskId != null">
+        and SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+      </if>
+      <if test="tableOwner != null">
+        and  TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+      </if>
+      <if test="tableName != null">
+        and  TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+      </if>
+      <if test="columnName != null">
+       and   COLUMN_NAME = #{columnName,jdbcType=VARCHAR}
+      </if>
+      <if test="elementId != null">
+        and  ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+      </if>
+      <if test="elementName != null">
+        and  ELEMENT_NAME = #{elementName,jdbcType=VARCHAR}
+      </if>
+      <if test="selectedAlgorithm != null">
+        and  SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR}
+      </if>
+      <if test="scanDate != null">
+       and   SCAN_DATE = #{scanDate,jdbcType=TIMESTAMP}
+      </if>
+      <!--<if test="status != null">
+        and  STATUS = #{status,jdbcType=INTEGER}
+      </if>
+      --><if test="sourceType != null">
+        and  SOURCE_TYPE = #{sourceType,jdbcType=VARCHAR}
+      </if>
+      <if test="searchedCriteria != null">
+        and  SEARCHED_CRITERIA = #{searchedCriteria,jdbcType=INTEGER}
+      </if>
+      <if test="exportStatus != null">
+        and  EXPORT_STATUS = #{exportStatus,jdbcType=INTEGER}
+      </if>
+      <if test="dataType != null">
+        and  DATA_TYPE = #{dataType,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute10 != null">
+        and  ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute9 != null">
+        and  ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute1 != null">
+        and  ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute2 != null">
+        and  ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute3 != null">
+        and  ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute4 != null">
+        and  ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute5 != null">
+        and  ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute6 != null">
+        and  ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute7 != null">
+        and  ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute8 != null">
+        and  ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+      </if>
+      <if test="createdBy != null">
+        and  CREATED_BY = #{createdBy,jdbcType=VARCHAR}
+      </if>
+      <if test="creationDate != null">
+        and  CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="lastUpdatedBy != null">
+        and  LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR}
+      </if>
+      <if test="lastUpdateDate != null">
+        and  LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="description != null">
+        and  DESCRIPTION = #{description,jdbcType=VARCHAR}
+      </if>
+      <if test="matchingType != null">
+        and  MATCHING_TYPE = #{matchingType,jdbcType=INTEGER}
+      </if>
+       <if test="scanWay != null">
+        and  SCAN_WAY = #{scanWay,jdbcType=INTEGER}
+      </if>
+  </update>
+  
+   <select id="getScanResultCountVoDetail" parameterType="java.lang.String" resultMap="ScanResultCountVoDetailMap" useCache="false">
+  		${SQL}
+  	 </select>
+  	 
+  	 
+  	 <select id="getScanResultsByUpperTableName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and UPPER(TABLE_OWNER) = UPPER(#{tableOwner,jdbcType=VARCHAR})
+    and UPPER(TABLE_NAME) = UPPER(#{tableName,jdbcType=VARCHAR})
+    and STATUS=3
+  </select>
+  
+  <select id="getScanResultsByUpperColumnName"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and UPPER(TABLE_OWNER) = UPPER(#{tableOwner,jdbcType=VARCHAR})
+    and UPPER(TABLE_NAME) = UPPER(#{tableName,jdbcType=VARCHAR})
+    and UPPER(COLUMN_NAME) = UPPER(#{columnName,jdbcType=VARCHAR}) and STATUS=3
+  </select>
+  
+   <!-- 获取表名包含敏感误扫的-->
+  <select id="getAllTableNamesByScanTaskIdAndUpperTableOwner"  resultType="java.lang.String">
+   select distinct TABLE_NAME from 
+   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
+    UPPER(TABLE_OWNER) = UPPER(#{tableOwner,jdbcType=VARCHAR}) and status in (3)
+  </select>
+
+
+  <select id="getScanResultsByUpperOwnerAndTableName"  resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from hd_scan_results
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+    and UPPER(TABLE_OWNER) = UPPER(#{tableOwner,jdbcType=VARCHAR})
+    and UPPER(TABLE_NAME) = UPPER(#{tableName,jdbcType=VARCHAR})
+  </select>
+
+    <!--  `STATUS` int(11) NOT NULL COMMENT '状态：3敏感；4误扫；  暂时不使用:1初始；2已配置脱敏；',-->
+    <select id="getCompareScanResultsByScanTaskId"  resultMap="BaseResultMap">
+        select upper(table_owner) table_owner,upper(table_name) table_name,upper(COLUMN_name) COLUMN_name,e.element_name,r.ELEMENT_ID,SELECTED_ALGORITHM,r.attribute1,SCAN_DATE
+        from hd_scan_results r,hd_element_search_details e where r.scan_task_id = #{scanTaskId} and r.ELEMENT_ID=e.ELEMENT_ID  and STATUS=3
+        and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR}
+    </select>
+
+	
+</mapper>

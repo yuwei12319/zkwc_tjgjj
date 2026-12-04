@@ -1,0 +1,1141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ScanTaskMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ScanTask">
+    <id column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="SCAN_TASK_NAME" jdbcType="VARCHAR" property="scanTaskName" />
+    <result column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="CONFIG_WAY" jdbcType="INTEGER" property="configWay" />
+    <result column="SCAN_WAY" jdbcType="INTEGER" property="scanWay" />
+    <result column="SCAN_TYPE" jdbcType="INTEGER" property="scanType" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="SUM_TOTAL" jdbcType="INTEGER" property="sumTotal" />
+    <result column="COMPLETE_TOTAL" jdbcType="INTEGER" property="completeTotal" />
+    <result column="COMPARE_STATUS" jdbcType="INTEGER" property="compareStatus" />
+    <result column="COMPARE_RETMESSAGE" jdbcType="VARCHAR" property="compareRetmessage" />
+    <result column="COMPARE_START_DATE" jdbcType="TIMESTAMP" property="compareStartDate" />
+    <result column="COMPARE_END_DATE" jdbcType="TIMESTAMP" property="compareEndDate" />
+    <result column="COMPARE_SUM_TOTAL" jdbcType="INTEGER" property="compareSumTotal" />
+    <result column="COMPARE_COMPLETE_TOTAL" jdbcType="INTEGER" property="compareCompleteTotal" />
+    <result column="TABOWNERS" jdbcType="VARCHAR" property="tabowners" />
+    <result column="SCAN_COUNT" jdbcType="INTEGER" property="scanCount" />
+    <result column="SCAN_NUMBER" jdbcType="INTEGER" property="scanNumber" />
+    <result column="SCAN_NO" jdbcType="VARCHAR" property="scanNo" />
+    <result column="SCAN_RATE" jdbcType="INTEGER" property="scanRate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="BUSINESS_TYPE" jdbcType="INTEGER" property="businessType" />
+    <result column="MATCHING_COLNAMES" jdbcType="VARCHAR" property="matchingColnames" />
+    <result column="SCAN_TASK_HIS_ID" jdbcType="VARCHAR" property="scanTaskHisId" />
+  </resultMap>
+  <!--查询手工配置的扫描任务的相关数据 用于返回给总行 -->
+  <resultMap id="BaseResultMapBranch" type="com.zhhr.entity.ScanTaskBranch">
+    <id column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="SCAN_TASK_NAME" jdbcType="VARCHAR" property="scanTaskName" />
+    <result column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="NAME" jdbcType="VARCHAR" property="sourceTargetName" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="TEMPLATE_NAME" jdbcType="VARCHAR" property="templateName" />
+    <result column="CONFIG_WAY" jdbcType="INTEGER" property="configWay" />
+    <result column="SCAN_WAY" jdbcType="INTEGER" property="scanWay" />
+    <result column="SCAN_TYPE" jdbcType="INTEGER" property="scanType" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="createName" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="SUM_TOTAL" jdbcType="INTEGER" property="sumTotal" />
+    <result column="COMPLETE_TOTAL" jdbcType="INTEGER" property="completeTotal" />
+    <result column="COMPARE_STATUS" jdbcType="INTEGER" property="compareStatus" />
+    <result column="COMPARE_RETMESSAGE" jdbcType="VARCHAR" property="compareRetmessage" />
+    <result column="COMPARE_START_DATE" jdbcType="TIMESTAMP" property="compareStartDate" />
+    <result column="COMPARE_END_DATE" jdbcType="TIMESTAMP" property="compareEndDate" />
+    <result column="COMPARE_SUM_TOTAL" jdbcType="INTEGER" property="compareSumTotal" />
+    <result column="COMPARE_COMPLETE_TOTAL" jdbcType="INTEGER" property="compareCompleteTotal" />
+    <result column="TABOWNERS" jdbcType="VARCHAR" property="tabowners" />
+    <result column="SCAN_COUNT" jdbcType="INTEGER" property="scanCount" />
+    <result column="SCAN_NUMBER" jdbcType="INTEGER" property="scanNumber" />
+    <result column="SCAN_NO" jdbcType="VARCHAR" property="scanNo" />
+    <result column="SCAN_RATE" jdbcType="INTEGER" property="scanRate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="BUSINESS_TYPE" jdbcType="INTEGER" property="businessType" />
+    <result column="MATCHING_COLNAMES" jdbcType="VARCHAR" property="matchingColnames" />
+    <result column="SCAN_TASK_HIS_ID" jdbcType="VARCHAR" property="scanTaskHisId" />
+    <result column="ORGNAME" jdbcType="VARCHAR" property="orgName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SCAN_TASK_ID, SCAN_TASK_NAME, SOURCE_TARGET_ID, TEMPLATE_ID, CONFIG_WAY, SCAN_WAY, 
+    SCAN_TYPE, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, STATUS, 
+    RETMESSAGE, START_DATE, END_DATE, SUM_TOTAL, COMPLETE_TOTAL, TABOWNERS, SCAN_COUNT, 
+    SCAN_NUMBER, SCAN_NO, SCAN_RATE, DESCRIPTION, ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, 
+    ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10, 
+    THREAD_COUNT, EXECUTE_COUNT, EXECUTE_CONDITION, BUSINESS_TYPE, MATCHING_COLNAMES, 
+    SCAN_TASK_HIS_ID,COMPARE_STATUS,COMPARE_RETMESSAGE,COMPARE_START_DATE,COMPARE_END_DATE,
+COMPARE_SUM_TOTAL,COMPARE_COMPLETE_TOTAL
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_task
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_scan_task
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.ScanTask">
+    insert into hd_scan_task (SCAN_TASK_ID, SCAN_TASK_NAME, SOURCE_TARGET_ID, 
+      TEMPLATE_ID, CONFIG_WAY, SCAN_WAY, 
+      SCAN_TYPE, LAST_UPDATE_DATE, LAST_UPDATED_BY, 
+      CREATION_DATE, CREATED_BY, STATUS, 
+      RETMESSAGE, START_DATE, END_DATE, 
+      SUM_TOTAL, COMPLETE_TOTAL, TABOWNERS, 
+      SCAN_COUNT, SCAN_NUMBER, SCAN_NO, 
+      SCAN_RATE, DESCRIPTION, ATTRIBUTE8, 
+      ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, 
+      ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, 
+      ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10, 
+      THREAD_COUNT, EXECUTE_COUNT, EXECUTE_CONDITION, 
+      BUSINESS_TYPE, MATCHING_COLNAMES, SCAN_TASK_HIS_ID
+      )
+    values (#{scanTaskId,jdbcType=VARCHAR}, #{scanTaskName,jdbcType=VARCHAR}, #{sourceTargetId,jdbcType=VARCHAR}, 
+      #{templateId,jdbcType=VARCHAR}, #{configWay,jdbcType=INTEGER}, #{scanWay,jdbcType=INTEGER}, 
+      #{scanType,jdbcType=INTEGER}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{retmessage,jdbcType=VARCHAR}, #{startDate,jdbcType=TIMESTAMP}, #{endDate,jdbcType=TIMESTAMP}, 
+      #{sumTotal,jdbcType=INTEGER}, #{completeTotal,jdbcType=INTEGER}, #{tabowners,jdbcType=VARCHAR}, 
+      #{scanCount,jdbcType=INTEGER}, #{scanNumber,jdbcType=INTEGER}, #{scanNo,jdbcType=VARCHAR}, 
+      #{scanRate,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, 
+      #{threadCount,jdbcType=INTEGER}, #{executeCount,jdbcType=INTEGER}, #{executeCondition,jdbcType=VARCHAR}, 
+      #{businessType,jdbcType=INTEGER}, #{matchingColnames,jdbcType=VARCHAR}, #{scanTaskHisId,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ScanTask">
+    insert into hd_scan_task
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID,
+      </if>
+      <if test="scanTaskName != null">
+        SCAN_TASK_NAME,
+      </if>
+      <if test="sourceTargetId != null">
+        SOURCE_TARGET_ID,
+      </if>
+      <if test="templateId != null">
+        TEMPLATE_ID,
+      </if>
+      <if test="configWay != null">
+        CONFIG_WAY,
+      </if>
+      <if test="scanWay != null">
+        SCAN_WAY,
+      </if>
+      <if test="scanType != null">
+        SCAN_TYPE,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL,
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL,
+      </if>
+      <if test="tabowners != null">
+        TABOWNERS,
+      </if>
+      <if test="scanCount != null">
+        SCAN_COUNT,
+      </if>
+      <if test="scanNumber != null">
+        SCAN_NUMBER,
+      </if>
+      <if test="scanNo != null">
+        SCAN_NO,
+      </if>
+      <if test="scanRate != null">
+        SCAN_RATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT,
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT,
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION,
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE,
+      </if>
+      <if test="matchingColnames != null">
+        MATCHING_COLNAMES,
+      </if>
+      <if test="scanTaskHisId != null">
+        SCAN_TASK_HIS_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="scanTaskId != null">
+        #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskName != null">
+        #{scanTaskName,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceTargetId != null">
+        #{sourceTargetId,jdbcType=VARCHAR},
+      </if>
+      <if test="templateId != null">
+        #{templateId,jdbcType=VARCHAR},
+      </if>
+      <if test="configWay != null">
+        #{configWay,jdbcType=INTEGER},
+      </if>
+      <if test="scanWay != null">
+        #{scanWay,jdbcType=INTEGER},
+      </if>
+      <if test="scanType != null">
+        #{scanType,jdbcType=INTEGER},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sumTotal != null">
+        #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        #{completeTotal,jdbcType=INTEGER},
+      </if>
+      <if test="tabowners != null">
+        #{tabowners,jdbcType=VARCHAR},
+      </if>
+      <if test="scanCount != null">
+        #{scanCount,jdbcType=INTEGER},
+      </if>
+      <if test="scanNumber != null">
+        #{scanNumber,jdbcType=INTEGER},
+      </if>
+      <if test="scanNo != null">
+        #{scanNo,jdbcType=VARCHAR},
+      </if>
+      <if test="scanRate != null">
+        #{scanRate,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCount != null">
+        #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCondition != null">
+        #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        #{businessType,jdbcType=INTEGER},
+      </if>
+      <if test="matchingColnames != null">
+        #{matchingColnames,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskHisId != null">
+        #{scanTaskHisId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ScanTask">
+    update hd_scan_task
+    <set>
+      <if test="scanTaskName != null">
+        SCAN_TASK_NAME = #{scanTaskName,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceTargetId != null">
+        SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR},
+      </if>
+      <if test="templateId != null">
+        TEMPLATE_ID = #{templateId,jdbcType=VARCHAR},
+      </if>
+      <if test="configWay != null">
+        CONFIG_WAY = #{configWay,jdbcType=INTEGER},
+      </if>
+      <if test="scanWay != null">
+        SCAN_WAY = #{scanWay,jdbcType=INTEGER},
+      </if>
+      <if test="scanType != null">
+        SCAN_TYPE = #{scanType,jdbcType=INTEGER},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      </if>
+
+      <if test="compareStatus != null">
+        COMPARE_STATUS = #{compareStatus,jdbcType=INTEGER},
+      </if>
+      <if test="compareRetmessage != null">
+        COMPARE_RETMESSAGE = #{compareRetmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="compareStartDate != null">
+        COMPARE_START_DATE = #{compareStartDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="compareEndDate != null">
+        COMPARE_END_DATE = #{compareEndDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="compareSumTotal != null">
+        COMPARE_SUM_TOTAL = #{compareSumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="compareCompleteTotal != null">
+        COMPARE_COMPLETE_TOTAL = #{compareCompleteTotal,jdbcType=INTEGER},
+      </if>
+
+      <if test="tabowners != null">
+        TABOWNERS = #{tabowners,jdbcType=VARCHAR},
+      </if>
+      <if test="scanCount != null">
+        SCAN_COUNT = #{scanCount,jdbcType=INTEGER},
+      </if>
+      <if test="scanNumber != null">
+        SCAN_NUMBER = #{scanNumber,jdbcType=INTEGER},
+      </if>
+      <if test="scanNo != null">
+        SCAN_NO = #{scanNo,jdbcType=VARCHAR},
+      </if>
+      <if test="scanRate != null">
+        SCAN_RATE = #{scanRate,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE = #{businessType,jdbcType=INTEGER},
+      </if>
+      <if test="matchingColnames != null">
+        MATCHING_COLNAMES = #{matchingColnames,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskHisId != null">
+        SCAN_TASK_HIS_ID = #{scanTaskHisId,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ScanTask">
+    update hd_scan_task
+    set SCAN_TASK_NAME = #{scanTaskName,jdbcType=VARCHAR},
+      SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR},
+      TEMPLATE_ID = #{templateId,jdbcType=VARCHAR},
+      CONFIG_WAY = #{configWay,jdbcType=INTEGER},
+      SCAN_WAY = #{scanWay,jdbcType=INTEGER},
+      SCAN_TYPE = #{scanType,jdbcType=INTEGER},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=INTEGER},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      TABOWNERS = #{tabowners,jdbcType=VARCHAR},
+      SCAN_COUNT = #{scanCount,jdbcType=INTEGER},
+      SCAN_NUMBER = #{scanNumber,jdbcType=INTEGER},
+      SCAN_NO = #{scanNo,jdbcType=VARCHAR},
+      SCAN_RATE = #{scanRate,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{businessType,jdbcType=INTEGER},
+      MATCHING_COLNAMES = #{matchingColnames,jdbcType=VARCHAR},
+      SCAN_TASK_HIS_ID = #{scanTaskHisId,jdbcType=VARCHAR}
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </update>
+
+   <select id="selectMapByPrimaryKey" parameterType="java.lang.String" resultType="java.util.Map">
+   select scan_task_id,scan_task_name from HD_SCAN_TASK
+  </select>
+  <!-- 扫描配置回显对应的实体 -->
+  <resultMap id="ScanTaskMap" type="com.zhhr.vo.ScanTaskBean">
+    <id column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="SCAN_TASK_NAME" jdbcType="VARCHAR" property="scanTaskName" />
+    <result column="NAME" jdbcType="VARCHAR" property="sourceName" />
+    <result column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TEMPLATE_NAME" jdbcType="VARCHAR" property="templateName" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="createName" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="SCAN_WAY" jdbcType="INTEGER" property="scanWay" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="PROGRESS" jdbcType="VARCHAR" property="execuProgress" />
+    <result column="COMPAREPROGRESS" jdbcType="VARCHAR" property="execuCompareProgress" />
+    <result column="TABOWNERS" jdbcType="VARCHAR" property="tabowners" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="SCAN_NO" jdbcType="VARCHAR" property="scanNo" />
+    <!-- zxs add -->
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="BUSINESS_TYPE" jdbcType="INTEGER" property="businessType" />
+    <result column="MATCHING_COLNAMES" jdbcType="VARCHAR" property="matchingColnames" />
+
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="COMPARE_STATUS" jdbcType="VARCHAR" property="compareStatus" />
+    <result column="COMPARE_START_DATE" jdbcType="VARCHAR" property="compareStartDate" />
+    <result column="COMPARE_END_DATE" jdbcType="VARCHAR" property="compareEndDate" />
+
+     <!-- zxs add end-->
+  </resultMap>
+  <!-- 扫描配置回显表单 (查询当前用户可以访问的-->
+    <!-- 扫描配置回显表单 (查询当前用户可以访问的-->
+  <select id="getScanConfList" resultMap="ScanTaskMap">
+	select a.scan_task_id,a.scan_task_name,b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME,
+	a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,TIMESTAMPDIFF(SECOND,a.START_DATE,a.END_DATE) progress,
+	       a.TABOWNERS,a.THREAD_COUNT,
+	a.SCAN_NO,a.BUSINESS_TYPE ,a.MATCHING_COLNAMES from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d 
+	where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+	and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=1 and a.SOURCE_TARGET_ID in 
+	(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+	<if test="scanTaskBean.scanTaskName!=null and !scanTaskBean.scanTaskName.isEmpty()">
+		and a.scan_task_name like CONCAT('%',#{scanTaskBean.scanTaskName},'%')
+	</if>
+	<if test="scanTaskBean.sourceId!=null and !scanTaskBean.sourceId.isEmpty()">
+		and a.SOURCE_TARGET_ID=#{scanTaskBean.sourceId}
+	</if>
+	<if test="scanTaskBean.status!=null">
+		and a.`STATUS`=#{scanTaskBean.status}
+	</if>
+	<if test="scanTaskBean.startDate!=null">
+		and a.START_DATE &gt; #{scanTaskBean.startDate}
+	</if>
+	<if test="scanTaskBean.endDate!=null">
+		and a.END_DATE &lt; #{scanTaskBean.endDate}
+	</if>
+	order by a.CREATION_DATE desc
+  </select>
+
+  <!-- 17-05-25  qsf 修改 后台扫描排序 -->
+  <select id="getScanConfListSort" resultMap="ScanTaskMap">
+	select a.scan_task_id,a.scan_task_name,
+	       a.COMPARE_STATUS,a.COMPARE_START_DATE,a.COMPARE_END_DATE,
+	       b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME,
+	a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,TIMESTAMPDIFF(SECOND,a.START_DATE,a.END_DATE) progress,
+    TIMESTAMPDIFF(SECOND,a.COMPARE_START_DATE,a.COMPARE_END_DATE) COMPAREPROGRESS,a.EXECUTE_CONDITION,
+	a.TABOWNERS,(LENGTH(a.TABOWNERS) - LENGTH(REPLACE(a.TABOWNERS,',',''))) num ,a.THREAD_COUNT,
+	a.SCAN_NO,a.BUSINESS_TYPE ,a.MATCHING_COLNAMES from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d 
+	where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+	and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=1 and a.SOURCE_TARGET_ID in 
+	(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+	<if test="scanTaskBean.scanTaskName!=null and !scanTaskBean.scanTaskName.isEmpty()">
+		and a.scan_task_name like CONCAT('%',#{scanTaskBean.scanTaskName},'%')
+	</if>
+	<if test="scanTaskBean.sourceId!=null and !scanTaskBean.sourceId.isEmpty()">
+		and a.SOURCE_TARGET_ID=#{scanTaskBean.sourceId}
+	</if>
+	<if test="scanTaskBean.status!=null">
+		and a.`STATUS`=#{scanTaskBean.status}
+	</if>
+	<if test="scanTaskBean.startDate!=null">
+		and a.START_DATE &gt; #{scanTaskBean.startDate}
+	</if>
+	<if test="scanTaskBean.endDate!=null">
+		and a.END_DATE &lt; #{scanTaskBean.endDate}
+	</if>
+	<!-- order by a.CREATION_DATE desc -->
+	<if test="onSortColumn!=null and onOrderColumn!=null and onSortColumn!='TABOWNERS'">
+	     order by  ${onSortColumn}    ${onOrderColumn}
+	</if>
+	<if test="onSortColumn=='TABOWNERS'">
+	     order by  num    ${onOrderColumn}
+	</if>
+  </select>
+  <!-- 查看名称是否存在 -->
+  <select id="getScanConfigByName" resultType="java.lang.Integer">
+   select count(1) from hd_scan_task where SCAN_TASK_NAME=#{scanTaskName}
+  </select>
+  
+  
+  
+  
+  
+  <!-- zxs add -->
+  <!-- 根据任务ID查询任务 -->
+  <select id="queryTaskInfoByScanTaskId"  parameterType="java.lang.String" resultMap="ScanTaskMap">
+  	select d.TEMPLATE_NAME, c.* from  (select b.`NAME` ,a.* from hd_scan_task a LEFT JOIN  hd_source_target_def b  on a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID       where scan_task_id =#{scanTaskId}
+) c LEFT JOIN hd_db_scan_template d on c.template_id = d.template_id
+  	
+  </select>
+  <!-- 查询出当前用户下所有的源库 下各个用户创建的扫描任务 -->
+  <select id ="queryAllTaskInfo" parameterType="java.lang.String" resultMap="ScanTaskMap">
+  		select c.*,d.TEMPLATE_NAME from (
+ 		select a.SCAN_TASK_NAME,a.SCAN_TASK_ID,b.`NAME`,a.TEMPLATE_ID,a.CREATION_DATE from (SELECT u.* FROM  hd_scan_task u WHERE u.CONFIG_WAY=2 AND u.SOURCE_TARGET_ID in (select m.source_target_id  from hd_source_target_def m where m.SOURCE_TARGET_ID IN(select n.SOURCE_TARGET_ID from hd_source_user n where n.USER_ID =#{userId}) and m.BUSINESS_TYPE='SOURCE')) a left join  hd_source_target_def b on a.SOURCE_TARGET_ID =b.SOURCE_TARGET_ID)c
+		left join  hd_db_scan_template d on c.TEMPLATE_ID=d.TEMPLATE_ID 
+		
+  </select>
+  <!-- 查询用户的源库的名称和id -->
+  <select id="querySourceNameAndIdByUserId" parameterType="java.lang.String" resultType="java.util.Map">
+  	SELECT C.SOURCE_TARGET_ID,C.`NAME`,C.MEDIA_TYPE FROM (select a.SOURCE_TARGET_ID,b.`NAME`,a.USER_ID,b.BUSINESS_TYPE,b.MEDIA_TYPE from hd_source_user a left join hd_source_target_def b on a.SOURCE_TARGET_ID= b.SOURCE_TARGET_ID where a.USER_ID=#{userId} and b.BUSINESS_TYPE='SOURCE')C 
+  </select>
+  <select id ="queryTaskName" resultType="java.util.HashMap">
+  	select SCAN_TASK_NAME scanTaskName, SOURCE_TARGET_ID sourceTargetId from hd_scan_task 
+  </select>
+  <!-- 根据任务id批量删除扫描任务 -->
+  <delete id="batchDeleteByScanTaskId" parameterType="java.lang.String">
+  	delete from hd_scan_task  where SCAN_TASK_ID in
+  	<foreach collection="array" item="scanTaskId" open="(" separator="," close=")" >
+  		#{scanTaskId}
+  	</foreach>
+  </delete>
+  <!-- 查询手工配置任务 用于初始化手工配置页面的datagrid -->
+  <select id="queryManualScanConfigInfo" resultMap="ScanTaskMap">
+	select a.scan_task_id,a.scan_task_name,b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME,
+	a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,(a.COMPLETE_TOTAL/a.SUM_TOTAL*100) progress,a.TABOWNERS,a.THREAD_COUNT,
+	a.SCAN_NO,a.BUSINESS_TYPE,a.MATCHING_COLNAMES from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d 
+	where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+	and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=2 and a.SOURCE_TARGET_ID in 
+	(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+	<if test="scanTaskBean.scanTaskName!=null and !scanTaskBean.scanTaskName.isEmpty()">
+		and a.scan_task_name like CONCAT('%',#{scanTaskBean.scanTaskName},'%')
+	</if>
+	<if test="scanTaskBean.sourceId!=null and !scanTaskBean.sourceId.isEmpty()">
+		and a.SOURCE_TARGET_ID=#{scanTaskBean.sourceId}
+	</if>
+	<if test="scanTaskBean.status!=null">
+		and a.`STATUS`=#{scanTaskBean.status}
+	</if>
+	<if test="scanTaskBean.startDate!=null">
+		and a.START_DATE &gt; #{scanTaskBean.startDate}
+	</if>
+	<if test="scanTaskBean.endDate!=null">
+		and a.END_DATE &lt; #{scanTaskBean.endDate}
+	</if>
+	order by a.LAST_UPDATE_DATE desc
+  </select>
+  
+  
+  
+  
+  
+  <!-- zxs add end -->
+  
+  
+  <!-- 查询扫描 -->
+  <select id="getScann" resultMap="BaseResultMap">
+		select * from hd_scan_task where 1=1 
+	<if test="sourceTargetId!=null and !sourceTargetId.isEmpty()">
+		and SOURCE_TARGET_ID =#{sourceTargetId} and status =3
+	</if>			  order by creation_date desc
+  </select>  
+  <!-- 查询扫描 -->
+  <select id="getScannListByName" resultMap="BaseResultMap">
+		select * from hd_scan_task where 1=1 
+	<if test="scanTaskName!=null and !scanTaskName.isEmpty()">
+		and scan_task_name =#{scanTaskName} 
+	</if>			
+  </select>  
+  <!-- 查询扫描用户 -->
+  <select id="getScanUsersByscanTaskId" resultType="java.lang.String">
+		select TABOWNERS from hd_scan_task where SCAN_TASK_ID=#{scanTaskId} 
+  </select>
+  <!-- 根据模板ID查询ScanTask -->
+  <select id="selectByTemplate" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_task
+    where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+  </select>
+  <!-- zxs add 2017-1-7 扫描任务模糊查询 -->
+  <select id ="indistinctQuery" parameterType="java.lang.String" resultMap="ScanTaskMap">
+  		SELECT p.* FROM(
+  		select c.*,d.TEMPLATE_NAME from (
+ 		select a.SCAN_TASK_NAME,a.SCAN_TASK_ID,b.`NAME`,a.TEMPLATE_ID,a.CREATION_DATE from 
+ 		(SELECT u.* FROM  hd_scan_task u WHERE u.CONFIG_WAY=2 AND u.SOURCE_TARGET_ID in 
+ 		(select m.source_target_id  from hd_source_target_def m where m.SOURCE_TARGET_ID IN
+ 		(select n.SOURCE_TARGET_ID from hd_source_user n where n.USER_ID =#{userId}) and m.BUSINESS_TYPE='SOURCE')) 
+ 		a left join  hd_source_target_def b on a.SOURCE_TARGET_ID =b.SOURCE_TARGET_ID)c
+		left join  hd_db_scan_template d on c.TEMPLATE_ID=d.TEMPLATE_ID ) p
+		<where>
+		<if test="queryKey !=null and !queryKey.isEmpty()">
+			
+			(
+				SCAN_TASK_NAME like CONCAT('%',#{queryKey},'%') or `NAME` like CONCAT('%',#{queryKey},'%') or
+				TEMPLATE_NAME like CONCAT ('%',#{queryKey},'%')
+			)
+			
+		</if>
+		</where>
+  </select>
+  
+  <!-- 通过源目标查询 -->
+  <select id="getScanTaskBySourceTargetId" parameterType="java.lang.String" resultMap="ScanTaskMap">
+  		select * from hd_scan_task where source_target_id =#{sourceTargetId}
+  </select>
+  
+   <!-- 根据任务编号查询ScanTask -->
+  <select id="getScanTaskIdByScanNo" resultMap="BaseResultMap">
+  		SELECT * FROM hd_scan_task WHERE SCAN_NO = #{scanNo}
+  </select>
+  
+  <!-- 根据ScanTaskId查询模板ID -->
+  <select id="getTemplateIdByTaskId" resultType="java.lang.String">
+  		SELECT TEMPLATE_ID FROM hd_scan_task WHERE SCAN_TASK_ID = #{scanTaskId}
+  </select>
+  <!-- 根据自动扫描任务id查询任务状态任务异常信息 -->
+  <select id="lookStatus" parameterType="java.lang.String" resultType="java.util.Map">
+  		SELECT a.`STATUS` statu ,a.RETMESSAGE execeptionError, (a.COMPLETE_TOTAL/a.SUM_TOTAL*100) progress from  hd_scan_task a WHERE SCAN_TASK_ID = #{scanTaskId}
+  </select>
+  
+  
+  	<!--更新任务任务结束时间为空 -->
+	<update id="updateNullScanTaskEndDate" parameterType="java.lang.String">
+		update HD_SCAN_TASK set END_DATE=null where scan_task_id=#{scanTaskId}
+	</update>
+	
+	<!-- 查询执行中的任务数量 -->
+	<select id="getTaskByscanTaskIdAndStatus" resultType="java.lang.Integer">
+		select count(1) from HD_SCAN_TASK
+    	where SCAN_TASK_ID = #{scanTaskId} and `STATUS` =1
+	</select> 
+	<!-- 修改扫描状态 -->
+	<update id="updateScanStatusByScanTaskId" parameterType="java.lang.String">
+		update HD_SCAN_TASK set status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+	</update>
+	
+	<!-- 修改扫描状态 -->
+	<update id="updateCompleteCount" parameterType="java.lang.String">
+		update HD_SCAN_TASK set COMPLETE_TOTAL= COMPLETE_TOTAL +1 where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+	</update>
+	
+	
+	<insert id="addTimedTask" parameterType="com.zhhr.vo.ScanTimedVo">
+		INSERT INTO hd_timed_task 
+		(id, task_id, exec_type, start_time, end_time, exec_time1, exec_time2, cron_expression, extend01, extend02, extend03)
+		VALUES (#{timed_id,jdbcType=VARCHAR}, #{scanTaskId,jdbcType=VARCHAR}, #{exec_type,jdbcType=INTEGER}, #{start_time,jdbcType=DATE}, 
+		#{end_time,jdbcType=DATE}, #{exec_time1,jdbcType=VARCHAR}, #{exec_time2,jdbcType=VARCHAR}, #{cron_expression,jdbcType=VARCHAR}, 
+		#{extend01,jdbcType=VARCHAR}, #{extend02,jdbcType=VARCHAR}, #{extend03,jdbcType=VARCHAR})
+  </insert>
+  
+  <update id="updateTimedTask" parameterType="com.zhhr.vo.ScanTimedVo">
+  	UPDATE hd_timed_task 
+  	SET exec_type = #{exec_type,jdbcType=INTEGER},start_time=#{start_time,jdbcType=VARCHAR},
+  	end_time=#{end_time,jdbcType=VARCHAR},exec_time1=#{exec_time1,jdbcType=VARCHAR},
+  	exec_time2=#{exec_time2,jdbcType=VARCHAR},cron_expression=#{cron_expression,jdbcType=VARCHAR} where task_id = #{scanTaskId,jdbcType=VARCHAR}
+  </update> 
+  
+  <select id="getScanTimedVoByScanTaskId" parameterType="java.lang.String" resultType="com.zhhr.vo.ScanTimedVo"> 
+  	<![CDATA[
+		SELECT id, 
+		task_id, 
+		exec_type, 
+		start_time, 
+		end_time, 
+		exec_time1, 
+		exec_time2, 
+		cron_expression, 
+		extend01, 
+		extend02, 
+		extend03 FROM hd_timed_task 
+		WHERE 
+		task_id = #{scanTaskId,jdbcType=VARCHAR}
+	]]>
+</select>
+
+<!-- selectByScanTaskName -->
+  <select id="selectByScanTaskName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_task
+    where SCAN_TASK_NAME = #{scanTaskName,jdbcType=VARCHAR}
+  </select>
+  <select id="scanCombin"  resultMap="ScanTaskMap" >
+  		select a.scan_task_id,a.scan_task_name,b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME, 
+				a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,TIMESTAMPDIFF(SECOND,a.START_DATE,a.END_DATE) progress, 
+					a.TABOWNERS,(LENGTH(a.TABOWNERS) - LENGTH(REPLACE(a.TABOWNERS,',',''))) num ,a.THREAD_COUNT, 
+						a.SCAN_NO,a.BUSINESS_TYPE ,a.MATCHING_COLNAMES ,a.ATTRIBUTE1,a.ATTRIBUTE2,a.ATTRIBUTE3
+		from hd_scan_task a,
+				hd_source_target_def b,
+					hd_db_scan_template c,
+						hd_users d 
+		where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+ 				and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=1 
+					and a.SOURCE_TARGET_ID in 
+					        (select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId}) 
+							     and  a.scan_task_id in  
+      <foreach collection="scanTaskIds" item="scanTaskId" open="(" close=")" separator=",">
+   			#{scanTaskId}
+   		</foreach>
+  </select>
+  <update id="updateByscanTaskIds">
+       update hd_scan_task set scan_task_id=#{uuid}  where scan_task_id in 
+       <foreach collection="scanTaskIds" item="scanTaskId" open="(" close=")" separator=",">
+            #{scanTaskId}
+       </foreach>
+  </update>
+   <select id="getAllScanTaskName"  resultMap="ScanTaskMap" >
+  		select  SCAN_TASK_ID, SCAN_TASK_NAME, SOURCE_TARGET_ID, TEMPLATE_ID, CONFIG_WAY, SCAN_WAY,
+                SCAN_TYPE, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, STATUS,
+                RETMESSAGE, START_DATE, END_DATE, SUM_TOTAL, COMPLETE_TOTAL, TABOWNERS, SCAN_COUNT,
+                SCAN_NUMBER, SCAN_NO, SCAN_RATE, DESCRIPTION, ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6,
+                ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10,
+                THREAD_COUNT, EXECUTE_COUNT, EXECUTE_CONDITION, BUSINESS_TYPE, MATCHING_COLNAMES,
+                SCAN_TASK_HIS_ID
+		from hd_scan_task   where creation_date &lt; '2024'
+  </select>
+  
+  <select id="getScanTask" resultType="java.util.Map">
+  	select SCAN_TASK_ID scanId,SCAN_TASK_NAME scanName from hd_scan_task where CREATED_BY =#{userId}
+  	and SCAN_TASK_ID not in
+  	<foreach collection="ids" close=")" item="id" open="(" separator=",">
+  		#{id}
+  	</foreach>
+  </select>
+  
+  <select id="getTaskByScanIds" resultMap="BaseResultMap">
+  	 select 
+    <include refid="Base_Column_List" />
+    from hd_scan_task where SCAN_TASK_ID in 
+    <foreach collection="taskIds" item="taskId" separator="," open="(" close=")">
+    	#{taskId}
+    </foreach>
+  </select>
+  
+      <!-- 17-05-25  qsf 修改 后台扫描排序 -->
+  <select id="getScanTaskListSort" resultMap="ScanTaskMap">
+	select a.scan_task_id,a.scan_task_name,b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME,
+	a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,TIMESTAMPDIFF(SECOND,a.START_DATE,a.END_DATE) progress,
+	a.TABOWNERS,(LENGTH(a.TABOWNERS) - LENGTH(REPLACE(a.TABOWNERS,',',''))) num ,a.THREAD_COUNT,
+	a.SCAN_NO,a.BUSINESS_TYPE ,a.MATCHING_COLNAMES from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d 
+	where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+	and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=1 
+	
+	and  a.SOURCE_TARGET_ID in (
+
+select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId}
+
+) 
+ 	limit 12
+  </select>
+
+
+  <!-- 查询执行中的任务数量 -->
+  <select id="getCompareTaskByscanTaskIdAndStatus" resultType="java.lang.Integer">
+    select count(1) from HD_SCAN_TASK
+    where SCAN_TASK_ID = #{scanTaskId} and `COMPARE_STATUS` =1
+  </select>
+
+  <!--更新任务任务结束时间为空 -->
+  <update id="updateNullScanTaskCompareEndDate" parameterType="java.lang.String">
+    update HD_SCAN_TASK set COMPARE_END_DATE=null where scan_task_id=#{scanTaskId}
+  </update>
+
+  <select id="lookCompareStatus" parameterType="java.lang.String" resultType="java.util.Map">
+    SELECT a.COMPARE_STATUS statu ,a.COMPARE_RETMESSAGE execeptionError, (a.COMPLETE_TOTAL/a.SUM_TOTAL*100) progress from  hd_scan_task a WHERE SCAN_TASK_ID = #{scanTaskId}
+  </select>
+
+  <update id="updateCompareScanStatusByScanTaskId" parameterType="java.lang.String">
+    update HD_SCAN_TASK set compare_status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+  </update>
+
+  <!-- 查询当天的手工配置任务 用于返回给总行 -->
+  <select id="queryBranchManualScanConfigInfo" resultMap="BaseResultMapBranch">
+    select a.*,b.`NAME`,c.TEMPLATE_NAME,d.USER_NAME from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d
+    where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+    and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=2
+    and DATE(a.LAST_UPDATE_DATE) = CURDATE()
+    order by a.LAST_UPDATE_DATE desc
+  </select>
+
+  <insert id="branchInsertBatch" parameterType="java.util.List">
+    insert into hd_scan_task_branch (SCAN_TASK_ID, SCAN_TASK_NAME, SOURCE_TARGET_ID,SOURCE_TARGET_NAME,
+                              TEMPLATE_ID, TEMPLATE_NAME, CONFIG_WAY, SCAN_WAY,
+                              SCAN_TYPE, LAST_UPDATE_DATE, LAST_UPDATED_BY,
+                              CREATION_DATE, CREATED_BY, CREATE_NAME, STATUS,
+                              RETMESSAGE, START_DATE, END_DATE,
+                              SUM_TOTAL, COMPLETE_TOTAL, TABOWNERS,
+                              SCAN_COUNT, SCAN_NUMBER, SCAN_NO,
+                              SCAN_RATE, DESCRIPTION, ATTRIBUTE8,
+                              ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5,
+                              ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2,
+                              ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10,
+                              THREAD_COUNT, EXECUTE_COUNT, EXECUTE_CONDITION,
+                              BUSINESS_TYPE, MATCHING_COLNAMES, SCAN_TASK_HIS_ID, ORGNAME
+    )
+    values
+    <foreach collection="list" item="item" index="index" separator="," >
+      (
+       #{item.scanTaskId,jdbcType=VARCHAR},
+       #{item.scanTaskName,jdbcType=VARCHAR},
+       #{item.sourceTargetId,jdbcType=VARCHAR},
+       #{item.sourceTargetName,jdbcType=VARCHAR},
+       #{item.templateId,jdbcType=VARCHAR},
+       #{item.templateName,jdbcType=VARCHAR},
+       #{item.configWay,jdbcType=INTEGER},
+       #{item.scanWay,jdbcType=INTEGER},
+       #{item.scanType,jdbcType=INTEGER},
+       #{item.lastUpdateDate,jdbcType=TIMESTAMP},
+       #{item.lastUpdatedBy,jdbcType=VARCHAR},
+       #{item.creationDate,jdbcType=TIMESTAMP},
+       #{item.createdBy,jdbcType=VARCHAR},
+       #{item.createName,jdbcType=VARCHAR},
+       #{item.status,jdbcType=INTEGER},
+       #{item.retmessage,jdbcType=VARCHAR},
+       #{item.startDate,jdbcType=TIMESTAMP},
+       #{item.endDate,jdbcType=TIMESTAMP},
+       #{item.sumTotal,jdbcType=INTEGER},
+       #{item.completeTotal,jdbcType=INTEGER},
+       #{item.tabowners,jdbcType=VARCHAR},
+       #{item.scanCount,jdbcType=INTEGER},
+       #{item.scanNumber,jdbcType=INTEGER},
+       #{item.scanNo,jdbcType=VARCHAR},
+       #{item.scanRate,jdbcType=INTEGER},
+       #{item.description,jdbcType=VARCHAR},
+       #{item.attribute8,jdbcType=VARCHAR},
+       #{item.attribute7,jdbcType=VARCHAR},
+       #{item.attribute6,jdbcType=VARCHAR},
+       #{item.attribute5,jdbcType=VARCHAR},
+       #{item.attribute4,jdbcType=VARCHAR},
+       #{item.attribute3,jdbcType=VARCHAR},
+       #{item.attribute2,jdbcType=VARCHAR},
+       #{item.attribute1,jdbcType=VARCHAR},
+       #{item.attribute9,jdbcType=VARCHAR},
+       #{item.attribute10,jdbcType=VARCHAR},
+       #{item.threadCount,jdbcType=INTEGER},
+       #{item.executeCount,jdbcType=INTEGER},
+       #{item.executeCondition,jdbcType=VARCHAR},
+       #{item.businessType,jdbcType=INTEGER},
+       #{item.matchingColnames,jdbcType=VARCHAR},
+       #{item.scanTaskHisId,jdbcType=VARCHAR},
+       #{item.orgName,jdbcType=VARCHAR}
+      )
+    </foreach>
+  </insert>
+
+  <update id="branchUpdateBatch" parameterType="java.util.List">
+    <foreach collection="list" item="item" index="index" separator=";">
+      update hd_scan_task_branch
+      set SCAN_TASK_NAME = #{item.scanTaskName,jdbcType=VARCHAR},
+      SOURCE_TARGET_ID = #{item.sourceTargetId,jdbcType=VARCHAR},
+      SOURCE_TARGET_NAME = #{item.sourceTargetName,jdbcType=VARCHAR},
+      TEMPLATE_ID = #{item.templateId,jdbcType=VARCHAR},
+      TEMPLATE_NAME = #{item.templateName,jdbcType=VARCHAR},
+      CONFIG_WAY = #{item.configWay,jdbcType=INTEGER},
+      SCAN_WAY = #{item.scanWay,jdbcType=INTEGER},
+      SCAN_TYPE = #{item.scanType,jdbcType=INTEGER},
+      LAST_UPDATE_DATE = #{item.lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{item.lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{item.creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{item.createdBy,jdbcType=VARCHAR},
+      CREATE_NAME = #{item.createName,jdbcType=VARCHAR},
+      STATUS = #{item.status,jdbcType=INTEGER},
+      RETMESSAGE = #{item.retmessage,jdbcType=VARCHAR},
+      START_DATE = #{item.startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{item.endDate,jdbcType=TIMESTAMP},
+      SUM_TOTAL = #{item.sumTotal,jdbcType=INTEGER},
+      COMPLETE_TOTAL = #{item.completeTotal,jdbcType=INTEGER},
+      TABOWNERS = #{item.tabowners,jdbcType=VARCHAR},
+      SCAN_COUNT = #{item.scanCount,jdbcType=INTEGER},
+      SCAN_NUMBER = #{item.scanNumber,jdbcType=INTEGER},
+      SCAN_NO = #{item.scanNo,jdbcType=VARCHAR},
+      SCAN_RATE = #{item.scanRate,jdbcType=INTEGER},
+      DESCRIPTION = #{item.description,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{item.attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{item.attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{item.attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{item.attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{item.attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{item.attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{item.attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{item.attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{item.attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{item.attribute10,jdbcType=VARCHAR},
+      THREAD_COUNT = #{item.threadCount,jdbcType=INTEGER},
+      EXECUTE_COUNT = #{item.executeCount,jdbcType=INTEGER},
+      EXECUTE_CONDITION = #{item.executeCondition,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{item.businessType,jdbcType=INTEGER},
+      MATCHING_COLNAMES = #{item.matchingColnames,jdbcType=VARCHAR},
+      SCAN_TASK_HIS_ID = #{item.scanTaskHisId,jdbcType=VARCHAR},
+      ORGNAME = #{item.orgName,jdbcType=VARCHAR}
+      where SCAN_TASK_NAME = #{item.scanTaskName,jdbcType=VARCHAR} AND ORGNAME = #{item.orgName,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+
+  <select id="queryScanTaskBranchAll" resultMap="BaseResultMapBranch">
+    select hstb.SCAN_TASK_NAME, hstb.ORGNAME from hd_scan_task_branch hstb
+  </select>
+
+  <!-- 查询分行手工配置任务 用于初始化配置汇总页面的datagrid -->
+  <select id="queryBranchManualScanConfig" resultMap="ScanTaskMap">
+    select a.scan_task_id,a.scan_task_name,a.SOURCE_TARGET_NAME as NAME ,a.SOURCE_TARGET_ID,a.TEMPLATE_NAME,a.TEMPLATE_ID,a.CREATE_NAME as USER_NAME,
+    a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,(a.COMPLETE_TOTAL/a.SUM_TOTAL*100) progress,a.TABOWNERS,a.THREAD_COUNT,
+    a.SCAN_NO,a.BUSINESS_TYPE,a.MATCHING_COLNAMES,a.ORGNAME from hd_scan_task_branch a
+    where a.CONFIG_WAY=2
+    <if test="scanTaskBranch.scanTaskName!=null and !scanTaskBranch.scanTaskName.isEmpty()">
+      and a.scan_task_name like CONCAT('%',#{scanTaskBranch.scanTaskName},'%')
+    </if>
+    <if test="scanTaskBranch.sourceTargetName!=null and !scanTaskBranch.sourceTargetName.isEmpty()">
+      and a.SOURCE_TARGET_NAME like CONCAT('%',#{scanTaskBranch.sourceTargetName},'%')
+    </if>
+    <if test="scanTaskBranch.status!=null">
+      and a.`STATUS`=#{scanTaskBranch.status}
+    </if>
+    <if test="scanTaskBranch.orgName!=null and !scanTaskBranch.orgName.isEmpty()">
+      and a.ORGNAME=#{scanTaskBranch.orgName}
+    </if>
+    <if test="scanTaskBranch.startDate!=null">
+      and a.START_DATE &gt; #{scanTaskBranch.startDate}
+    </if>
+    <if test="scanTaskBranch.endDate!=null">
+      and a.END_DATE &lt; #{scanTaskBranch.endDate}
+    </if>
+    order by a.LAST_UPDATE_DATE desc
+  </select>
+
+  <!-- 查询分行手工配置任务 用于初始化配置汇总页面的datagrid -->
+  <select id="selectManualScanConfig" resultMap="ScanTaskMap">
+    select a.scan_task_id,a.scan_task_name,b.`NAME`,a.SOURCE_TARGET_ID,c.TEMPLATE_NAME,a.TEMPLATE_ID,d.USER_NAME,
+    a.`STATUS`,a.SCAN_WAY,a.START_DATE,a.END_DATE,(a.COMPLETE_TOTAL/a.SUM_TOTAL*100) progress,a.TABOWNERS,a.THREAD_COUNT,
+    a.SCAN_NO,a.BUSINESS_TYPE,a.MATCHING_COLNAMES from hd_scan_task a,hd_source_target_def b,hd_db_scan_template c,hd_users d
+    where a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID and b.BUSINESS_TYPE='SOURCE' and a.TEMPLATE_ID=c.TEMPLATE_ID
+    and a.CREATED_BY=d.USER_ID and a.CONFIG_WAY=2
+    <if test="scanTaskBean.scanTaskName!=null and !scanTaskBean.scanTaskName.isEmpty()">
+      and a.scan_task_name like CONCAT('%',#{scanTaskBean.scanTaskName},'%')
+    </if>
+    <if test="scanTaskBean.sourceId!=null and !scanTaskBean.sourceId.isEmpty()">
+      and a.SOURCE_TARGET_ID=#{scanTaskBean.sourceId}
+    </if>
+    <if test="scanTaskBean.status!=null">
+      and a.`STATUS`=#{scanTaskBean.status}
+    </if>
+    <if test="scanTaskBean.startDate!=null">
+      and a.START_DATE &gt; #{scanTaskBean.startDate}
+    </if>
+    <if test="scanTaskBean.endDate!=null">
+      and a.END_DATE &lt; #{scanTaskBean.endDate}
+    </if>
+    order by a.LAST_UPDATE_DATE desc
+  </select>
+
+</mapper>

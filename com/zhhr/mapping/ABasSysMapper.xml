@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ABasSysMapper">
+	<resultMap id="BaseResultMap" type="com.zhhr.entity.ABasSys">
+		<id column="ID" jdbcType="INTEGER" property="id" />
+		<result column="SYSNAME" jdbcType="VARCHAR" property="sysName" />
+		<result column="YDCODE" jdbcType="VARCHAR" property="ydCode" />
+		<result column="REMARKS" jdbcType="VARCHAR" property="remarks" />
+		<result column="CREATENAME" jdbcType="VARCHAR" property="createName" />
+		<result column="CREATETIME" jdbcType="VARCHAR" property="createTime" />
+		<result column="BELONGKESHI" jdbcType="VARCHAR" property="belonggkeshi" />
+		<result column="ORGTAG" jdbcType="VARCHAR" property="orgTag" />
+
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, SYSNAME, YDCODE, REMARKS, CREATENAME, CREATETIME, BELONGKESHI, ORGTAG
+	</sql>
+
+
+	<insert id="insertABasSys" parameterType="com.zhhr.entity.ABasSys">
+		insert into a_bas_sys (ID, SYSNAME, YDCODE,
+		REMARKS, CREATENAME, CREATETIME, BELONGKESHI, ORGTAG
+		)
+		values
+			(#{id,jdbcType=VARCHAR}, #{sysName,jdbcType=VARCHAR},
+			#{ydCode,jdbcType=VARCHAR}, #{remarks,jdbcType=VARCHAR},
+			#{createName,jdbcType=TIMESTAMP},#{createTime,jdbcType=VARCHAR},#{belonggkeshi,jdbcType=VARCHAR},#{orgTag,jdbcType=VARCHAR}
+			)
+	</insert>
+
+	<!--   批量修改新增 -->
+	<insert id="batchInsertABasSys" parameterType="java.util.List">
+		insert into a_bas_sys (ID, SYSNAME, YDCODE,
+		REMARKS, CREATENAME, CREATETIME,BELONGKESHI, ORGTAG
+		)
+		values
+		<foreach collection="list" item="item" index="index" separator=",">
+			(#{item.id,jdbcType=VARCHAR}, #{item.sysName,jdbcType=VARCHAR},
+			#{item.ydCode,jdbcType=VARCHAR}, #{item.remarks,jdbcType=VARCHAR},
+			#{item.createName,jdbcType=TIMESTAMP},#{item.createTime,jdbcType=VARCHAR},#{item.belonggkeshi,jdbcType=VARCHAR},#{item.orgTag,jdbcType=VARCHAR}
+			)
+		</foreach>
+
+	</insert>
+
+	<update id="batchUpdateABasSys" parameterType="java.util.List">
+		<foreach collection="list" item="item" index="index" separator=";">
+			update a_bas_sys set SYSNAME= #{item.sysName,jdbcType=VARCHAR},
+			REMARKS=#{item.remarks,jdbcType=VARCHAR},
+			CREATENAME=#{item.createName,jdbcType=VARCHAR},
+			CREATETIME=#{item.createTime,jdbcType=VARCHAR},
+			BELONGKESHI=#{item.belonggkeshi,jdbcType=VARCHAR},
+			ORGTAG=#{item.orgTag,jdbcType=VARCHAR}
+			where YDCODE=#{item.ydCode,jdbcType=VARCHAR}
+		</foreach>
+	</update>
+
+	<update id="batchDelABasSys" parameterType="java.util.List">
+		<foreach collection="list" item="item" index="index" separator=";">
+			update a_bas_sys set SYSNAME= #{item.sysName,jdbcType=VARCHAR},
+			REMARKS=#{item.remarks,jdbcType=VARCHAR},
+			CREATENAME=#{item.createName,jdbcType=VARCHAR},
+			CREATETIME=#{item.createTime,jdbcType=VARCHAR},
+			BELONGKESHI=#{item.belonggkeshi,jdbcType=VARCHAR},
+			ORGTAG=#{item.orgTag,jdbcType=VARCHAR}
+			where YDCODE=#{item.ydCode,jdbcType=VARCHAR}
+		</foreach>
+	</update>
+
+	<!--查询所有-->
+	<select id="selectAbasSysAll" parameterType="java.lang.String"  resultType="java.lang.String">
+		select
+			YDCODE
+		from a_bas_sys
+	</select>
+
+	<!-- 查询最大值 -->
+	<select id="queryMaxId"   resultType="Integer">
+		select keyvalue from keytable where keyname='a_bas_sys.id'
+	</select>
+
+	<!-- 更新最大值 -->
+	<select id="updateMaxId" parameterType="java.lang.Integer"  resultType="Integer">
+		update keytable set keyvalue = #{mmax,jdbcType=INTEGER} where keyname='a_bas_sys.id' and keyvalue=#{max,jdbcType=INTEGER}
+	</select>
+
+</mapper>

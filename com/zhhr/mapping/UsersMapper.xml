@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.UsersMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Users">
+    <id column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="USER_LOGIN" jdbcType="VARCHAR" property="userLogin" />
+    <result column="USER_PASSWORD" jdbcType="VARCHAR" property="userPassword" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="userName" />
+    <result column="USER_EMAIL" jdbcType="VARCHAR" property="userEmail" />
+    <result column="USER_PHONE" jdbcType="VARCHAR" property="userPhone" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="CUSTOMER_NAME" jdbcType="VARCHAR" property="customerName" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="STATUS" jdbcType="CHAR" property="status" />
+    <result column="CHANGETEMPLATE" jdbcType="CHAR" property="changetemplate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    USER_ID, USER_LOGIN, USER_PASSWORD, USER_NAME, USER_EMAIL, USER_PHONE, START_DATE, 
+    END_DATE, CUSTOMER_NAME, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, 
+    IP_ADDRESS, DESCRIPTION, STATUS, CHANGETEMPLATE, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+    ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_users
+    where USER_ID = #{userId,jdbcType=VARCHAR}
+  </select>
+  <!-- Manual add -->
+  <select id = "queryAllUsers" resultMap="BaseResultMap">
+  	 select 
+    <include refid="Base_Column_List" />
+    from hd_users
+  </select>
+  <select id="getUser" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select * from hd_users where USER_LOGIN=#{userName,jdbcType=VARCHAR} and USER_PASSWORD=#{pwd,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_users
+    where USER_ID in 
+      <foreach collection="array" item="userId" open="(" separator="," close=")">
+    	#{userId,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+  
+   <select id="selectByPrimaryKeys" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_users
+    where USER_ID in 
+      <foreach collection="array" item="userId" open="(" separator="," close=")">
+    	#{userId,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+  
+  <insert id="insert" parameterType="com.zhhr.entity.Users">
+    insert into hd_users (USER_ID, USER_LOGIN, USER_PASSWORD, 
+      USER_NAME, USER_EMAIL, USER_PHONE, 
+      START_DATE, END_DATE, CUSTOMER_NAME, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, IP_ADDRESS, DESCRIPTION, 
+      STATUS, CHANGETEMPLATE, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, 
+      ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+      )
+    values (#{userId,jdbcType=VARCHAR}, #{userLogin,jdbcType=VARCHAR}, #{userPassword,jdbcType=VARCHAR}, 
+      #{userName,jdbcType=VARCHAR}, #{userEmail,jdbcType=VARCHAR}, #{userPhone,jdbcType=VARCHAR}, 
+      #{startDate,jdbcType=TIMESTAMP}, #{endDate,jdbcType=TIMESTAMP}, #{customerName,jdbcType=VARCHAR}, 
+      #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{ipAddress,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, 
+      #{status,jdbcType=CHAR}, #{changetemplate,jdbcType=CHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, 
+      #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.Users">
+    insert into hd_users
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        USER_ID,
+      </if>
+      <if test="userLogin != null">
+        USER_LOGIN,
+      </if>
+      <if test="userPassword != null">
+        USER_PASSWORD,
+      </if>
+      <if test="userName != null">
+        USER_NAME,
+      </if>
+      <if test="userEmail != null">
+        USER_EMAIL,
+      </if>
+      <if test="userPhone != null">
+        USER_PHONE,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="customerName != null">
+        CUSTOMER_NAME,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="changetemplate != null">
+        CHANGETEMPLATE,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="userLogin != null">
+        #{userLogin,jdbcType=VARCHAR},
+      </if>
+      <if test="userPassword != null">
+        #{userPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="userEmail != null">
+        #{userEmail,jdbcType=VARCHAR},
+      </if>
+      <if test="userPhone != null">
+        #{userPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="customerName != null">
+        #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=CHAR},
+      </if>
+      <if test="changetemplate != null">
+        #{changetemplate,jdbcType=CHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <insert id="insertBatch" parameterType="java.util.List">
+    insert into hd_users (USER_ID, USER_LOGIN, USER_PASSWORD,
+                          USER_NAME, USER_EMAIL, USER_PHONE,
+                          START_DATE, END_DATE, CUSTOMER_NAME,
+                          CREATED_BY, CREATION_DATE, LAST_UPDATED_BY,
+                          LAST_UPDATE_DATE, IP_ADDRESS, DESCRIPTION,
+                          STATUS, CHANGETEMPLATE, ATTRIBUTE1,
+                          ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4,
+                          ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7,
+                          ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+    )
+    values
+      <foreach collection="list" item="item" index="index" separator=",">
+        (#{item.userId,jdbcType=VARCHAR}, #{item.userLogin,jdbcType=VARCHAR}, #{item.userPassword,jdbcType=VARCHAR},
+        #{item.userName,jdbcType=VARCHAR}, #{item.userEmail,jdbcType=VARCHAR}, #{item.userPhone,jdbcType=VARCHAR},
+        #{item.startDate,jdbcType=TIMESTAMP}, #{item.endDate,jdbcType=TIMESTAMP}, #{item.customerName,jdbcType=VARCHAR},
+        #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR},
+        #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.ipAddress,jdbcType=VARCHAR}, #{item.description,jdbcType=VARCHAR},
+        #{item.status,jdbcType=CHAR}, #{item.changetemplate,jdbcType=CHAR}, #{item.attribute1,jdbcType=VARCHAR},
+        #{item.attribute2,jdbcType=VARCHAR}, #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR},
+        #{item.attribute5,jdbcType=VARCHAR}, #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR},
+        #{item.attribute8,jdbcType=VARCHAR}, #{item.attribute9,jdbcType=VARCHAR}, #{item.attribute10,jdbcType=VARCHAR}
+        )
+      </foreach>
+
+  </insert>
+
+  <update id="updateBatchByUserLogin" parameterType="java.util.List">
+    <foreach collection="list" item="item" index="index" separator=";">
+      update hd_users
+      set
+      USER_PASSWORD = #{item.userPassword,jdbcType=VARCHAR},
+      USER_NAME = #{item.userName,jdbcType=VARCHAR},
+      USER_EMAIL = #{item.userEmail,jdbcType=VARCHAR},
+      USER_PHONE = #{item.userPhone,jdbcType=VARCHAR},
+      START_DATE = #{item.startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{item.endDate,jdbcType=TIMESTAMP},
+      CUSTOMER_NAME = #{item.customerName,jdbcType=VARCHAR},
+      LAST_UPDATED_BY = #{item.lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{item.lastUpdateDate,jdbcType=TIMESTAMP},
+      IP_ADDRESS = #{item.ipAddress,jdbcType=VARCHAR},
+      DESCRIPTION = #{item.description,jdbcType=VARCHAR},
+      STATUS = #{item.status,jdbcType=CHAR},
+      CHANGETEMPLATE = #{item.changetemplate,jdbcType=CHAR},
+      ATTRIBUTE1 = #{item.attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{item.attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{item.attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{item.attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{item.attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{item.attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{item.attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{item.attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{item.attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{item.attribute10,jdbcType=VARCHAR}
+      where USER_LOGIN = #{item.userLogin,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+  
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Users">
+    update hd_users
+    <set>
+      <if test="userLogin != null">
+        USER_LOGIN = #{userLogin,jdbcType=VARCHAR},
+      </if>
+      <if test="userPassword != null">
+        USER_PASSWORD = #{userPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        USER_NAME = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="userEmail != null">
+        USER_EMAIL = #{userEmail,jdbcType=VARCHAR},
+      </if>
+      <if test="userPhone != null">
+        USER_PHONE = #{userPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="customerName != null">
+        CUSTOMER_NAME = #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=CHAR},
+      </if>
+      <if test="changetemplate != null">
+        CHANGETEMPLATE = #{changetemplate,jdbcType=CHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where USER_ID = #{userId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Users">
+    update hd_users
+    set USER_LOGIN = #{userLogin,jdbcType=VARCHAR},
+      USER_PASSWORD = #{userPassword,jdbcType=VARCHAR},
+      USER_NAME = #{userName,jdbcType=VARCHAR},
+      USER_EMAIL = #{userEmail,jdbcType=VARCHAR},
+      USER_PHONE = #{userPhone,jdbcType=VARCHAR},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      CUSTOMER_NAME = #{customerName,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=CHAR},
+      CHANGETEMPLATE = #{changetemplate,jdbcType=CHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where USER_ID = #{userId,jdbcType=VARCHAR}
+  </update>
+  <select id="queryByLike"   resultMap="BaseResultMap1">
+ <!--   select p.* from (
+  	select d.user_group_name,c.* from 
+  (SELECT b.user_group_id, a.* from hd_users a left join hd_user_group_relational b on a.user_id = b.user_id) c
+  left join hd_user_group d on c.user_group_id = d.user_group_id) p
+  -->
+   select p.* from (
+select d.user_group_name,
+c.USER_ID,c.USER_LOGIN,c.USER_PASSWORD,c.USER_NAME,c.USER_EMAIL,c.USER_PHONE,c.START_DATE,c.END_DATE,
+c.ORG_NAME CUSTOMER_NAME,c.CREATED_BY,c.CREATION_DATE,c.LAST_UPDATED_BY,c.LAST_UPDATE_DATE,c.IP_ADDRESS,
+c.DESCRIPTION,c.STATUS,c.USER_GROUP_ID,c.CHANGETEMPLATE,c.ATTRIBUTE1,c.ATTRIBUTE2,c.ATTRIBUTE3,c.ATTRIBUTE4,c.ATTRIBUTE5,
+c.ATTRIBUTE6,c.ATTRIBUTE7,c.ATTRIBUTE8,c.ATTRIBUTE9,c.ATTRIBUTE10
+ from 
+  (SELECT b.user_group_id, a.*,o.ORG_NAME  from hd_users a left join hd_user_group_relational b on a.user_id = b.user_id
+left join hd_organization o on a.customer_name = o.ORG_ID 
+) c
+  left join hd_user_group d on c.user_group_id = d.user_group_id) p 
+  	<where>
+  	  <if test="keyword !=null and !keyword.isEmpty() ">
+  	  
+  	  	(
+  	  	USER_LOGIN like CONCAT('%',#{keyword},'%') or 
+  	  	USER_NAME like  CONCAT('%',#{keyword},'%') or 
+  	  	USER_EMAIL like CONCAT('%',#{keyword},'%') or
+		USER_GROUP_NAME like CONCAT('%',#{keyword},'%') or 
+		CUSTOMER_NAME like CONCAT('%',#{keyword},'%'))
+  	  </if>
+  	
+  	</where>
+  	order by CREATION_DATE DESC
+  </select>
+  <!-- association query -->
+  <select id="selectAllInfo" resultMap="BaseResultMap1">
+  <!-- select d.user_group_name,c.* from 
+  (SELECT b.user_group_id, a.* from hd_users a left join hd_user_group_relational b on a.user_id = b.user_id) c
+  left join hd_user_group d on c.user_group_id = d.user_group_id order by CREATION_DATE DESC
+   -->
+   select d.USER_GROUP_NAME,
+   c.USER_ID,c.USER_LOGIN,c.USER_PASSWORD,c.USER_NAME,c.USER_EMAIL,c.USER_PHONE,c.START_DATE,c.END_DATE,
+   c.ORG_NAME CUSTOMER_NAME,c.CREATED_BY,c.CREATION_DATE,c.LAST_UPDATED_BY,c.LAST_UPDATE_DATE,c.IP_ADDRESS,
+c.DESCRIPTION,c.STATUS,c.USER_GROUP_ID,c.CHANGETEMPLATE,c.ATTRIBUTE1,c.ATTRIBUTE2,c.ATTRIBUTE3,c.ATTRIBUTE4,c.ATTRIBUTE5,
+c.ATTRIBUTE6,c.ATTRIBUTE7,c.ATTRIBUTE8,c.ATTRIBUTE9,c.ATTRIBUTE10 
+from 
+  (SELECT b.user_group_id, a.*,o.ORG_NAME from hd_users a left join hd_user_group_relational b on a.user_id = b.user_id
+	left join hd_organization o on a.customer_name = o.ORG_ID 
+) c
+  left join hd_user_group d on c.user_group_id = d.user_group_id
+ order by CREATION_DATE DESC
+  
+  
+  
+  
+  
+  
+  </select>
+  
+  <resultMap id="BaseResultMap1" type="com.zhhr.vo.UserAndGroup">
+    <id column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="USER_LOGIN" jdbcType="VARCHAR" property="userLogin" />
+    <result column="USER_PASSWORD" jdbcType="VARCHAR" property="userPassword" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="userName" />
+    <result column="USER_EMAIL" jdbcType="VARCHAR" property="userEmail" />
+    <result column="USER_PHONE" jdbcType="VARCHAR" property="userPhone" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="CUSTOMER_NAME" jdbcType="VARCHAR" property="customerName" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="STATUS" jdbcType="CHAR" property="status" />
+    <!--  -->
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="TYPE" jdbcType="VARCHAR" property="type" />
+    <result column="ENABLED_FLAG" jdbcType="CHAR" property="enabledFlag" />
+    <result column="PARENT_ID" jdbcType="VARCHAR" property="parentId" />
+    <result column="MENU_ITEM_SEQ" jdbcType="INTEGER" property="menuItemSeq" />
+    <result column="MENU_URL" jdbcType="VARCHAR" property="menuUrl" />
+    <result column="ENCRYPT_KEY" jdbcType="VARCHAR" property="encryptKey" />
+    <result column="USER_GROUP_ID" jdbcType="VARCHAR" property="userGroupId" />
+    <result column="MENU_ID" jdbcType="VARCHAR" property="menuId" />
+    <result column="CHANGETEMPLATE" jdbcType="CHAR" property="changetemplate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="USER_GROUP_NAME" jdbcType="VARCHAR" property="userGroupName" />
+  </resultMap>
+   <!-- association query end -->
+  <!-- query user authority -->
+  <select id ="selectAuthority" parameterType="java.lang.String" resultMap="BaseResultMap1" >
+  <!-- 
+  	select * from hd_menu_items where id in (
+  		select MENU_ID from hd_menu_authority where user_group_id =
+  			(select user_group_id from hd_user_group_relational where user_id =
+  	 			( select user_id from hd_users where  USER_LOGIN=#{userName,jdbcType=VARCHAR} and USER_PASSWORD=#{pwd,jdbcType=VARCHAR}
+  	 			 )
+  	 		)
+  	)
+  	 -->
+  	select e.* ,f.* from 
+		(select c.user_login,c.user_id ,c.user_group_id,d.MENU_ID from 
+   		(select a.user_login,a.user_id,b.user_group_id  from hd_users a left join hd_user_group_relational b on a.user_id =b.user_id where a.USER_LOGIN=#{userName,jdbcType=VARCHAR} and a.USER_PASSWORD=#{pwd,jdbcType=VARCHAR}) c
+  		left join hd_menu_authority d on c.user_group_id = d.user_group_id) e left join hd_menu_items f  on e.menu_id = f.id
+  </select>
+  <!-- query user database -->
+   <resultMap id="BaseResultMap2" type="com.zhhr.entity.Users">
+       <id column="USER_ID" jdbcType="VARCHAR" property="userId" />
+   	 <result column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="NAME" jdbcType="VARCHAR" property="sourceOrTargetName" />
+    <result column="BUSINESS_TYPE" jdbcType="VARCHAR" property="type" />
+	<result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+   </resultMap>
+   <!-- 查询已授权到当前用户下的源或目标库 -->
+  <select id="getSourceName" parameterType="java.lang.String" resultMap="BaseResultMap2">
+ 		select * from 
+			(SELECT a.SOURCE_TARGET_ID,a.`NAME`,b.USER_ID ,a.BUSINESS_TYPE ,b.DESCRIPTION FROM  hd_source_target_def a LEFT JOIN hd_source_user b on a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID) c
+		where c.USER_ID=#{userId,jdbcType=VARCHAR}
+		<if test="!type.isEmpty()">
+		 and c.BUSINESS_TYPE=#{type,jdbcType=VARCHAR}
+		 </if>
+  </select>
+  <!-- 获得不是当前用户下的源库或着 目标库，根据type判断源或目标-->
+  <select id="getUnauthorizedSourceName" parameterType="java.lang.String" resultMap="BaseResultMap2">
+  
+  select * from hd_source_target_def where SOURCE_TARGET_ID not in
+    
+   (select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId,jdbcType=VARCHAR}) 
+ 
+     and business_type=#{type,jdbcType=VARCHAR}
+  <!--  
+  	select * from (
+	select a.source_target_id, a.`NAME`,b.USER_ID ,a.BUSINESS_TYPE  from hd_source_target_def a  
+	LEFT JOIN hd_source_user b on a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID) c  where (c.USER_ID!=#{userId,jdbcType=VARCHAR}  or c.USER_ID is  null) 
+	and c.BUSINESS_TYPE=#{type,jdbcType=VARCHAR}
+  -->
+  </select>
+  
+    <!--查询未分配到用户组的用户  -->
+  <select id="getUnAuthorityUserByuserGroupId" resultType="java.util.HashMap">
+  <!--  
+  	select USER_ID,USER_LOGIN from hd_users where USER_ID not in 
+  	(select USER_ID from hd_user_group_relational where USER_GROUP_ID=#{userGroupId})
+  	-->
+  	select USER_ID,USER_LOGIN from hd_users where user_id not in (select USER_ID from hd_user_group_relational);
+  </select>
+  <select id="querySourceAndTargetIdByUserId" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	select SOURCE_TARGET_ID as sourceTargetId FROM HD_SOURCE_USER WHERE USER_ID =#{userId}
+  </select>
+  
+  
+   <!--查询未分配到用户组的用户  -->
+  <select id="getUnAuthorityUser" resultType="java.util.HashMap">
+  	select USER_ID,USER_LOGIN from hd_users 
+  </select>
+  <!-- 校验用户登陆名称 -->
+  <select id="queryUserLoginName" parameterType="java.lang.String" resultType="java.lang.String">
+  	select USER_LOGIN from hd_users  where USER_LOGIN = #{userLogin,jdbcType=VARCHAR} 
+  </select>
+   <!-- 根据 用户名 姓名 查询 user -->
+   <select id="getUsers" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select <include refid="Base_Column_List" /> from hd_users  where USER_NAME = #{userName,jdbcType=VARCHAR} and USER_PASSWORD=#{userPassword,jdbcType=VARCHAR}
+ 	 </select>
+  <!-- 根据 登录名 查询 user信息 -->
+   <select id="selectByUserLogin" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select <include refid="Base_Column_List" /> from hd_users  where USER_LOGIN = #{userLogin,jdbcType=VARCHAR} 
+  </select>
+  
+  <insert id="addLoginRecord" parameterType="java.util.Map">
+  	INSERT INTO hd_user_login 
+	(id, 
+	user_id, 
+	IP_ADDRESS, 
+	login_date
+	)
+	VALUES
+	(#{id,jdbcType=VARCHAR}, 
+	#{userId,jdbcType=VARCHAR}, 
+	#{ipAddress,jdbcType=VARCHAR}, 
+	#{time,jdbcType=TIMESTAMP}
+	);
+  </insert>
+    <select id="selectByUserName" parameterType="java.lang.String" resultType="java.lang.String">
+  	select USER_ID from hd_users  where USER_LOGIN = #{name,jdbcType=VARCHAR} 
+  </select>
+  
+  
+   <select id="getUserByExternalUserName" parameterType="java.lang.String" resultMap="BaseResultMap">
+  select users.* from hd_external_users ex_user,hd_external_users_relation ex_user_rel,hd_users users
+where ex_user.USER_LOGIN =   ex_user_rel.EXTERNAL_USER and users.USER_LOGIN = ex_user_rel.INTERNAL_USER
+and ex_user.USER_LOGIN=#{name,jdbcType=VARCHAR} 
+	</select>
+<!-- LDAP 登陆 开始 -->
+  <select id="getUserByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select a.*,c.ATTRIBUTE1 groupattribute1,c.ATTRIBUTE2 groupattribute2,
+           c.ATTRIBUTE3 groupattribute3,c.ATTRIBUTE4 groupattribute4,
+           c.ATTRIBUTE5 groupattribute5  
+           from hd_users a 
+		left join hd_user_group_relational b on a.user_id =b.user_id 
+		left join hd_user_group c on c.user_group_id =b.user_group_id  where upper(a.USER_LOGIN)=upper(#{userName,jdbcType=VARCHAR})
+  </select>
+  
+  <select id="getUserByUserLogin" parameterType="java.lang.String" resultMap="BaseResultMap">
+	select * from hd_users where user_login =#{userLogin,jdbcType=VARCHAR}
+  </select>
+  
+  <!-- LDAP 登陆 结束 -->
+  <select id ="selectAuthorityByName" parameterType="java.lang.String" resultMap="BaseResultMap1" >
+  	select e.* ,f.*, 
+  	(select m.attribute1 from hd_user_group m where m.user_group_id = e.user_group_id) as groupattribute1,
+    (select m.attribute2 from hd_user_group m where m.user_group_id = e.user_group_id) as groupattribute2,
+    (select m.attribute3 from hd_user_group m where m.user_group_id = e.user_group_id) as groupattribute3,
+    (select m.attribute4 from hd_user_group m where m.user_group_id = e.user_group_id) as groupattribute4,
+    (select m.attribute5 from hd_user_group m where m.user_group_id = e.user_group_id) as groupattribute5 from 
+		(select c.user_login,c.user_id ,c.user_group_id,d.MENU_ID from 
+   		(select a.user_login,a.user_id,b.user_group_id  from hd_users a left join hd_user_group_relational b on a.user_id =b.user_id where upper(a.USER_LOGIN)=upper(#{userName,jdbcType=VARCHAR}) ) c
+  		left join hd_menu_authority d on c.user_group_id = d.user_group_id) e left join hd_menu_items f  on e.menu_id = f.id
+  </select>
+  <select id ="selectGroupByName" parameterType="java.lang.String" resultMap="BaseResultMap1" >
+  	select USER_GROUP_NAME  from hd_users a 
+		left join hd_user_group_relational b on a.user_id =b.user_id 
+		left join hd_user_group c on c.user_group_id =b.user_group_id  where upper(a.USER_LOGIN)=upper(#{userName,jdbcType=VARCHAR} )
+  </select>
+  
+    <select id="getApplySourceName" parameterType="java.lang.String" resultMap="BaseResultMap2">
+ 		select * from 
+			(SELECT a.SOURCE_TARGET_ID,a.`NAME`,b.USER_ID ,a.BUSINESS_TYPE ,b.DESCRIPTION
+			,b.attribute1 
+			 FROM  
+			 
+			hd_source_target_def a LEFT JOIN hd_apply_source_user b on a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID) c
+		where c.attribute1=#{userId,jdbcType=VARCHAR}
+		<if test="!type.isEmpty()">
+		 and c.BUSINESS_TYPE=#{type,jdbcType=VARCHAR}
+		 </if>
+  </select>
+  
+    <!-- 获得不是当前用户下的源库或着 目标库，根据type判断源或目标-->
+  <select id="getUnauthorizedApplySourceName" parameterType="java.lang.String" resultMap="BaseResultMap2">
+  
+  select * from hd_source_target_def where SOURCE_TARGET_ID not in
+    
+   (select SOURCE_TARGET_ID from hd_apply_source_user where USER_ID=#{userId,jdbcType=VARCHAR}) 
+ 
+     and business_type=#{type,jdbcType=VARCHAR}
+  <!--  
+  	select * from (
+	select a.source_target_id, a.`NAME`,b.USER_ID ,a.BUSINESS_TYPE  from hd_source_target_def a  
+	LEFT JOIN hd_source_user b on a.SOURCE_TARGET_ID=b.SOURCE_TARGET_ID) c  where (c.USER_ID!=#{userId,jdbcType=VARCHAR}  or c.USER_ID is  null) 
+	and c.BUSINESS_TYPE=#{type,jdbcType=VARCHAR}
+  -->
+  </select>
+  
+   <select id = "queryAllUserIDs" resultType="java.lang.String">
+  	<!-- select CONCAT('"',USER_ID,'"') as USER_ID  from hd_users --> 
+  	 
+  	  select USER_ID from hd_users
+  	  
+  </select>
+
+  <select id="queryByCustomerName" resultMap="BaseResultMap">
+    select u.*,o.DEPT_CODE,o.ORG_NAME from hd_users u LEFT JOIN hd_organization o on u.CUSTOMER_NAME= o.ORG_ID
+    where  CUSTOMER_NAME in
+    <foreach collection="customerNameList" item="item" open="(" close=")" separator=",">
+      #{item}
+    </foreach>
+  </select>
+  
+</mapper>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.UsersSyncMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.UsersSync">
+    <id column="USER_SYNC_ID" jdbcType="VARCHAR" property="userSyncId" />
+    <result column="USER_SYNC_NAME" jdbcType="VARCHAR" property="userSyncName" />
+    <result column="USER_SYNC_URL" jdbcType="VARCHAR" property="userSyncUrl" />
+    <result column="SYNC_COUNT" jdbcType="INTEGER" property="syncCount" />
+    <result column="STATUS" jdbcType="CHAR" property="status" />
+    <result column="MESSAGE" jdbcType="VARCHAR" property="message" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    USER_SYNC_ID, USER_SYNC_NAME, USER_SYNC_URL, SYNC_COUNT, STATUS, MESSAGE, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE,
+    ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectAllInfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from hd_users_sync
+    ORDER BY CREATION_DATE DESC
+  </select>
+  <insert id="insert" parameterType="com.zhhr.entity.UsersSync">
+    insert into hd_users_sync (USER_SYNC_NAME, USER_SYNC_URL,
+                               SYNC_COUNT, STATUS, MESSAGE,
+                               CREATED_BY, CREATION_DATE, LAST_UPDATED_BY,
+                               LAST_UPDATE_DATE,ATTRIBUTE1,
+                               ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4,
+                               ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7,
+                               ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+    )
+    values (#{userSyncName,jdbcType=VARCHAR}, #{userSyncUrl,jdbcType=VARCHAR},
+            #{syncCount,jdbcType=INTEGER}, #{status,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR},
+            #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR},
+            #{lastUpdateDate,jdbcType=TIMESTAMP},#{attribute1,jdbcType=VARCHAR},
+            #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR},
+            #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR},
+            #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}
+           )
+  </insert>
+  
+</mapper>

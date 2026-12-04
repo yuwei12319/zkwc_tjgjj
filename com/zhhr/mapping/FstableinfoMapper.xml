@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.FstableinfoMapper">
+	
+    <select id="findbyid" parameterType="Integer" resultMap="FstableInfoResult">
+        select * from fstable_info where id=#{id}
+    </select>
+    
+    <select id="getCount" resultType="java.lang.Integer">
+		select count(1)
+		from
+		fstable_info where taskId=#{taskId}
+  </select>
+    
+    <delete  id="delete" parameterType="java.util.Map">
+    	delete from fstable_info where taskId=#{taskId} and `user`=#{user} 
+    	<if test="ftable != null">
+    		 and ftable=#{ftable}
+    	</if>
+    	<if test="stable != null">
+    		 and stable=#{stable}
+    	</if>
+    </delete>
+    
+    <delete  id="deleteByTaskIdAndTableOwner" parameterType="String">
+    	delete from fstable_info where taskId=#{taskId} and 
+    </delete>
+    
+    <insert id="insert" parameterType="org.xli.mapper.FstableInfo">
+        insert into fstable_info(taskId,ftable,stable,remark,user) values(#{taskId},#{ftable},#{stable},#{remark},#{user})
+    </insert>
+    
+    <resultMap type="org.xli.mapper.FstableInfo" id="FstableInfoResult">
+        <id property="id" column="id"/>
+        <result property="taskId" column="taskId"/>
+        <result property="ftable" column="ftable"/>
+        <result property="stable" column="stable"/>
+        <result property="remark" column="remark"/>
+         <result property="user" column="user"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ZxTmDetailMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ZxTmDetail">
+    <id column="SENSITIVE_FIELD" jdbcType="INTEGER" property="sensitiveField" />
+    <id column="TM_TABLE" jdbcType="INTEGER" property="tmTable" />
+    <id column="TM_STARTDATE" jdbcType="TIMESTAMP" property="tmStartdate" />
+    <id column="TM_ENDDATE" jdbcType="TIMESTAMP" property="tmEnddate" />
+    <id column="APPNO" jdbcType="VARCHAR" property="appno" />
+    <result column="DATABASE" jdbcType="VARCHAR" property="database" />
+    <result column="SENSITIVE_TYPE" jdbcType="INTEGER" property="sensitiveType" />
+    <result column="TM_TYPE" jdbcType="CHAR" property="tmType" />
+    <result column="TM_RESOURCE_INDEX" jdbcType="CHAR" property="tmResourceIndex" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SENSITIVE_FIELD, TM_TABLE, TM_STARTDATE, TM_ENDDATE, APPNO, DATABASE, SENSITIVE_TYPE, 
+    TM_TYPE, TM_RESOURCE_INDEX
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="com.zhhr.entity.ZxTmDetailKey" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from zx_tm_detail
+    where SENSITIVE_FIELD = #{sensitiveField,jdbcType=INTEGER}
+      and TM_TABLE = #{tmTable,jdbcType=INTEGER}
+      and TM_STARTDATE = #{tmStartdate,jdbcType=TIMESTAMP}
+      and TM_ENDDATE = #{tmEnddate,jdbcType=TIMESTAMP}
+      and APPNO = #{appno,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="com.zhhr.entity.ZxTmDetailKey">
+    delete from zx_tm_detail
+    where SENSITIVE_FIELD = #{sensitiveField,jdbcType=INTEGER}
+      and TM_TABLE = #{tmTable,jdbcType=INTEGER}
+      and TM_STARTDATE = #{tmStartdate,jdbcType=TIMESTAMP}
+      and TM_ENDDATE = #{tmEnddate,jdbcType=TIMESTAMP}
+      and APPNO = #{appno,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.ZxTmDetail">
+    insert into zx_tm_detail (SENSITIVE_FIELD, TM_TABLE, TM_STARTDATE, 
+      TM_ENDDATE, APPNO, `DATABASE`, 
+      SENSITIVE_TYPE, TM_TYPE, TM_RESOURCE_INDEX
+      )
+    values (#{sensitiveField,jdbcType=INTEGER}, #{tmTable,jdbcType=INTEGER}, #{tmStartdate,jdbcType=TIMESTAMP}, 
+      #{tmEnddate,jdbcType=TIMESTAMP}, #{appno,jdbcType=VARCHAR}, #{database,jdbcType=VARCHAR}, 
+      #{sensitiveType,jdbcType=INTEGER}, #{tmType,jdbcType=CHAR}, #{tmResourceIndex,jdbcType=CHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ZxTmDetail">
+    insert into zx_tm_detail
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sensitiveField != null">
+        SENSITIVE_FIELD,
+      </if>
+      <if test="tmTable != null">
+        TM_TABLE,
+      </if>
+      <if test="tmStartdate != null">
+        TM_STARTDATE,
+      </if>
+      <if test="tmEnddate != null">
+        TM_ENDDATE,
+      </if>
+      <if test="appno != null">
+        APPNO,
+      </if>
+      <if test="database != null">
+        `DATABASE`,
+      </if>
+      <if test="sensitiveType != null">
+        SENSITIVE_TYPE,
+      </if>
+      <if test="tmType != null">
+        TM_TYPE,
+      </if>
+      <if test="tmResourceIndex != null">
+        TM_RESOURCE_INDEX,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sensitiveField != null">
+        #{sensitiveField,jdbcType=INTEGER},
+      </if>
+      <if test="tmTable != null">
+        #{tmTable,jdbcType=INTEGER},
+      </if>
+      <if test="tmStartdate != null">
+        #{tmStartdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="tmEnddate != null">
+        #{tmEnddate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="appno != null">
+        #{appno,jdbcType=VARCHAR},
+      </if>
+      <if test="database != null">
+        #{database,jdbcType=VARCHAR},
+      </if>
+      <if test="sensitiveType != null">
+        #{sensitiveType,jdbcType=INTEGER},
+      </if>
+      <if test="tmType != null">
+        #{tmType,jdbcType=CHAR},
+      </if>
+      <if test="tmResourceIndex != null">
+        #{tmResourceIndex,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ZxTmDetail">
+    update zx_tm_detail
+    <set>
+      <if test="database != null">
+        `DATABASE` = #{database,jdbcType=VARCHAR},
+      </if>
+      <if test="sensitiveType != null">
+        SENSITIVE_TYPE = #{sensitiveType,jdbcType=INTEGER},
+      </if>
+      <if test="tmType != null">
+        TM_TYPE = #{tmType,jdbcType=CHAR},
+      </if>
+      <if test="tmResourceIndex != null">
+        TM_RESOURCE_INDEX = #{tmResourceIndex,jdbcType=CHAR},
+      </if>
+    </set>
+    where SENSITIVE_FIELD = #{sensitiveField,jdbcType=INTEGER}
+      and TM_TABLE = #{tmTable,jdbcType=INTEGER}
+      and TM_STARTDATE = #{tmStartdate,jdbcType=TIMESTAMP}
+      and TM_ENDDATE = #{tmEnddate,jdbcType=TIMESTAMP}
+      and APPNO = #{appno,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ZxTmDetail">
+    update zx_tm_detail
+    set `DATABASE` = #{database,jdbcType=VARCHAR},
+      SENSITIVE_TYPE = #{sensitiveType,jdbcType=INTEGER},
+      TM_TYPE = #{tmType,jdbcType=CHAR},
+      TM_RESOURCE_INDEX = #{tmResourceIndex,jdbcType=CHAR}
+    where SENSITIVE_FIELD = #{sensitiveField,jdbcType=INTEGER}
+      and TM_TABLE = #{tmTable,jdbcType=INTEGER}
+      and TM_STARTDATE = #{tmStartdate,jdbcType=TIMESTAMP}
+      and TM_ENDDATE = #{tmEnddate,jdbcType=TIMESTAMP}
+      and APPNO = #{appno,jdbcType=VARCHAR}
+  </update>
+  
+  <select id="selectDbG" resultMap="BaseResultMap">
+  		select `DATABASE`,SENSITIVE_TYPE,SENSITIVE_FIELD,TM_TABLE,TM_STARTDATE,TM_ENDDATE,APPNO,TM_TYPE,TM_RESOURCE_INDEX from zx_tm_detail where TM_TYPE ='C' and TM_RESOURCE_INDEX ='G'
+  </select>
+  <select id="selectFileG" resultMap="BaseResultMap">
+  		select * from zx_tm_detail where TM_TYPE ='A' and TM_RESOURCE_INDEX ='G'
+  </select>  
+  <select id="selectD" resultMap="BaseResultMap">
+  		select * from zx_tm_detail where TM_RESOURCE_INDEX ='D'
+  </select> 
+  
+  <select id="dgCollectDetail" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		${SQL}
+  </select>
+  
+</mapper>

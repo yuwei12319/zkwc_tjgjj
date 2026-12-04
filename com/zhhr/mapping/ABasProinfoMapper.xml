@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ABasProinfoMapper">
+	<resultMap id="BaseResultMap" type="com.zhhr.entity.ABasProinfo">
+		<id column="ID" jdbcType="INTEGER" property="id" />
+		<result column="XMCODE" jdbcType="VARCHAR" property="xmcode" />
+		<result column="XMNAME" jdbcType="VARCHAR" property="xmname" />
+		<result column="REMARKS" jdbcType="VARCHAR" property="remarks" />
+		<result column="CREATENAME" jdbcType="VARCHAR" property="createname" />
+		<result column="CREATETIME" jdbcType="VARCHAR" property="createtime" />
+		<result column="PRO_STATUS" jdbcType="VARCHAR" property="proStatus" />
+
+		<result column="JZC_ID" jdbcType="VARCHAR" property="jzc_id" />
+		<result column="PROJECTTYPE" jdbcType="VARCHAR" property="projectType" />
+		<result column="RSVSTR2_SA" jdbcType="VARCHAR" property="rsvStr2_SA" />
+		<result column="TESTMANAGER" jdbcType="VARCHAR" property="testManager" />
+		<result column="TESTPRINCIPAL" jdbcType="VARCHAR" property="testPrincipal" />
+		<result column="EXPLOITPRINCIPAL" jdbcType="VARCHAR" property="exploitPrincipal" />
+		<result column="TECHNICALMANAGER" jdbcType="VARCHAR" property="technicalManager" />
+		<result column="PLANSTARTDATE" jdbcType="VARCHAR" property="planStartDate" />
+		<result column="PLANENDDATE" jdbcType="VARCHAR" property="planEndDate" />
+		<result column="CLASSID" jdbcType="VARCHAR" property="classId" />
+		<result column="STATUSID" jdbcType="VARCHAR" property="statusId" />
+		<result column="PARENTPROJECTCODE" jdbcType="VARCHAR" property="parentProjectCode" />
+		<result column="PMOLEADERCODE" jdbcType="VARCHAR" property="pmoLeaderCode" />
+		<result column="END_DATE" jdbcType="VARCHAR" property="endDate" />
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, XMCODE, XMNAME, REMARKS, CREATENAME, CREATETIME, PRO_STATUS,JZC_ID,PROJECTTYPE,RSVSTR2_SA,TESTMANAGER,TESTPRINCIPAL,EXPLOITPRINCIPAL,
+TECHNICALMANAGER,PLANSTARTDATE,PLANENDDATE,CLASSID,STATUSID,PARENTPROJECTCODE,PMOLEADERCODE,END_DATE
+	</sql>
+	<select id="selectByPrimaryKey" parameterType="java.lang.Integer"
+		resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from a_bas_proinfo
+		where ID = #{id,jdbcType=INTEGER}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+		delete from a_bas_proinfo
+		where ID = #{id,jdbcType=INTEGER}
+  </delete>
+	<insert id="insert" parameterType="com.zhhr.entity.ABasProinfo">
+		insert into a_bas_proinfo (ID, XMCODE, XMNAME,
+								   REMARKS, CREATENAME, CREATETIME,
+								   PRO_STATUS, jzc_id, projectType,
+								   rsvStr2_SA, testManager, testPrincipal,
+								   exploitPrincipal, technicalManager, planStartDate,
+								   planEndDate, classId, statusId,
+								   parentProjectCode, pmoLeaderCode)
+		values (#{id,jdbcType=INTEGER}, #{xmcode,jdbcType=VARCHAR}, #{xmname,jdbcType=VARCHAR},
+				#{remarks,jdbcType=VARCHAR}, #{createname,jdbcType=VARCHAR}, #{createtime,jdbcType=VARCHAR},
+				#{proStatus,jdbcType=VARCHAR}, #{jzcId,jdbcType=VARCHAR}, #{projecttype,jdbcType=VARCHAR},
+				#{rsvstr2Sa,jdbcType=VARCHAR}, #{testmanager,jdbcType=VARCHAR}, #{testprincipal,jdbcType=VARCHAR},
+				#{exploitprincipal,jdbcType=VARCHAR}, #{technicalmanager,jdbcType=VARCHAR}, #{planstartdate,jdbcType=VARCHAR},
+				#{planenddate,jdbcType=VARCHAR}, #{classid,jdbcType=VARCHAR}, #{statusid,jdbcType=VARCHAR},
+				#{parentprojectcode,jdbcType=VARCHAR}, #{pmoleadercode,jdbcType=VARCHAR})
+  </insert>
+	<insert id="insertSelective" parameterType="com.zhhr.entity.ABasProinfo">
+		insert into a_bas_proinfo
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="xmcode != null">
+				XMCODE,
+			</if>
+			<if test="xmname != null">
+				XMNAME,
+			</if>
+			<if test="remarks != null">
+				REMARKS,
+			</if>
+			<if test="createname != null">
+				CREATENAME,
+			</if>
+			<if test="createtime != null">
+				CREATETIME,
+			</if>
+			<if test="proStatus != null">
+				PRO_STATUS,
+			</if>
+			<if test="jzcId != null">
+				jzc_id,
+			</if>
+			<if test="projecttype != null">
+				projectType,
+			</if>
+			<if test="rsvstr2Sa != null">
+				rsvStr2_SA,
+			</if>
+			<if test="testmanager != null">
+				testManager,
+			</if>
+			<if test="testprincipal != null">
+				testPrincipal,
+			</if>
+			<if test="exploitprincipal != null">
+				exploitPrincipal,
+			</if>
+			<if test="technicalmanager != null">
+				technicalManager,
+			</if>
+			<if test="planstartdate != null">
+				planStartDate,
+			</if>
+			<if test="planenddate != null">
+				planEndDate,
+			</if>
+			<if test="classid != null">
+				classId,
+			</if>
+			<if test="statusid != null">
+				statusId,
+			</if>
+			<if test="parentprojectcode != null">
+				parentProjectCode,
+			</if>
+			<if test="pmoleadercode != null">
+				pmoLeaderCode,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=INTEGER},
+			</if>
+			<if test="xmcode != null">
+				#{xmcode,jdbcType=VARCHAR},
+			</if>
+			<if test="xmname != null">
+				#{xmname,jdbcType=VARCHAR},
+			</if>
+			<if test="remarks != null">
+				#{remarks,jdbcType=VARCHAR},
+			</if>
+			<if test="createname != null">
+				#{createname,jdbcType=VARCHAR},
+			</if>
+			<if test="createtime != null">
+				#{createtime,jdbcType=VARCHAR},
+			</if>
+			<if test="proStatus != null">
+				#{proStatus,jdbcType=VARCHAR},
+			</if>
+			<if test="jzcId != null">
+				#{jzcId,jdbcType=VARCHAR},
+			</if>
+			<if test="projecttype != null">
+				#{projecttype,jdbcType=VARCHAR},
+			</if>
+			<if test="rsvstr2Sa != null">
+				#{rsvstr2Sa,jdbcType=VARCHAR},
+			</if>
+			<if test="testmanager != null">
+				#{testmanager,jdbcType=VARCHAR},
+			</if>
+			<if test="testprincipal != null">
+				#{testprincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="exploitprincipal != null">
+				#{exploitprincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="technicalmanager != null">
+				#{technicalmanager,jdbcType=VARCHAR},
+			</if>
+			<if test="planstartdate != null">
+				#{planstartdate,jdbcType=VARCHAR},
+			</if>
+			<if test="planenddate != null">
+				#{planenddate,jdbcType=VARCHAR},
+			</if>
+			<if test="classid != null">
+				#{classid,jdbcType=VARCHAR},
+			</if>
+			<if test="statusid != null">
+				#{statusid,jdbcType=VARCHAR},
+			</if>
+			<if test="parentprojectcode != null">
+				#{parentprojectcode,jdbcType=VARCHAR},
+			</if>
+			<if test="pmoleadercode != null">
+				#{pmoleadercode,jdbcType=VARCHAR},
+			</if>
+		</trim>
+
+	</insert>
+	<update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ABasProinfo">
+		update a_bas_proinfo
+		<set>
+			<if test="xmcode != null">
+				XMCODE = #{xmcode,jdbcType=VARCHAR},
+			</if>
+			<if test="xmname != null">
+				XMNAME = #{xmname,jdbcType=VARCHAR},
+			</if>
+			<if test="remarks != null">
+				REMARKS = #{remarks,jdbcType=VARCHAR},
+			</if>
+			<if test="createname != null">
+				CREATENAME = #{createname,jdbcType=VARCHAR},
+			</if>
+			<if test="createtime != null">
+				CREATETIME = #{createtime,jdbcType=VARCHAR},
+			</if>
+			<if test="proStatus != null">
+				PRO_STATUS = #{proStatus,jdbcType=VARCHAR},
+			</if>
+			<if test="jzcId != null">
+				jzc_id = #{jzcId,jdbcType=VARCHAR},
+			</if>
+			<if test="projecttype != null">
+				projectType = #{projecttype,jdbcType=VARCHAR},
+			</if>
+			<if test="rsvstr2Sa != null">
+				rsvStr2_SA = #{rsvstr2Sa,jdbcType=VARCHAR},
+			</if>
+			<if test="testmanager != null">
+				testManager = #{testmanager,jdbcType=VARCHAR},
+			</if>
+			<if test="testprincipal != null">
+				testPrincipal = #{testprincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="exploitprincipal != null">
+				exploitPrincipal = #{exploitprincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="technicalmanager != null">
+				technicalManager = #{technicalmanager,jdbcType=VARCHAR},
+			</if>
+			<if test="planstartdate != null">
+				planStartDate = #{planstartdate,jdbcType=VARCHAR},
+			</if>
+			<if test="planenddate != null">
+				planEndDate = #{planenddate,jdbcType=VARCHAR},
+			</if>
+			<if test="classid != null">
+				classId = #{classid,jdbcType=VARCHAR},
+			</if>
+			<if test="statusid != null">
+				statusId = #{statusid,jdbcType=VARCHAR},
+			</if>
+			<if test="parentprojectcode != null">
+				parentProjectCode = #{parentprojectcode,jdbcType=VARCHAR},
+			</if>
+			<if test="pmoleadercode != null">
+				pmoLeaderCode = #{pmoleadercode,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=INTEGER}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ABasProinfo">
+		update a_bas_proinfo
+		set XMCODE = #{xmcode,jdbcType=VARCHAR},
+		XMNAME = #{xmname,jdbcType=VARCHAR},
+		REMARKS = #{remarks,jdbcType=VARCHAR},
+		CREATENAME = #{createname,jdbcType=VARCHAR},
+		CREATETIME = #{createtime,jdbcType=VARCHAR},
+		PRO_STATUS = #{proStatus,jdbcType=VARCHAR}
+		where ID = #{id,jdbcType=INTEGER}
+  </update>
+
+	<!--   批量修改新增项目管理 -->
+	<insert id="batchInsertABasProinfo" parameterType="java.util.List">
+		insert into a_bas_proinfo (ID, XMCODE, XMNAME,
+		REMARKS, CREATENAME, CREATETIME,PRO_STATUS
+		)
+		values
+		<foreach collection="list" item="item" index="index" separator=",">
+			(#{item.id,jdbcType=VARCHAR}, #{item.xmcode,jdbcType=VARCHAR},
+			#{item.xmname,jdbcType=VARCHAR}, #{item.remarks,jdbcType=VARCHAR},
+			#{item.createname,jdbcType=TIMESTAMP},#{item.createtime,jdbcType=VARCHAR},#{item.proStatus,jdbcType=VARCHAR}
+			)
+       </foreach>
+
+	</insert>
+
+	<update id="batchUpdateABasProinfo" parameterType="java.util.List">
+		<foreach collection="list" item="item" index="index" separator=";">
+			update a_bas_proinfo set XMCODE= #{item.xmcode,jdbcType=VARCHAR}, 
+			XMNAME=#{item.xmname,jdbcType=VARCHAR},
+			REMARKS=#{item.remarks,jdbcType=VARCHAR},
+			PRO_STATUS=#{item.proStatus,jdbcType=VARCHAR}
+			where id=#{item.id,jdbcType=VARCHAR}
+	     </foreach>
+	</update>
+	
+	<!-- 根据id查询所有集合-->
+	<select id="findABasProinfoByIds" parameterType="java.lang.String" resultMap="BaseResultMap">
+	  select 
+    <include refid="Base_Column_List" />
+    from a_bas_proinfo where id  in 
+	 <foreach collection="array" item="id" open="(" separator="," close=")">
+    	#{id,jdbcType=VARCHAR}
+    </foreach>
+	</select>
+
+
+	<select id="findABasProinfoByXmCodes" parameterType="java.lang.String" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from a_bas_proinfo where xmcode  in
+		<foreach collection="array" item="xmcodes" open="(" separator="," close=")">
+			#{xmcodes,jdbcType=VARCHAR}
+		</foreach>
+	</select>
+
+
+	<!--   批量修改新增项目管理 -->
+	<insert id="jzcBatchInsertABasProinfo" parameterType="java.util.List">
+		insert into a_bas_proinfo (ID, XMCODE, XMNAME,
+		REMARKS, CREATENAME, CREATETIME,
+		PRO_STATUS, jzc_id, projectType,
+		rsvStr2_SA, testManager, testPrincipal,
+		exploitPrincipal, technicalManager, planStartDate,
+		planEndDate, classId, statusId,
+		parentProjectCode, pmoLeaderCode, END_DATE)
+		values
+		<foreach collection="list" item="item" index="index" separator=",">
+			(#{item.id,jdbcType=INTEGER}, #{item.xmcode,jdbcType=VARCHAR}, #{item.xmname,jdbcType=VARCHAR},
+			#{item.remarks,jdbcType=VARCHAR}, #{item.createname,jdbcType=VARCHAR}, #{item.createtime,jdbcType=VARCHAR},
+			#{item.proStatus,jdbcType=VARCHAR}, #{item.jzc_id,jdbcType=VARCHAR}, #{item.projectType,jdbcType=VARCHAR},
+			#{item.rsvStr2_SA,jdbcType=VARCHAR}, #{item.testManager,jdbcType=VARCHAR}, #{item.testPrincipal,jdbcType=VARCHAR},
+			#{item.exploitPrincipal,jdbcType=VARCHAR}, #{item.technicalManager,jdbcType=VARCHAR}, #{item.planStartDate,jdbcType=VARCHAR},
+			#{item.planEndDate,jdbcType=VARCHAR}, #{item.classId,jdbcType=VARCHAR}, #{item.statusId,jdbcType=VARCHAR},
+			#{item.parentProjectCode,jdbcType=VARCHAR}, #{item.pmoLeaderCode,jdbcType=VARCHAR}, #{item.endDate,jdbcType=VARCHAR})
+		</foreach>
+
+	</insert>
+
+	<update id="jzcBatchUpdateABasProinfo" parameterType="java.util.List">
+		<foreach collection="list" item="item" index="index" separator=";">
+			update a_bas_proinfo  set
+			XMNAME = #{item.xmname,jdbcType=VARCHAR},
+			<if test="item.jzc_id != null">
+			jzc_id = #{item.jzc_id,jdbcType=VARCHAR},
+			                          </if>
+			<if test="item.projectType != null">
+			projectType = #{item.projectType,jdbcType=VARCHAR},
+			</if>
+			<if test="item.rsvStr2_SA != null">
+			rsvStr2_SA = #{item.rsvStr2_SA,jdbcType=VARCHAR},
+			</if>
+			<if test="item.testManager != null">
+			testManager = #{item.testManager,jdbcType=VARCHAR},
+			</if>
+			<if test="item.testPrincipal != null">
+			testPrincipal = #{item.testPrincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="item.exploitPrincipal != null">
+			exploitPrincipal = #{item.exploitPrincipal,jdbcType=VARCHAR},
+			</if>
+			<if test="item.technicalManager != null">
+			technicalManager = #{item.technicalManager,jdbcType=VARCHAR},
+			</if>
+			<if test="item.planStartDate != null">
+			planStartDate = #{item.planStartDate,jdbcType=VARCHAR},
+			</if>
+			<if test="item.planEndDate != null">
+			planEndDate = #{item.planEndDate,jdbcType=VARCHAR},
+			</if>
+			<if test="item.classId != null">
+			classId = #{item.classId,jdbcType=VARCHAR},
+			</if>
+			<if test="item.statusId != null">
+			statusId = #{item.statusId,jdbcType=VARCHAR},
+			</if>
+			<if test="item.parentProjectCode != null">
+			parentProjectCode = #{item.parentProjectCode,jdbcType=VARCHAR},
+			</if>
+			<if test="item.pmoLeaderCode != null">
+			pmoLeaderCode = #{item.pmoLeaderCode,jdbcType=VARCHAR},
+			</if>
+			<if test="item.endDate != null">
+				END_DATE = #{item.endDate,jdbcType=VARCHAR},
+			</if>
+			XMCODE=#{item.xmcode,jdbcType=VARCHAR}
+			where XMCODE=#{item.xmcode,jdbcType=VARCHAR}
+		</foreach>
+	</update>
+
+	<!--查询所有-->
+	<select id="findABasProinfoAll" parameterType="java.lang.String" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from a_bas_proinfo
+	</select>
+
+</mapper>

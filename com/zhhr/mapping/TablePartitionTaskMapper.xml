@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TablePartitionTaskMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.TablePartitionTask">
+    <id column="PARTITION_ID" jdbcType="VARCHAR" property="partitionId" />
+    <result column="PARTITION_NAME" jdbcType="VARCHAR" property="partitionName" />
+    <result column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="TYPE" jdbcType="VARCHAR" property="type" />
+    <result column="STATUS" jdbcType="VARCHAR" property="status" />
+    <result column="SEQ" jdbcType="INTEGER" property="seq" />
+    <result column="CHILD_STATEMENT" jdbcType="VARCHAR" property="childStatement" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    PARTITION_ID, PARTITION_NAME, TABLE_ID, TABLE_NAME, TABLE_OWNER, TASK_ID, TYPE, STATUS, 
+    SEQ, CHILD_STATEMENT, CREATION_DATE, CREATED_BY, DESCRIPTION, ATTRIBUTE8, ATTRIBUTE7, 
+    ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_table_partition_task
+    where PARTITION_ID = #{partitionId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_table_partition_task
+    where PARTITION_ID = #{partitionId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.TablePartitionTask">
+    insert into hd_table_partition_task (PARTITION_ID, PARTITION_NAME, TABLE_ID, 
+      TABLE_NAME, TABLE_OWNER, TASK_ID, 
+      TYPE, STATUS, SEQ, 
+      CHILD_STATEMENT, CREATION_DATE, CREATED_BY, 
+      DESCRIPTION, ATTRIBUTE8, ATTRIBUTE7, 
+      ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, 
+      ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, 
+      ATTRIBUTE9)
+    values (#{partitionId,jdbcType=VARCHAR}, #{partitionName,jdbcType=VARCHAR}, #{tableId,jdbcType=VARCHAR}, 
+      #{tableName,jdbcType=VARCHAR}, #{tableOwner,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, #{seq,jdbcType=INTEGER}, 
+      #{childStatement,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, 
+      #{description,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.TablePartitionTask">
+    insert into hd_table_partition_task
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="partitionId != null">
+        PARTITION_ID,
+      </if>
+      <if test="partitionName != null">
+        PARTITION_NAME,
+      </if>
+      <if test="tableId != null">
+        TABLE_ID,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="seq != null">
+        SEQ,
+      </if>
+      <if test="childStatement != null">
+        CHILD_STATEMENT,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="partitionId != null">
+        #{partitionId,jdbcType=VARCHAR},
+      </if>
+      <if test="partitionName != null">
+        #{partitionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableId != null">
+        #{tableId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="seq != null">
+        #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="childStatement != null">
+        #{childStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.TablePartitionTask">
+    update hd_table_partition_task
+    <set>
+      <if test="partitionName != null">
+        PARTITION_NAME = #{partitionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableId != null">
+        TABLE_ID = #{tableId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="seq != null">
+        SEQ = #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="childStatement != null">
+        CHILD_STATEMENT = #{childStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where PARTITION_ID = #{partitionId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.TablePartitionTask">
+    update hd_table_partition_task
+    set PARTITION_NAME = #{partitionName,jdbcType=VARCHAR},
+      TABLE_ID = #{tableId,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      TASK_ID = #{taskId,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=VARCHAR},
+      SEQ = #{seq,jdbcType=INTEGER},
+      CHILD_STATEMENT = #{childStatement,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR}
+    where PARTITION_ID = #{partitionId,jdbcType=VARCHAR}
+  </update>
+  
+      <!-- 获取表分区信息 组成list<TableParititionTask> -->
+   <select id="getTablePartitionTaskList" resultMap="BaseResultMap">
+	 select 
+     <include refid="Base_Column_List" />
+     from hd_table_partition_task
+	 where TASK_ID = #{taskId,jdbcType=VARCHAR} and TABLE_NAME = #{tableName,jdbcType=VARCHAR} and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} 
+	  order by seq        
+   </select>
+   
+   <!-- 获取分区表的分区信息(通过tableId) -->
+   <select id="getTablePartitionTaskListByTableId" resultMap="BaseResultMap">
+	 select 
+     <include refid="Base_Column_List" />
+     from hd_table_partition_task
+	 where TABLE_ID = #{tableId,jdbcType=VARCHAR} order by seq        
+   </select>
+   <!-- 获取选中的分区表的分区信息(通过tableId) -->
+   <select id="getCheckedTablePartitionTaskListByTableId" resultMap="BaseResultMap">
+	 select 
+     <include refid="Base_Column_List" />
+     from hd_table_partition_task
+	 where TABLE_ID = #{tableId,jdbcType=VARCHAR} and STATUS='Y' order by seq        
+   </select>
+
+    <!-- 获取表分区信息 组成list -->
+   <select id="getTablePartitionNameList" resultType="java.lang.String" >
+	 select PARTITION_NAME as partitionName from hd_table_partition_task
+	  where TASK_ID = #{taskId,jdbcType=VARCHAR} and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and TABLE_NAME = #{tableName,jdbcType=VARCHAR} 
+	  order by seq        
+   </select>
+  
+   <insert id="insertTablePartitionTaskByList" parameterType="java.util.List">
+    insert into hd_table_partition_task 
+     (PARTITION_ID, PARTITION_NAME, TABLE_ID, 
+      TABLE_NAME, TABLE_OWNER, TASK_ID, 
+      TYPE, STATUS, SEQ, 
+      CHILD_STATEMENT, CREATION_DATE, CREATED_BY, 
+      DESCRIPTION, ATTRIBUTE8, ATTRIBUTE7, 
+      ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, 
+      ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, 
+      ATTRIBUTE9)
+    values
+    <foreach collection="list" item="item" index="index" separator="," >    
+      (#{item.partitionId,jdbcType=VARCHAR}, #{item.partitionName,jdbcType=VARCHAR}, #{item.tableId,jdbcType=VARCHAR}, 
+      #{item.tableName,jdbcType=VARCHAR}, #{item.tableOwner,jdbcType=VARCHAR}, #{item.taskId,jdbcType=VARCHAR}, 
+      #{item.type,jdbcType=VARCHAR}, #{item.status,jdbcType=VARCHAR}, #{item.seq,jdbcType=INTEGER}, 
+      #{item.childStatement,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.createdBy,jdbcType=VARCHAR}, 
+      #{item.description,jdbcType=VARCHAR}, #{item.attribute8,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR}, 
+      #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute5,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, 
+      #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute2,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, 
+      #{item.attribute9,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+   
+   <!-- 通过TASK_ID获取各个分区表自定义分区数 -->
+   <select id="getTablePartitionTaskCustomCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+		select count(*) from hd_table_partition_task where TASK_ID=#{taskId,jdbcType=VARCHAR} and  TABLE_OWNER=#{tableOwner,jdbcType=VARCHAR} and TABLE_NAME=#{tableName,jdbcType=VARCHAR} and STATUS = #{status,jdbcType=VARCHAR} 
+   </select> 
+   
+    <!-- 通过TASK_ID删除所有数据 -->
+   <delete id="deleteTablePartitionTaskByTaskId" parameterType="java.lang.String" >
+    delete from hd_table_partition_task where TASK_ID = #{taskId,jdbcType=VARCHAR} 
+  </delete>
+  
+  <!-- 删除指定TaskId，表用户，表名下的分区信息  -->
+  <delete id="deleteTablePartitionTaskByTableName"  >
+    delete from hd_table_partition_task
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}  and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+  </delete>
+ 
+ 
+   <!-- 根据任务id和用户获取所有表名-->
+   <select id="getPartitionByTaskIdAndOwner" resultMap="BaseResultMap" >
+		select 
+	    <include refid="Base_Column_List" />
+	    from hd_table_partition_task
+	    where TASK_ID = #{taskId} and TABLE_OWNER = #{owner} 
+	    and PARTITION_NAME=#{table}    
+   </select>
+   <!-- 将当前任务下的所有分区全部取消勾选 -->
+   <update id="updateStatusByTaskId">
+   		update hd_table_partition_task set `STATUS`='N' where TASK_ID=#{taskId}
+   </update>
+   
+   
+   <!-- 根据任务id和用户获取所有表名-->
+   <select id="getPartInfoByTaskId" resultMap="BaseResultMap" >
+		select 
+	    <include refid="Base_Column_List" />
+	    from hd_table_partition_task
+	    where TASK_ID = #{taskId} and `STATUS`='Y'
+   </select>
+   
+   
+   <!-- 删除指定table，表用户，表名下的分区信息  -->
+  <delete id="deleteTablePartitionTaskByTableId"  >
+    delete from hd_table_partition_task where TABLE_ID=#{tableId}
+  </delete>
+</mapper>

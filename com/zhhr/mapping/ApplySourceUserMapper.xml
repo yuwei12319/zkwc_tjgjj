@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ApplySourceUserMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ApplySourceUser">
+    <id column="SOURCE_USER_ID" jdbcType="VARCHAR" property="sourceUserId" />
+    <result column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="STATUS" jdbcType="CHAR" property="status" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="COPY" jdbcType="CHAR" property="copy" />
+    <result column="COPY_SOURCE_USER_ID" jdbcType="VARCHAR" property="copySourceUserId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SOURCE_USER_ID, SOURCE_TARGET_ID, USER_ID, STATUS, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+    LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+    ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10, COPY, COPY_SOURCE_USER_ID
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_apply_source_user
+    where SOURCE_USER_ID = #{sourceUserId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_apply_source_user
+    where SOURCE_USER_ID = #{sourceUserId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.SourceUser">
+    insert into hd_apply_source_user (SOURCE_USER_ID, SOURCE_TARGET_ID, USER_ID, 
+      STATUS, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, 
+      ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+      ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+      ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, 
+      ATTRIBUTE10, COPY, COPY_SOURCE_USER_ID
+      )
+    values (#{sourceUserId,jdbcType=VARCHAR}, #{sourceTargetId,jdbcType=VARCHAR}, #{userId,jdbcType=VARCHAR}, 
+      #{status,jdbcType=CHAR}, #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR}, #{copy,jdbcType=CHAR}, #{copySourceUserId,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.SourceUser">
+    insert into hd_apply_source_user
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sourceUserId != null">
+        SOURCE_USER_ID,
+      </if>
+      <if test="sourceTargetId != null">
+        SOURCE_TARGET_ID,
+      </if>
+      <if test="userId != null">
+        USER_ID,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="copy != null">
+        COPY,
+      </if>
+      <if test="copySourceUserId != null">
+        COPY_SOURCE_USER_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sourceUserId != null">
+        #{sourceUserId,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceTargetId != null">
+        #{sourceTargetId,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=CHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="copy != null">
+        #{copy,jdbcType=CHAR},
+      </if>
+      <if test="copySourceUserId != null">
+        #{copySourceUserId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.SourceUser">
+    update hd_apply_source_user
+    <set>
+      <if test="sourceTargetId != null">
+        SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        USER_ID = #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=CHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="copy != null">
+        COPY = #{copy,jdbcType=CHAR},
+      </if>
+      <if test="copySourceUserId != null">
+        COPY_SOURCE_USER_ID = #{copySourceUserId,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where SOURCE_USER_ID = #{sourceUserId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.SourceUser">
+    update hd_apply_source_user
+    set SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR},
+      USER_ID = #{userId,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=CHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      COPY = #{copy,jdbcType=CHAR},
+      COPY_SOURCE_USER_ID = #{copySourceUserId,jdbcType=VARCHAR}
+    where SOURCE_USER_ID = #{sourceUserId,jdbcType=VARCHAR}
+  </update>
+  <insert id="batchInsertSelective"  parameterType="java.util.List">
+  	  insert into hd_apply_source_user (SOURCE_USER_ID, SOURCE_TARGET_ID, USER_ID, 
+  	  CREATED_BY, CREATION_DATE,  COPY,DESCRIPTION,ATTRIBUTE1
+      )
+    values
+    	<foreach collection="list" item="item" index="index" separator="," >
+     (#{item.sourceUserId,jdbcType=VARCHAR}, #{item.sourceTargetId,jdbcType=VARCHAR},
+      #{item.userId,jdbcType=VARCHAR},  #{item.createdBy,jdbcType=VARCHAR}, 
+      #{item.creationDate,jdbcType=TIMESTAMP},#{item.copy,jdbcType=CHAR},#{item.description,jdbcType=VARCHAR},
+      #{item.attribute1,jdbcType=VARCHAR}
+      )
+       </foreach>  
+  	
+  </insert>
+  
+  <select id="queryUserIdAndSourceOrTargetId" parameterType="java.lang.String" resultType="java.lang.String">
+  
+  	 select SOURCE_TARGET_ID from hd_apply_source_user where USER_ID=#{createdBy,jdbcType=VARCHAR}
+  
+  </select>
+  <delete id="batchDeleteRecoders" parameterType="java.lang.String">
+  	delete from hd_apply_source_user where ATTRIBUTE1  =
+  	
+  	#{desensitize_task_id,jdbcType=VARCHAR}
+  	
+  
+  </delete>
+  <!-- 批量删除用户的同时删除用户下的 源和目标库 -->
+  
+  <delete id="batchDeleteByUserId" parameterType="java.lang.String">
+    delete from hd_apply_source_user where USER_ID  in 
+      <foreach collection="array" item="userId" open="(" separator="," close=")">
+    	#{userId,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+  <insert id="batchInsertSourceUser"  parameterType="java.util.List">
+  	  insert into hd_apply_source_user (SOURCE_USER_ID, SOURCE_TARGET_ID, USER_ID, 
+  	  CREATED_BY, CREATION_DATE,  COPY,COPY_SOURCE_USER_ID,DESCRIPTION
+      )
+    values
+    	<foreach collection="list" item="item" index="index" separator="," >
+     (#{item.sourceUserId,jdbcType=VARCHAR}, #{item.sourceTargetId,jdbcType=VARCHAR},
+      #{item.userId,jdbcType=VARCHAR},  #{item.createdBy,jdbcType=VARCHAR}, 
+      #{item.creationDate,jdbcType=TIMESTAMP},#{item.copy,jdbcType=CHAR},
+      #{item.copySourceUserId,jdbcType=VARCHAR},#{item.description,jdbcType=VARCHAR}
+      )
+       </foreach>  
+  	
+  </insert>
+  
+  <!-- 通过授权源目标ID删除 -->
+  <delete id="delSourceUserBySourceTargetId" parameterType="java.lang.String">
+  		delete from hd_apply_source_user where source_target_id=#{sourceTargetId}
+  </delete>
+  
+
+   <select id="querySourceUserByUserId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_apply_source_user where USER_ID  in 
+      <foreach collection="array" item="userId" open="(" separator="," close=")">
+    	#{userId,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+	<!-- 获取所有相关数据 -->
+  <select id="querySourceUserBySourceTargetId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select 
+    <include refid="Base_Column_List" /> 
+  		from hd_apply_source_user 
+  		where source_target_id=#{sourceTargetId}
+  </select>
+  <!-- 获取所有相关数据 -->
+  <select id="querySourceUserBySourceTargetIdAndUserId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select 
+    <include refid="Base_Column_List" /> 
+  		from hd_apply_source_user 
+  		where source_target_id=#{sourceTargetId} and user_id=#{userId}
+  </select>
+  
+  
+    <select id="querySourceOrTargetIdsByTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_apply_source_user
+    where attribute1 = #{desensitize_task_id,jdbcType=VARCHAR}
+  </select>
+  
+  
+  
+  
+   <update id="updateDescriptionByAttribute1" parameterType="com.zhhr.entity.SourceUser">
+    update hd_apply_source_user
+    set 
+      DESCRIPTION = #{description,jdbcType=VARCHAR}
+       
+    where ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR}
+  </update>
+  
+  
+</mapper>

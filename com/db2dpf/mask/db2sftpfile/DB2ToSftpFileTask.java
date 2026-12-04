@@ -1,0 +1,687 @@
+package com.db2dpf.mask.db2sftpfile;
+
+import java.io.File;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.apache.log4j.Logger;
+import com.core.mask.DbToFileTask;
+import com.core.mask.TableTaskManager;
+import com.core.mask.TaskManager;
+import com.core.pool.ThreadPool;
+import com.core.utils.ConnectionBroker;
+import com.core.utils.ContantsUtils;
+import com.core.utils.DBUtils;
+import com.core.utils.FileUtils;
+import com.core.utils.Helper;
+import com.core.utils.StringUtils;
+import com.core.utils.UbLogUtils;
+import com.db2.utils.Db2Helper;
+import com.jcraft.jsch.JSchException;
+import com.oracle.mask.oracle2file.OracleToFileExpLoadThread;
+import com.sftpfile.entity.SftpFile;
+import com.sftpfile.utils.SftpFileUtil;
+import com.zhhr.dao.BaseInfoMapper;
+import com.zhhr.dao.TablePagingMapper;
+import com.zhhr.entity.SourceTargetDef;
+import com.zhhr.entity.TablePaging;
+import com.zhhr.entity.TableTask;
+import com.zhhr.entity.Task;
+import com.zhhr.entity.TaskHis;
+import com.zhhr.entity.Users;
+import com.zhhr.util.ParamUtil;
+import com.zhhr.util.SpringUtil;
+import com.zhhr.util.UUIDUtil;
+/**
+ * db2   to sftpFile 
+ * 一个分页一个线程一个文件
+ * @author yuw
+ *
+ */
+public class DB2ToSftpFileTask extends DbToFileTask {
+	
+	Logger logger = Logger.getLogger(DB2ToSftpFileTask.class);
+	
+	ThreadPool pool = null;
+	Task task = null;
+	Users users = null;
+	String realPath = null;
+	
+	boolean isTaskRun = false; // 任务线程池
+	boolean flag=false;//启动任务的开关,重启为执行所有任务,启动是执行除了成功之外的
+	
+	boolean isTableTaskRun = false; // 表任务线程池
+	TableTask tableTask  = null;
+	
+	//获取MS脱敏方式参数
+	private static String dealModel = ParamUtil.paramMap.get("SYSTEM_DEAL_MODEL");//脱敏模式--脱敏
+	BaseInfoMapper baseInfoMapper = (BaseInfoMapper) SpringUtil.getBean("baseInfoMapper");
+	/**
+	 * 无参构造函数
+	 */
+	public  DB2ToSftpFileTask(){
+	}
+	
+	
+	/**
+	 * 主任务用到的构造函数
+	 * @param pool
+	 * @param task
+	 * @param users
+	 * @param realPath
+	 * @param flag
+	 */
+	public  DB2ToSftpFileTask(ThreadPool pool, Task task, Users users,String realPath,Boolean flag){
+		this.pool = pool;
+		this.task = task;
+		this.users = users;
+		this.realPath = realPath;
+		this.flag = flag;
+		this.isTaskRun = true;
+	}
+	/**
+	 * 单表执行脱敏任务用到的构造函数
+	 * @param pool
+	 * @param task
+	 * @param tableTask
+	 * @param users
+	 * @param realPath
+	 */
+	public  DB2ToSftpFileTask(ThreadPool pool, Task task, TableTask tableTask,Users users, String realPath){
+		this.pool = pool;
+		this.task = task;
+		this.tableTask = tableTask;
+		this.users = users;
+		this.isTableTaskRun = true;
+		this.realPath = realPath;
+	}
+	/**
+	 * get  oracle connection
+	 * @throws Exception 
+	 */
+	@Override
+	public Connection getDbConnection(String sourceTargetId) throws Exception {
+		ConnectionBroker ob = new ConnectionBroker();
+		Connection conn = ob.makeDB2Connection(sourceTargetId);
+		return conn;
+	}
+	
+	public  void run (){
+		//1.获得 tableTask 的list
+		List<TableTask> list = null;
+		
+		if (isTaskRun&&flag){
+			list = super.getDisableTableTaskByTaskId(this.task.getId());
+			}
+		if(isTaskRun&&!flag){
+			list = super.getDisableAndFailTableTaskByTaskId(this.task.getId());
+			}
+		if(isTableTaskRun){
+			list = super.getTableTaskByTableId(this.tableTask.getTableId());
+		}
+		if(null==list || list.size()==0){
+			logger.info("全部任务已经执行成功!不再执行!");
+			TaskManager.updateTaskStatus(this.task.getId(), 4);
+			this.pool.destroyPool();
+			TaskManager.taskMap.remove(this.task.getId());
+			return;
+		}
+
+		// 2.设置状态及开始时间,结束时间
+		TaskHis taskHis = null;
+		
+		if (isTaskRun) {
+			TaskManager.updateTaskStatus(this.task.getId(), 3);// 3=执行中
+			TaskManager.updateTaskStartDate(this.task.getId(), new Date());
+			TaskManager.updateNullTaskEndDate(this.task.getId());// 结束时间先置空
+			taskHis = super.insertMainHis(this.task);//插入主任务历史记录	
+		} else if(isTableTaskRun)  {
+			TableTaskManager.updateTableTaskStatus(this.tableTask.getTableId(),3); // 3=执行中
+			TableTaskManager.updateNullTableTaskEndDate(this.tableTask.getTableId());//清空结束时间
+			taskHis = super.insertMainHis(this.task);//插入主任务历史记录	
+		}
+		
+		String table_id = "" ;
+
+		String targetId= task.getTargetId();
+		SourceTargetDef sot = getSourceOrTargetDef(targetId);
+		
+		// 2 根据任务的Attribute7获得是否生成建表语句的文件
+		
+		String isGenSql = this.task.getAttribute7();
+		
+		//3 根据任务的Attribute6获得是否合并文件
+		
+		String isMergeFile = this.task.getAttribute6();
+		boolean isMerge = isMergeFile.equals("Y")? true : false;
+		
+		//4是否生成头文件 y  有头     n 无头有列     t 无头无列
+		String genHeader = sot.getFileHeader();
+		boolean isgenHeader = genHeader.equals("N")? true : false;
+		
+		//分隔符
+		String separator =  sot.getFileSeparator();
+		separator = FileUtils.getControlCharacterFileSeparator(separator);
+		
+		//文件后缀
+		String fileSuffix = sot.getFileSuffix();
+		
+		//文件字符集
+		String fileCharset= sot.getFileCharset();
+		
+		//5 sql 或者 头文件 或者数据文件的路径
+		String absolutePath = "";
+		//MS脱敏方式专用--目标文件目录--targetTableOwner+taskName--直接在目标生成空文件
+		String targetPath = "";
+		//待删除源路径
+		String targetTableOwner = "";
+		
+		if (isTaskRun) {
+			TaskManager.updateTaskStatus(this.task.getId(), 3);// 3=执行中
+			TaskManager.updateTaskStartDate(this.task.getId(), new Date());
+			TaskManager.updateNullTaskEndDate(this.task.getId());// 结束时间先置空
+			taskHis = super.insertMainHis(this.task);//插入主任务历史记录	
+		} else if(isTableTaskRun)  {
+			TableTaskManager.updateTableTaskStatus(this.tableTask.getTableId(),3); // 3=执行中
+			TableTaskManager.updateNullTableTaskEndDate(this.tableTask.getTableId());//清空结束时间
+			taskHis = super.insertMainHis(this.task);//插入主任务历史记录	
+		}
+		
+		Connection sourceConn = null;
+		try{
+			sourceConn =getDbConnection(this.task.getSourceId());
+		}catch(Exception e){
+			e.printStackTrace();
+			logger.error("数据库连接异常：："+e.getMessage());
+			if (isTaskRun) {
+				TaskManager.updateTaskMessage(this.task.getId(),StringUtils.getRetMessage("数据库连接异常："+e.getMessage(),300),5);
+			} else if(isTableTaskRun)  {
+				TableTaskManager.updateFinishTableTask(this.tableTask.getTableId(), 5, StringUtils.getRetMessage("数据库连接异常："+e.getMessage(),300),
+						this.users.getUserId(), new Date());
+				
+			}
+			return;
+		}
+		tableTaskList:for (TableTask table : list) {
+			super.insertBranchHis(taskHis, table);//插入表任务
+			table_id = table.getTableId();
+			
+			//d.更新表任务状态，开始时间,清空结束时间
+		
+			TableTaskManager.updateNullTableTaskStartDate(table_id);//清空开始时间
+			TableTaskManager.updateNullTableTaskEndDate(table_id);//清空结束时间
+			// c.选择具体业务方法
+			String maskWay = table.getMaskWay();
+			
+			String isSysCount = table.getIsSysCount();
+			
+			String tableName = "\"" + table.getTableOwner() + "\".\""	+ table.getTableName() + "\"";
+			logger.info("任务["+this.task.getTaskName()+"]>>>>>>>>>>创建清除目标表结束,脱敏任务开始...判断表是否为空表["+tableName+"]开始!");
+			boolean isTableNull = false;
+			try{
+				isTableNull = isNull(sourceConn,tableName);
+			}catch(Exception e){
+				TableTask tableTask_end = new TableTask();
+				tableTask_end.setTableId(table.getTableId());
+				tableTask_end.setStatus(5);// 4=成功
+				//tableTask_end.setSourceCount(0l);
+				tableTask_end.setStartDate(new Date());
+				tableTask_end.setEndDate(new Date());
+				tableTask_end.setRetmessage(StringUtils.getRetMessage("判断源表是否为空异常::"+e.getMessage(), 300));
+				TableTaskManager.updateTableTask(tableTask_end);
+				continue;
+			}
+			
+			logger.info("任务["+this.task.getTaskName()+"]>>>>>>>>>>判断表是否为空表["+tableName+"]结束!结果[false为空!]:"+isTableNull);
+			
+			List<String> split_sql_list =null;
+			
+			String sql = table.getCreateTableSql();
+			if(isMerge){
+					//合并文件的路径为 c:/usr/databaseName/tableName
+					absolutePath = table.getTargetTableOwner()+File.separator+table.getTableOwner() +File.separator+table.getTableName();
+			}else{
+				//不合并文件的路径为 c:/usr/databaseName/tableName/tableName
+				absolutePath = table.getTargetTableOwner()+File.separator+table.getTableOwner()+ File.separator + table.getTableName() + File.separator + table.getTableName();
+			}
+			String dataFileAbsolutePath  = null;
+				dataFileAbsolutePath = table.getTargetTableOwner()+File.separator+table.getTableOwner()+ File.separator + table.getTableName() ;
+			if(isTaskRun){
+				File f = new File(absolutePath);
+				super.deleteHistoryFile(f);
+			}else{
+			}
+			
+			
+			
+			 try {
+					super.createSftpPathAndFile(sot,dataFileAbsolutePath,table,0);
+				} catch (Exception e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+					
+					TableTask table_failure = new TableTask();
+					table_failure.setTableId(table.getTableId());
+					table_failure.setEndDate(new Date());
+					table_failure.setLastUpdatedBy(users.getUserId());
+					table_failure.setLastUpdateDate(new Date());
+					table_failure.setRetmessage(StringUtils.getRetMessage("创建文件夹异常"+e1.getMessage(), 30));
+					table_failure.setStatus(5);// 5失败
+					TableTaskManager.updateTableTask(table_failure);
+					Helper.insertTableErrorInf(task, table,"", "", "", 0,StringUtils.getRetMessage("创建文件夹异常"+e1.getMessage(), 30));
+				}
+				
+			logger.info("文件绝对路径"+absolutePath);
+			//是否生成sql文件
+			if(isGenSql != null && "Y".equals(isGenSql)){
+			//	String sqlabsolutePath = absolutePath+".sql";
+				SftpFile targetSftpFile = SftpFileUtil.setSftpFile(sot);
+				try{
+					
+					 targetSftpFile = SftpFileUtil.getSftpFile(targetSftpFile);
+					 
+					SftpFileUtil sftpFileUtil = new SftpFileUtil();
+					logger.info("建表语句：："+table.getTableOwner()+ File.separator + table.getTableName()+".sql");
+					logger.info("文件路径：："+sot.getFilePath()+"/"+table.getTableOwner()+"/");
+					
+					//table.getTableOwner()+ File.separator + 
+					sftpFileUtil.writeFile(targetSftpFile, sot.getFilePath()+"/"+table.getTableOwner()+"/", table.getTableName()+".sql", sql);
+					
+				}catch(Exception e){
+					e.printStackTrace();
+					TableTask tableTask_end = new TableTask();
+					tableTask_end.setTableId(table.getTableId());
+					tableTask_end.setStatus(5);// 4=成功
+					//tableTask_end.setSourceCount(0l);
+					tableTask_end.setStartDate(new Date());
+					tableTask_end.setEndDate(new Date());
+					tableTask_end.setRetmessage(StringUtils.getRetMessage("生成建表语句异常::"+e.getMessage(), 300));
+					TableTaskManager.updateTableTask(tableTask_end);
+					continue;
+				}finally{
+					try {
+						logger.info("SFTP关闭！");
+						SftpFileUtil.closeChannel(targetSftpFile);
+					} catch (JSchException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+				}
+				
+			//	FileUtils.saveFile(sqlabsolutePath, sql);
+			}
+			//是否生成头文件
+			if("Y".equalsIgnoreCase(genHeader)){
+				String headerAbsolutePath = "";
+				if("".equals(fileSuffix.trim())){
+					headerAbsolutePath =table.getTableName()+".header";
+				}else{
+					headerAbsolutePath = table.getTableName()+fileSuffix+".header";
+				}
+				
+				String sb = super.getHeader(table, separator);
+				
+				SftpFile targetSftpFile = SftpFileUtil.setSftpFile(sot);
+				try{
+					
+					 
+					 targetSftpFile = SftpFileUtil.getSftpFile(targetSftpFile);
+					 
+					SftpFileUtil sftpFileUtil = new SftpFileUtil();
+					logger.info("头文件：："+headerAbsolutePath);
+					logger.info("头文件路径：："+ sot.getFilePath()+"/"+table.getTableOwner()+"/");
+					
+					//table.getTableOwner()+ File.separator + 
+					sftpFileUtil.writeFile(targetSftpFile, sot.getFilePath()+"/"+table.getTableOwner()+"/", headerAbsolutePath, sb);
+					
+				}catch(Exception e){
+					e.printStackTrace();
+					TableTask tableTask_end = new TableTask();
+					tableTask_end.setTableId(table.getTableId());
+					tableTask_end.setStatus(5);// 4=成功
+					//tableTask_end.setSourceCount(0l);
+					tableTask_end.setStartDate(new Date());
+					tableTask_end.setEndDate(new Date());
+					tableTask_end.setRetmessage(StringUtils.getRetMessage("生成头文件异常::"+e.getMessage(), 300));
+					TableTaskManager.updateTableTask(tableTask_end);
+					continue;
+				}finally{
+					try {
+						logger.info("SFTP关闭！");
+						SftpFileUtil.closeChannel(targetSftpFile);
+					} catch (JSchException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+				}
+				
+				//FileUtils.saveFile(headerAbsolutePath, sb);
+			}
+			//if中为空表
+			if(!isTableNull){
+				String dataAbsolutePath = "";
+
+				if("".equals(fileSuffix.trim())){
+					dataAbsolutePath = absolutePath;
+				}else{
+					dataAbsolutePath = absolutePath+fileSuffix;
+				}
+				
+				String sb="";
+				if(genHeader.equalsIgnoreCase("N")){
+					sb = super.getHeader(table, separator);
+				}
+				FileUtils.saveFile(dataAbsolutePath, sb);
+				//生成一个空数据文件
+				logger.error("retCode=9064;retMessage="+tableName+"数据量为空");
+				TableTask tableTask_end = new TableTask();
+				tableTask_end.setTableId(table.getTableId());
+				tableTask_end.setStatus(4);// 4=成功
+				tableTask_end.setSourceCount(0l);
+				tableTask_end.setStartDate(new Date());
+				tableTask_end.setEndDate(new Date());
+				tableTask_end.setRetmessage("retCode=9064;retMessage="+tableName+"数据量为空");
+				TableTaskManager.updateTableTask(tableTask_end);
+				continue;
+			}
+			
+			//子集抽取，获取条件
+			String condition = " WHERE 1 = 1 ";
+			if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+				condition += "AND " + table.getExecuteCondition();
+			}
+			
+			try {
+				long sourceCount = 0;
+				if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+					sourceCount = Db2Helper.getSourceCountByCondition(table.getTableOwner(), table.getTableName(), sourceConn,condition);
+				}else{
+					sourceCount = Db2Helper.getSourceCount(isSysCount, table.getTableOwner(), table.getTableName(), sourceConn);
+				}
+				
+				TableTask table_temp = new TableTask();
+				table_temp.setTableId(table_id);
+				table_temp.setRetmessage(" ");
+				table_temp.setSourceCount(sourceCount);
+				table_temp.setTargetCount(0l);
+				table_temp.setStatus(8);//8等待
+				TableTaskManager.updateTableTask(table_temp);
+				
+				if(ContantsUtils.MASK_WAY_DBLOAD.equalsIgnoreCase(maskWay)){
+					logger.info("============ maskWay=11 进入 export-load 模式===================");
+					table.setStatus(table.getStatus());
+					this.run_table_task_exp(task,table,tableName,absolutePath,isMerge,genHeader,separator,fileSuffix,fileCharset,sot);
+					continue;
+				}
+				
+				logger.debug(table.getTableOwner()+"."+table.getTableName()+"分页类型:"+maskWay+"获取分页开始....");
+				Long startTime = System.currentTimeMillis();
+				
+				if((sourceCount<=table.getSplitNumber())&&sourceCount!=0){
+					split_sql_list= new ArrayList<String>();
+					if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+						split_sql_list.add("select "+super.getColumns(table.getTableId())+" from \""+table.getTableOwner()+"\".\""+table.getTableName()+"\"" + condition);
+					}else{
+						split_sql_list.add("select "+super.getColumns(table.getTableId())+" from \""+table.getTableOwner()+"\".\""+table.getTableName()+"\"");
+					}
+				}else{
+					if (ContantsUtils.MASK_WAY_PAGING.equalsIgnoreCase(maskWay)) { // 分页
+						if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+							split_sql_list = Db2Helper.getPagingTableSQLByCondition(table.getTableOwner(), table.getTableName(), super.getColumns(table
+									.getTableId()), table.getSplitNumber(), sourceConn,sourceCount,condition);	
+						}else{
+							split_sql_list = Db2Helper.getPagingTableSQL(isSysCount,table.getTableOwner(), table
+									.getTableName(), super.getColumns(table
+									.getTableId()), table.getSplitNumber(), sourceConn,sourceCount);	
+						}
+					} else if (ContantsUtils.MASK_WAY_PARTITION.equalsIgnoreCase(maskWay)) { // 分区
+						if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+							split_sql_list= Db2Helper.getPartitionsTablePagingSQLByCondition(table.getTableOwner(), table.getTableName(), super.getColumns(table
+									.getTableId()), table.getSplitNumber(), sourceConn,condition,table);
+						}else{
+							split_sql_list= Db2Helper.getPartitionsTablePagingSQL(isSysCount,table.getTableOwner(), table.getTableName(), super.getColumns(table
+									.getTableId()), table.getSplitNumber(), sourceConn,table);
+						}
+					} else if (ContantsUtils.MASK_WAY_BLOCK.equalsIgnoreCase(maskWay)) { // 分块
+						if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+							split_sql_list=Db2Helper.getBlockPagingSQLByCondition(table.getTableOwner(), table.getTableName(),super.getColumns(table
+									.getTableId()),table.getSplitNumber(),sourceConn,sourceCount,condition);
+						}else{
+							split_sql_list=Db2Helper.getBlockPagingSQL(isSysCount,table.getTableOwner(), table.getTableName(),super.getColumns(table
+									.getTableId()),table.getSplitNumber(),sourceConn,sourceCount);
+						}
+					} else if (ContantsUtils.MASK_WAY_SHELL_TOOL
+							.equalsIgnoreCase(maskWay)) { // shell工具
+					}
+				}
+
+				Long endTime = System.currentTimeMillis();
+				logger.debug(table.getTableOwner()+"."+table.getTableName()+"分页类型:"+maskWay+"获取分页结束!用时:"+(endTime-startTime)/1000+"秒");
+			} catch (Exception e) {
+				e.printStackTrace();
+				TableTask table_failure = new TableTask();
+				table_failure.setTableId(table.getTableId());
+				table_failure.setEndDate(new Date());
+				table_failure.setLastUpdatedBy(users.getUserId());
+				table_failure.setLastUpdateDate(new Date());
+				table_failure.setRetmessage("获取线程分割sql失败："+e.getMessage());
+				table_failure.setStatus(5);// 5失败
+				TableTaskManager.updateTableTask(table_failure);
+				Helper.insertTableErrorInf(task, table,"", "", "", 0, "获取线程分割sql异常:"+e.getMessage());
+				continue;
+			}
+
+			// 删除分页线程记录
+			super.deleteTablePagingByTableId(table.getTableId());
+			//判断行数是否为零，如果为零则跳过执行
+			//if(table.getSourceCount()<=0){//行数
+			logger.info(">>脱敏>>::"+(null==split_sql_list || split_sql_list.size()<=0));
+			
+			//分页sql插入分页表
+			TablePagingMapper tpm = (TablePagingMapper) SpringUtil.getBean("tablePagingMapper");
+
+			for(int i=0;i<split_sql_list.size();i++){
+				if(this.pool.IS_POOL_STOP){
+					break tableTaskList;
+				}
+				String pagesql = split_sql_list.get(i);
+				//子集抽取
+				if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+					pagesql = "select "+super.getColumns(table.getTableId())+" from (" + split_sql_list.get(i) + ") where " + table.getExecuteCondition();
+				}
+				logger.info("库到文件分页SQL："+pagesql);
+				TablePaging tablePaging = new TablePaging();
+				tablePaging.setId(UUIDUtil.getUUID());
+				tablePaging.setSeq(i+1);
+				tablePaging.setTableId(table.getTableId());
+				tablePaging.setTaskId(task.getId());
+				tablePaging.setPagingType(2);//2=脱敏sql
+				tablePaging.setQuerysql(pagesql);
+				tablePaging.setCreatedBy(this.users.getUserId());
+				tablePaging.setStatus(0);// 默认设置状态：1执行中；2成功；3失败；
+				tablePaging.setCreationDate(new Date());
+				tablePaging.setLastUpdateDate(new Date());
+				tpm.insert(tablePaging);
+			}
+			
+			this.run_table_task(table,separator,fileCharset,dataFileAbsolutePath,isgenHeader,isMergeFile,sot);
+		
+		}
+		
+		// 4.检查线程池状态(及任务结束修改状态)
+		super.checkTaskState(this.pool, isTaskRun,this.task, isTableTaskRun, this.tableTask);
+		//用户行为日志记录
+		UbLogUtils.insertUbLog(users,isTableTaskRun?tableTask.getTableId():task.getId(),isTableTaskRun);
+		super.updateHis(this.task,list);//结束时更新
+		
+		// 5.回收资源
+		try {
+			if (null != sourceConn && !sourceConn.isClosed()) {
+				sourceConn.close();
+				sourceConn = null;
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		this.pool.destroyPool();
+	}
+	public void run_table_task(TableTask tableTask,String separator,String fileCharset,String path,
+			boolean whetherCreateColumnName,String isMergeFile,SourceTargetDef sot) {
+
+		
+		
+	    TablePagingMapper tpm = (TablePagingMapper) SpringUtil.getBean("tablePagingMapper");
+	    List<TablePaging> list = tpm.getTablePagingListByTableIdAndPagingType(tableTask.getTableId(),2);
+		
+		StringBuffer partitioninfo = new StringBuffer();
+		addTask:for (int i = 0; i < list.size(); i++) {
+			File file = null;
+			TablePaging tablePaging =(TablePaging)list.get(i);
+			
+			Map<String, List<String>> partition = tableTask.getPartition();
+			if(ContantsUtils.MASK_WAY_PARTITION.equalsIgnoreCase(tableTask.getMaskWay()) && partition != null){
+				Set<String> keySet = partition.keySet();
+				Iterator<String> iterator = keySet.iterator();
+				while(iterator.hasNext()){
+					String key = iterator.next();
+					List<String> list2 = partition.get(key);
+					partitioninfo.append("分区："+key+"，文件：");
+					for(int y = 0;y < list2.size();y++){
+						String sql = list2.get(y).trim();
+						String sql2 = tablePaging.getQuerysql().trim();
+						if(sql.equals(sql2)){
+								partitioninfo.append((tableTask.getTableName()+"_"+i)+",");
+							
+						}
+					}
+				}
+			}
+			partitioninfo.append("&&&");
+			
+			DB2ToSftpFileThread thread = null;
+
+			thread = new DB2ToSftpFileThread(i,pool,task,
+					tableTask, task.getSourceId(), tableTask.getTableOwner(), tableTask.getTableName(),
+					task.getTargetId(),
+					tableTask.getTargetTableOwner(), tableTask
+							.getTargetTableName(), tablePaging.getQuerysql(),
+					tablePaging.getId(), isTaskRun,this.realPath,fileCharset,file,separator,whetherCreateColumnName,sot);
+		
+			
+			while(true){
+				if(this.pool.IS_POOL_STOP){
+					logger.info("任务终止，添加线程终止...");
+					break addTask;
+				}
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				if(this.pool.taskQueue.size()<=ContantsUtils.QUEUE_SIZE){
+					this.pool.addExecuteTask(thread);
+					logger.info("ORACLE:"+tableTask.getTableOwner()+"."+ tableTask.getTableName()+"库到文件线程"+i+"加入线程池..");
+					break;
+				}
+			}
+			
+			/*生成分区信息
+			if(partitioninfo != null && partitioninfo.length() > 0 && "N".equals(isMergeFile)){
+				FileUtils.saveFile(path+File.separator+tableTask.getTableName()+".part", partitioninfo.toString());
+			}
+			*/
+		}
+	}
+	
+	/**
+	 * 判断源表是否为空
+	 * 空则返回false 
+	 * 非空则返回 true
+	 * @param conn
+	 * @param tableName
+	 * @return
+	 */
+	public boolean isNull(Connection conn,String tableName)throws Exception{
+
+		boolean isNull =false;
+		String isNullTableSql = "select count(*) from "+"(select * from " +tableName+" where 1 = 1 FETCH FIRST 1 ROW only)";
+		try{
+			long count = DBUtils.queryCount(isNullTableSql, conn);
+			if(count>=1){
+				isNull = true;
+			}
+		}catch(Exception e){
+			e.printStackTrace();
+			logger.error("retCode=9064;retMessage="+tableName+"判断表是否为空异常:"+e.getMessage());
+			throw new Exception(e);
+		}
+		return isNull;
+	}
+	
+
+	/**
+	 * ORACLE load方式库到文件
+	 * 
+	 * @param task 主任务
+	 * @param table 表任务
+	 * @param tableName 表名称
+	 * @param absolutePath 文件绝对路径,不带后缀
+	 * @param isMerge 是否合并
+	 * @param genHeader  y  有头     n 无头有列     t 无头无列
+	 * @param separator  分隔符
+	 * @param fileSuffix 后缀名
+	 * @param fileCharset 字符集
+	 * @param sot 目标文件对象
+	 */
+	private void run_table_task_exp(Task task, TableTask table, String tableName, String absolutePath,boolean isMerge,
+			String genHeader, String separator, String fileSuffix,
+			String fileCharset, SourceTargetDef sot) {
+		String cols = super.getColumns(table.getTableId());
+		// load方式
+		OracleToFileExpLoadThread expThread = new OracleToFileExpLoadThread(
+				task, table, tableName, absolutePath, isMerge, genHeader,
+				separator, fileSuffix, fileCharset, cols, realPath, sot);
+		
+		while (true) {
+			if (this.pool.IS_POOL_STOP) {
+				logger.info("任务终止，添加线程终止...");
+				break;
+			}
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			if (this.pool.taskQueue.size() <= ContantsUtils.QUEUE_SIZE) {
+				this.pool.addExecuteTask(expThread);
+				logger.info("DB2:" + table.getTableOwner() + "."
+						+ table.getTableName() + "库到文件线程加入线程池..");
+				break;
+			}
+		}
+	}	
+	/**
+	 * MS脱敏模式--去掉where字符
+	 * @param saMapStr
+	 * @return
+	 */
+//	public String getDropWhere(String saMapStr){
+//		saMapStr = " "+saMapStr+" ";
+//		String wordReg = " (?i)where ";//用(?i)来忽略大小写  
+//		StringBuffer sb = new StringBuffer();  
+//		Matcher matcher = Pattern.compile(wordReg).matcher(saMapStr);  
+//		while(matcher.find()){  
+//			 matcher.appendReplacement(sb, " ");//保证原文的大小写没有发生变化  
+//			 matcher.appendTail(sb);  
+//			 saMapStr = sb.toString();  
+//		}
+//		return saMapStr;
+//	}
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushSubjectarealistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushSubjectarealistTmp">
+        <result column="SUBJECT_AREA_ID" jdbcType="VARCHAR" property="subjectAreaId"/>
+        <result column="SUBJECT_AREA_CODE" jdbcType="VARCHAR" property="subjectAreaCode"/>
+        <result column="SUBJECT_AREA_NAME" jdbcType="VARCHAR" property="subjectAreaName"/>
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushSubjectarealistTmp">
+        insert into t_push_subjectarealist_tmp (SUBJECT_AREA_ID, SUBJECT_AREA_CODE, SUBJECT_AREA_NAME,
+                                                SYSTEM_CODE, VERSION_ID, SYSTEM_ID)
+        values (#{subjectAreaId,jdbcType=VARCHAR}, #{subjectAreaCode,jdbcType=VARCHAR},
+                #{subjectAreaName,jdbcType=VARCHAR},
+                #{systemCode,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR}, #{systemId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushSubjectarealistTmp">
+        insert into t_push_subjectarealist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="subjectAreaId != null">
+                SUBJECT_AREA_ID,
+            </if>
+            <if test="subjectAreaCode != null">
+                SUBJECT_AREA_CODE,
+            </if>
+            <if test="subjectAreaName != null">
+                SUBJECT_AREA_NAME,
+            </if>
+            <if test="systemCode != null">
+                SYSTEM_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="subjectAreaId != null">
+                #{subjectAreaId,jdbcType=VARCHAR},
+            </if>
+            <if test="subjectAreaCode != null">
+                #{subjectAreaCode,jdbcType=VARCHAR},
+            </if>
+            <if test="subjectAreaName != null">
+                #{subjectAreaName,jdbcType=VARCHAR},
+            </if>
+            <if test="systemCode != null">
+                #{systemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_subjectarealist_tmp (SUBJECT_AREA_ID, SUBJECT_AREA_CODE, SUBJECT_AREA_NAME,
+        SYSTEM_CODE, VERSION_ID, SYSTEM_ID
+        )
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.subjectAreaId,jdbcType=VARCHAR},
+            #{item.subjectAreaCode,jdbcType=VARCHAR},
+            #{item.subjectAreaName,jdbcType=VARCHAR},
+            #{item.systemCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_subjectarealist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ScanTemplateMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ScanTemplate">
+    <id column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="TEMPLATE_NAME" jdbcType="VARCHAR" property="templateName" />
+    <result column="PROPERTY" jdbcType="INTEGER" property="property" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATED_DATE" jdbcType="TIMESTAMP" property="lastUpdatedDate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    TEMPLATE_ID, TEMPLATE_NAME, PROPERTY, DESCRIPTION, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+    LAST_UPDATED_DATE, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+    ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_db_scan_template
+    where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_db_scan_template where TEMPLATE_ID in
+    <foreach collection="array" item="templateId" open="(" separator="," close=")">
+    	 #{templateId,jdbcType=VARCHAR}
+    </foreach> 
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.ScanTemplate">
+    insert into hd_db_scan_template (TEMPLATE_ID, TEMPLATE_NAME, PROPERTY, 
+      DESCRIPTION, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATED_DATE, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, 
+      ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+      )
+    values (#{templateId,jdbcType=VARCHAR}, #{templateName,jdbcType=VARCHAR}, #{property,jdbcType=INTEGER}, 
+      #{description,jdbcType=VARCHAR}, #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdatedDate,jdbcType=TIMESTAMP}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, 
+      #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ScanTemplate">
+    insert into hd_db_scan_template
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="templateId != null">
+        TEMPLATE_ID,
+      </if>
+      <if test="templateName != null">
+        TEMPLATE_NAME,
+      </if>
+      <if test="property != null">
+        PROPERTY,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdatedDate != null">
+        LAST_UPDATED_DATE,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="templateId != null">
+        #{templateId,jdbcType=VARCHAR},
+      </if>
+      <if test="templateName != null">
+        #{templateName,jdbcType=VARCHAR},
+      </if>
+      <if test="property != null">
+        #{property,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdatedDate != null">
+        #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ScanTemplate">
+    update hd_db_scan_template
+    <set>
+      <if test="templateName != null">
+        TEMPLATE_NAME = #{templateName,jdbcType=VARCHAR},
+      </if>
+      <if test="property != null">
+        PROPERTY = #{property,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdatedDate != null">
+        LAST_UPDATED_DATE = #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ScanTemplate">
+    update hd_db_scan_template
+    set TEMPLATE_NAME = #{templateName,jdbcType=VARCHAR},
+      PROPERTY = #{property,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATED_DATE = #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+  </update>
+  <select id="getTemplatePage" resultMap="BaseResultMap">
+  	select 
+  	<include refid="Base_Column_List" />
+  	from HD_DB_SCAN_TEMPLATE t
+  	where 1=1
+    <if test="templateName !=null and !templateName.isEmpty() ">
+        and (t.TEMPLATE_NAME like CONCAT('%',#{templateName},'%'))
+	</if>
+	ORDER BY t.LAST_UPDATED_DATE DESC
+  </select>
+  <!-- 获取所有模板 -->
+  <select id="getAllTemplate" resultMap="BaseResultMap">
+  	select 
+  	<include refid="Base_Column_List" />
+  	from HD_DB_SCAN_TEMPLATE t
+  	where 1=1 
+	ORDER BY t.LAST_UPDATED_DATE DESC
+  </select>
+  
+  <!-- 获取当前用户下创建扫描模板 -->
+  <select id="getCurrentTemplate" resultMap="BaseResultMap">
+  	select * from HD_DB_SCAN_TEMPLATE where 1=1    
+  	<if test="scanTaskId != null and !scanTaskId.isEmpty()">
+		and TEMPLATE_ID in (select TEMPLATE_ID from HD_SCAN_TASK where 1=1  	
+	  	and SCAN_TASK_ID =#{scanTaskId})
+	  	
+  	</if> 
+  </select>
+  
+  <!-- 加载模板(扫描任务) -->
+  <select id="getTemplate" resultType="java.util.HashMap">
+  	select TEMPLATE_ID templateID,TEMPLATE_NAME templateName from hd_db_scan_template
+  </select>
+
+  <!--  -->
+  <select id="queryByTemplateName" resultMap="BaseResultMap">
+  		select  
+  		<include refid="Base_Column_List" />
+  		from hd_db_scan_template where TEMPLATE_NAME = #{templateName}
+  </select>
+  
+   <select id="getRuleMatchInfByTemplateId1" resultType="java.util.LinkedHashMap"></select>
+   
+   
+    <resultMap id="RuleMatchInf" type="com.zhhr.vo.RuleMatchInf">
+    <id column="DATA_SEARCH_PATTERN_VALUE" jdbcType="VARCHAR" property="eleName" />
+    <id column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="ruleName" />
+    <id column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="ruleId" />
+    <id column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <id column="SEARCH_TYPE" jdbcType="VARCHAR" property="searchType"/>
+    <id column="SEARCH_RULE_CLASS_NAME" jdbcType="VARCHAR" property="searchRuleClassNname"/>
+    <id column="SEARCH_JAVA_CLASS" jdbcType="BLOB" property="searchJavaClass"/> 
+    <id column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <id column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <id column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    </resultMap>
+    
+   <select id="getRuleMatchInfByTemplateId" resultMap="RuleMatchInf">
+  		select ele.DATA_SEARCH_PATTERN_VALUE,rul.SECURITY_RULE_NAME,rul.SECURITY_RULE_ID,ele.ELEMENT_ID,
+  		ele.SEARCH_TYPE ,ele.SEARCH_RULE_CLASS_NAME,ele.SEARCH_JAVA_CLASS,ele.ATTRIBUTE3,
+  		ele.ATTRIBUTE8,ele.ATTRIBUTE7  ,ele.ATTRIBUTE9 
+  		 from HD_DB_SCAN_TEMPLATE tmp,
+  		  HD_TEMPLATE_RELATION rel, HD_SECURITY_RULES rul,HD_ELEMENT_SEARCH_DETAILS ele 
+  		   where tmp.template_id = rel.template_id and rul.SECURITY_RULE_ID = rel.SECURITY_RULE_ID 
+  		    and ele.ELEMENT_ID = rel.ELEMENT_ID and 
+  		     tmp.template_id =#{template_id} order by 
+  		     CAST(rel.ATTRIBUTE1 AS SIGNED)
+  		      asc
+  </select>
+  
+  
+   <resultMap id="SecurityRulesInf" type="com.zhhr.vo.SecurityRulesInf">
+    <id column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="ruleId" />
+    <id column="template_id" jdbcType="VARCHAR" property="templateId" />
+    <id column="SECURITY_RULE_ACTUAL_NAME" jdbcType="VARCHAR" property="securityRuleActualName" />
+    <id column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <id column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="securityRuleName" />
+    <id column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    </resultMap>
+  <resultMap extends="SecurityRulesInf" id="SecurityRulesInfWithBLOBs" type="com.zhhr.vo.SecurityRulesInf">
+    <result column="JAVA_CLASS" jdbcType="LONGVARBINARY" property="javaClass" />
+  </resultMap>
+  
+  <sql id="Blob_Column_List">
+    rules.JAVA_CLASS
+  </sql>
+    
+  <select id="getSecurityRulesInfsByTemplateId" resultMap="SecurityRulesInfWithBLOBs">
+  		select rules.SECURITY_RULE_ID,rel.template_id,rules.SECURITY_RULE_ACTUAL_NAME,
+  		 
+  		  <include refid="Blob_Column_List" />
+  		 
+  		 ,rules.SECURITY_RULE_NAME,rel.ELEMENT_ID,rules.DESCRIPTION  
+  		 from hd_SECURITY_RULES rules,HD_TEMPLATE_RELATION rel 
+  		 where rel.SECURITY_RULE_ID = rules.SECURITY_RULE_ID and rel.template_id=
+  		  #{template_id} and element_id in 
+  		  
+  		<!--  (
+  		  #{element_idss}
+  		  )-->
+  		    
+	 <foreach collection="element_ids" item="element_ids" open="(" separator="," close=")" >
+  		#{element_ids}
+  	</foreach>
+  </select>
+  
+  <select id="getSecurityRulesInfsByCondition" resultMap="SecurityRulesInfWithBLOBs">
+  		select rules.SECURITY_RULE_ID,rules.SECURITY_RULE_ACTUAL_NAME,
+  		  <include refid="Blob_Column_List" />
+  		 ,rules.SECURITY_RULE_NAME,rules.DESCRIPTION  
+  		 from hd_SECURITY_RULES rules
+  		 where rules.SECURITY_RULE_NAME in 
+  		 <foreach collection="inval" item="inval" open="(" separator="," close=")" >
+  		#{inval}
+  	</foreach>
+  </select>
+  <select id="getScanTaskHd_db_scan_template" resultMap="BaseResultMap">
+      SELECT DISTINCT a.TEMPLATE_NAME   FROM `hd_db_scan_template` a,hd_scan_task b where a.TEMPLATE_ID=b.TEMPLATE_ID;
+  </select>
+</mapper>

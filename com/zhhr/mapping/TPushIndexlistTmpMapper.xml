@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushIndexlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushIndexlistTmp">
+        <result column="INDEX_ID" jdbcType="VARCHAR" property="indexId"/>
+        <result column="INDEX_CODE" jdbcType="VARCHAR" property="indexCode"/>
+        <result column="INDEX_NAME" jdbcType="VARCHAR" property="indexName"/>
+        <result column="IS_UNIQUE" jdbcType="VARCHAR" property="isUnique"/>
+        <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="DATABASE_ID" jdbcType="VARCHAR" property="databaseId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushIndexlistTmp">
+        insert into t_push_indexlist_tmp (INDEX_ID, INDEX_CODE, INDEX_NAME,
+                                          IS_UNIQUE, DATABASE_CODE, VERSION_ID,
+                                          DATABASE_ID)
+        values (#{indexId,jdbcType=VARCHAR}, #{indexCode,jdbcType=VARCHAR}, #{indexName,jdbcType=VARCHAR},
+                #{isUnique,jdbcType=VARCHAR}, #{databaseCode,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR},
+                #{databaseId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushIndexlistTmp">
+        insert into t_push_indexlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="indexId != null">
+                INDEX_ID,
+            </if>
+            <if test="indexCode != null">
+                INDEX_CODE,
+            </if>
+            <if test="indexName != null">
+                INDEX_NAME,
+            </if>
+            <if test="isUnique != null">
+                IS_UNIQUE,
+            </if>
+            <if test="databaseCode != null">
+                DATABASE_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="databaseId != null">
+                DATABASE_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="indexId != null">
+                #{indexId,jdbcType=VARCHAR},
+            </if>
+            <if test="indexCode != null">
+                #{indexCode,jdbcType=VARCHAR},
+            </if>
+            <if test="indexName != null">
+                #{indexName,jdbcType=VARCHAR},
+            </if>
+            <if test="isUnique != null">
+                #{isUnique,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseCode != null">
+                #{databaseCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseId != null">
+                #{databaseId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_indexlist_tmp (INDEX_ID, INDEX_CODE, INDEX_NAME,
+        IS_UNIQUE, DATABASE_CODE, VERSION_ID,
+        DATABASE_ID)
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.indexId,jdbcType=VARCHAR},
+            #{item.indexCode,jdbcType=VARCHAR},
+            #{item.indexName,jdbcType=VARCHAR},
+            #{item.isUnique,jdbcType=VARCHAR},
+            #{item.databaseCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.databaseId,jdbcType=VARCHAR})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_indexlist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

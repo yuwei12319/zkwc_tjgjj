@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DataManagerMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SourceTargetDef">
+    <id column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="BUSINESS_TYPE" jdbcType="VARCHAR" property="businessType" />
+    <result column="MACHINE_NAME" jdbcType="VARCHAR" property="machineName" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DATABASE_NAME" jdbcType="VARCHAR" property="databaseName" />
+    <result column="PORT_NUMBER" jdbcType="INTEGER" property="portNumber" />
+    <result column="DATABASE_USER" jdbcType="VARCHAR" property="databaseUser" />
+    <result column="DATABASE_PASSWORD" jdbcType="VARCHAR" property="databasePassword" />
+    <result column="DATA_BASE" jdbcType="VARCHAR" property="dataBase" />
+    <result column="CONNECTWAY" jdbcType="CHAR" property="connectway" />
+    <result column="URL" jdbcType="VARCHAR" property="url" />
+    <result column="MEDIA_TYPE" jdbcType="VARCHAR" property="mediaType" />
+    <result column="FILE_PATH" jdbcType="VARCHAR" property="filePath" />
+    <result column="PROTOCOL" jdbcType="VARCHAR" property="protocol" />
+    <result column="FILE_SEPARATOR" jdbcType="VARCHAR" property="fileSeparator" />
+    <result column="CONFIG_FILE_URL" jdbcType="VARCHAR" property="configFileUrl" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="FILE_CHARSET" jdbcType="VARCHAR" property="fileCharset" />
+    <result column="TYPE" jdbcType="INTEGER" property="type" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SOURCE_TARGET_ID, NAME, BUSINESS_TYPE, MACHINE_NAME, IP_ADDRESS, DATABASE_NAME, PORT_NUMBER, 
+    DATABASE_USER, DATABASE_PASSWORD, DATA_BASE, CONNECTWAY, URL, MEDIA_TYPE, FILE_PATH, 
+    PROTOCOL, FILE_SEPARATOR, CONFIG_FILE_URL, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+    LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+    ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10, FILE_CHARSET, TYPE
+  </sql>
+  
+  <!-- 分页查询 -->
+  <select id="getDabaseSourceTarget" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from HD_SOURCE_TARGET_DEF where MEDIA_TYPE = 'DB' and BUSINESS_TYPE='SOURCE'
+      and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+  </select>  
+  
+  <!-- 获取数据库SQL -->
+  <select id="getDataBaseActivity" resultType="String">
+      select SQL_STATEMENT from hd_DATABASE_ACTIVITIES where ACTIVITY =#{activity,jdbcType=VARCHAR}
+      and DATA_BASE = #{type,jdbcType=VARCHAR}
+  </select> 
+    
+</mapper>

@@ -1,0 +1,1378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.MsTableTaskMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.MsTableTask">
+    <id column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+    <result column="TABLE_NO" jdbcType="VARCHAR" property="tableNo" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="CATEGORY" jdbcType="VARCHAR" property="category" />
+    <result column="SUBCATEGORY" jdbcType="VARCHAR" property="subcategory" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="CREATE_TARGET_TAB" jdbcType="CHAR" property="createTargetTab" />
+    <result column="UNIQUE_KEY" jdbcType="CHAR" property="uniqueKey" />
+    <result column="SOURCE_COUNT" jdbcType="BIGINT" property="sourceCount" />
+    <result column="TARGET_COUNT" jdbcType="BIGINT" property="targetCount" />
+    <result column="STORE_SIZE" jdbcType="BIGINT" property="storeSize" />
+    <result column="SEQ_LEVEL" jdbcType="INTEGER" property="seqLevel" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="DISABLE_STATUS" jdbcType="INTEGER" property="disableStatus" />
+    <result column="MAIN_SUB_KEY" jdbcType="CHAR" property="mainSubKey" />
+    <result column="IDENTITY_INSERT_KEY" jdbcType="CHAR" property="identityInsertKey" />
+    <result column="PARTITION_TABLE" jdbcType="CHAR" property="partitionTable" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="TABLESPACE" jdbcType="VARCHAR" property="tablespace" />
+    <result column="MASK_WAY" jdbcType="VARCHAR" property="maskWay" />
+    <result column="SYN_TAG" jdbcType="CHAR" property="synTag" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="SPLIT_NUMBER" jdbcType="BIGINT" property="splitNumber" />
+    <result column="SUBMIT_NUMBER" jdbcType="BIGINT" property="submitNumber" />
+    <result column="LAST_ANALYZED" jdbcType="TIMESTAMP" property="lastAnalyzed" />
+    <result column="REBUILD_TARGET" jdbcType="CHAR" property="rebuildTarget" />
+    <result column="CHUNK_COUNT" jdbcType="INTEGER" property="chunkCount" />
+    <result column="BUSSINE_TYPE" jdbcType="VARCHAR" property="bussineType" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="IS_RESUME" jdbcType="CHAR" property="isResume" />
+    <result column="SKIP_DIRTY_DATA" jdbcType="CHAR" property="skipDirtyData" />
+    <result column="SKIP_TMPTAB" jdbcType="CHAR" property="skipTmptab" />
+    <result column="IS_SYS_COUNT" jdbcType="CHAR" property="isSysCount" />
+    <result column="TGT_TMP_TABLE_SPACE" jdbcType="VARCHAR" property="tgtTmpTableSpace" />
+    <result column="DROP_TMP" jdbcType="CHAR" property="dropTmp" />
+    <result column="TABLE_HIS_ID" jdbcType="VARCHAR" property="tableHisId" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.zhhr.entity.MsTableTask">
+    <result column="CREATE_TABLE_SQL" jdbcType="LONGVARCHAR" property="createTableSql" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    TABLE_ID, TABLE_NO, TASK_ID, SOURCE_ID, TARGET_ID, TABLE_NAME, TABLE_OWNER, CATEGORY, 
+    SUBCATEGORY, TARGET_TABLE_OWNER, TARGET_TABLE_NAME, CREATE_TARGET_TAB, UNIQUE_KEY, 
+    SOURCE_COUNT, TARGET_COUNT, STORE_SIZE, SEQ_LEVEL, START_DATE, END_DATE, STATUS, 
+    DISABLE_STATUS, MAIN_SUB_KEY, IDENTITY_INSERT_KEY, PARTITION_TABLE, RETMESSAGE, DESCRIPTION, 
+    LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, ATTRIBUTE8, ATTRIBUTE7, 
+    ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, 
+    ATTRIBUTE10, TABLESPACE, MASK_WAY, SYN_TAG, EXECUTE_COUNT, EXECUTE_CONDITION, SPLIT_NUMBER, 
+    SUBMIT_NUMBER, LAST_ANALYZED, REBUILD_TARGET, CHUNK_COUNT, BUSSINE_TYPE, THREAD_COUNT, 
+    IS_RESUME, SKIP_DIRTY_DATA, SKIP_TMPTAB, IS_SYS_COUNT, TGT_TMP_TABLE_SPACE, DROP_TMP, 
+    TABLE_HIS_ID
+  </sql>
+  <sql id="Blob_Column_List">
+    CREATE_TABLE_SQL
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from ms_table_task
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </select>
+  <select id="getImportMsTableTaskInfoPageSort" resultMap="BaseResultMap">
+      select * from ms_table_task      
+      where 1=1 
+      <if test="sourceName !=null and !sourceName.isEmpty() ">
+      			and ATTRIBUTE1 = #{sourceName}
+      </if>
+      <if test="tableOwner !=null and !tableOwner.isEmpty() ">
+      			and TABLE_OWNER = #{tableOwner}
+      </if>
+      <if test="tableName !=null and !tableName.isEmpty() ">
+      			and TABLE_NAME = #{tableName} 
+      </if>
+      
+      ORDER BY TABLE_OWNER,TABLE_NAME
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ms_table_task
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.MsTableTask">
+    insert into ms_table_task (TABLE_ID, TABLE_NO, TASK_ID, 
+      SOURCE_ID, TARGET_ID, TABLE_NAME, 
+      TABLE_OWNER, CATEGORY, SUBCATEGORY, 
+      TARGET_TABLE_OWNER, TARGET_TABLE_NAME, CREATE_TARGET_TAB, 
+      UNIQUE_KEY, SOURCE_COUNT, TARGET_COUNT, 
+      STORE_SIZE, SEQ_LEVEL, START_DATE, 
+      END_DATE, STATUS, DISABLE_STATUS, 
+      MAIN_SUB_KEY, IDENTITY_INSERT_KEY, PARTITION_TABLE, 
+      RETMESSAGE, DESCRIPTION, LAST_UPDATE_DATE, 
+      LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, 
+      ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, 
+      ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, 
+      ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, 
+      ATTRIBUTE10, TABLESPACE, MASK_WAY, 
+      SYN_TAG, EXECUTE_COUNT, EXECUTE_CONDITION, 
+      SPLIT_NUMBER, SUBMIT_NUMBER, LAST_ANALYZED, 
+      REBUILD_TARGET, CHUNK_COUNT, BUSSINE_TYPE, 
+      THREAD_COUNT, IS_RESUME, SKIP_DIRTY_DATA, 
+      SKIP_TMPTAB, IS_SYS_COUNT, TGT_TMP_TABLE_SPACE, 
+      DROP_TMP, TABLE_HIS_ID, CREATE_TABLE_SQL
+      )
+    values (#{tableId,jdbcType=VARCHAR}, #{tableNo,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, 
+      #{sourceId,jdbcType=VARCHAR}, #{targetId,jdbcType=VARCHAR}, #{tableName,jdbcType=VARCHAR}, 
+      #{tableOwner,jdbcType=VARCHAR}, #{category,jdbcType=VARCHAR}, #{subcategory,jdbcType=VARCHAR}, 
+      #{targetTableOwner,jdbcType=VARCHAR}, #{targetTableName,jdbcType=VARCHAR}, #{createTargetTab,jdbcType=CHAR}, 
+      #{uniqueKey,jdbcType=CHAR}, #{sourceCount,jdbcType=BIGINT}, #{targetCount,jdbcType=BIGINT}, 
+      #{storeSize,jdbcType=BIGINT}, #{seqLevel,jdbcType=INTEGER}, #{startDate,jdbcType=TIMESTAMP}, 
+      #{endDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, #{disableStatus,jdbcType=INTEGER}, 
+      #{mainSubKey,jdbcType=CHAR}, #{identityInsertKey,jdbcType=CHAR}, #{partitionTable,jdbcType=CHAR}, 
+      #{retmessage,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, 
+      #{attribute8,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR}, #{tablespace,jdbcType=VARCHAR}, #{maskWay,jdbcType=VARCHAR}, 
+      #{synTag,jdbcType=CHAR}, #{executeCount,jdbcType=INTEGER}, #{executeCondition,jdbcType=VARCHAR}, 
+      #{splitNumber,jdbcType=BIGINT}, #{submitNumber,jdbcType=BIGINT}, #{lastAnalyzed,jdbcType=TIMESTAMP}, 
+      #{rebuildTarget,jdbcType=CHAR}, #{chunkCount,jdbcType=INTEGER}, #{bussineType,jdbcType=VARCHAR}, 
+      #{threadCount,jdbcType=INTEGER}, #{isResume,jdbcType=CHAR}, #{skipDirtyData,jdbcType=CHAR}, 
+      #{skipTmptab,jdbcType=CHAR}, #{isSysCount,jdbcType=CHAR}, #{tgtTmpTableSpace,jdbcType=VARCHAR}, 
+      #{dropTmp,jdbcType=CHAR}, #{tableHisId,jdbcType=VARCHAR}, #{createTableSql,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.MsTableTask">
+    insert into ms_table_task
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="tableId != null">
+        TABLE_ID,
+      </if>
+      <if test="tableNo != null">
+        TABLE_NO,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID,
+      </if>
+      <if test="targetId != null">
+        TARGET_ID,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER,
+      </if>
+      <if test="category != null">
+        CATEGORY,
+      </if>
+      <if test="subcategory != null">
+        SUBCATEGORY,
+      </if>
+      <if test="targetTableOwner != null">
+        TARGET_TABLE_OWNER,
+      </if>
+      <if test="targetTableName != null">
+        TARGET_TABLE_NAME,
+      </if>
+      <if test="createTargetTab != null">
+        CREATE_TARGET_TAB,
+      </if>
+      <if test="uniqueKey != null">
+        UNIQUE_KEY,
+      </if>
+      <if test="sourceCount != null">
+        SOURCE_COUNT,
+      </if>
+      <if test="targetCount != null">
+        TARGET_COUNT,
+      </if>
+      <if test="storeSize != null">
+        STORE_SIZE,
+      </if>
+      <if test="seqLevel != null">
+        SEQ_LEVEL,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="disableStatus != null">
+        DISABLE_STATUS,
+      </if>
+      <if test="mainSubKey != null">
+        MAIN_SUB_KEY,
+      </if>
+      <if test="identityInsertKey != null">
+        IDENTITY_INSERT_KEY,
+      </if>
+      <if test="partitionTable != null">
+        PARTITION_TABLE,
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="tablespace != null">
+        TABLESPACE,
+      </if>
+      <if test="maskWay != null">
+        MASK_WAY,
+      </if>
+      <if test="synTag != null">
+        SYN_TAG,
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT,
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION,
+      </if>
+      <if test="splitNumber != null">
+        SPLIT_NUMBER,
+      </if>
+      <if test="submitNumber != null">
+        SUBMIT_NUMBER,
+      </if>
+      <if test="lastAnalyzed != null">
+        LAST_ANALYZED,
+      </if>
+      <if test="rebuildTarget != null">
+        REBUILD_TARGET,
+      </if>
+      <if test="chunkCount != null">
+        CHUNK_COUNT,
+      </if>
+      <if test="bussineType != null">
+        BUSSINE_TYPE,
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT,
+      </if>
+      <if test="isResume != null">
+        IS_RESUME,
+      </if>
+      <if test="skipDirtyData != null">
+        SKIP_DIRTY_DATA,
+      </if>
+      <if test="skipTmptab != null">
+        SKIP_TMPTAB,
+      </if>
+      <if test="isSysCount != null">
+        IS_SYS_COUNT,
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        TGT_TMP_TABLE_SPACE,
+      </if>
+      <if test="dropTmp != null">
+        DROP_TMP,
+      </if>
+      <if test="tableHisId != null">
+        TABLE_HIS_ID,
+      </if>
+      <if test="createTableSql != null">
+        CREATE_TABLE_SQL,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="tableId != null">
+        #{tableId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableNo != null">
+        #{tableNo,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="category != null">
+        #{category,jdbcType=VARCHAR},
+      </if>
+      <if test="subcategory != null">
+        #{subcategory,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableOwner != null">
+        #{targetTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableName != null">
+        #{targetTableName,jdbcType=VARCHAR},
+      </if>
+      <if test="createTargetTab != null">
+        #{createTargetTab,jdbcType=CHAR},
+      </if>
+      <if test="uniqueKey != null">
+        #{uniqueKey,jdbcType=CHAR},
+      </if>
+      <if test="sourceCount != null">
+        #{sourceCount,jdbcType=BIGINT},
+      </if>
+      <if test="targetCount != null">
+        #{targetCount,jdbcType=BIGINT},
+      </if>
+      <if test="storeSize != null">
+        #{storeSize,jdbcType=BIGINT},
+      </if>
+      <if test="seqLevel != null">
+        #{seqLevel,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="disableStatus != null">
+        #{disableStatus,jdbcType=INTEGER},
+      </if>
+      <if test="mainSubKey != null">
+        #{mainSubKey,jdbcType=CHAR},
+      </if>
+      <if test="identityInsertKey != null">
+        #{identityInsertKey,jdbcType=CHAR},
+      </if>
+      <if test="partitionTable != null">
+        #{partitionTable,jdbcType=CHAR},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="tablespace != null">
+        #{tablespace,jdbcType=VARCHAR},
+      </if>
+      <if test="maskWay != null">
+        #{maskWay,jdbcType=VARCHAR},
+      </if>
+      <if test="synTag != null">
+        #{synTag,jdbcType=CHAR},
+      </if>
+      <if test="executeCount != null">
+        #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCondition != null">
+        #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="splitNumber != null">
+        #{splitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="submitNumber != null">
+        #{submitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="lastAnalyzed != null">
+        #{lastAnalyzed,jdbcType=TIMESTAMP},
+      </if>
+      <if test="rebuildTarget != null">
+        #{rebuildTarget,jdbcType=CHAR},
+      </if>
+      <if test="chunkCount != null">
+        #{chunkCount,jdbcType=INTEGER},
+      </if>
+      <if test="bussineType != null">
+        #{bussineType,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="isResume != null">
+        #{isResume,jdbcType=CHAR},
+      </if>
+      <if test="skipDirtyData != null">
+        #{skipDirtyData,jdbcType=CHAR},
+      </if>
+      <if test="skipTmptab != null">
+        #{skipTmptab,jdbcType=CHAR},
+      </if>
+      <if test="isSysCount != null">
+        #{isSysCount,jdbcType=CHAR},
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="dropTmp != null">
+        #{dropTmp,jdbcType=CHAR},
+      </if>
+      <if test="tableHisId != null">
+        #{tableHisId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTableSql != null">
+        #{createTableSql,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.MsTableTask">
+    update ms_table_task
+    <set>
+      <if test="tableNo != null">
+        TABLE_NO = #{tableNo,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="category != null">
+        CATEGORY = #{category,jdbcType=VARCHAR},
+      </if>
+      <if test="subcategory != null">
+        SUBCATEGORY = #{subcategory,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableOwner != null">
+        TARGET_TABLE_OWNER = #{targetTableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="targetTableName != null">
+        TARGET_TABLE_NAME = #{targetTableName,jdbcType=VARCHAR},
+      </if>
+      <if test="createTargetTab != null">
+        CREATE_TARGET_TAB = #{createTargetTab,jdbcType=CHAR},
+      </if>
+      <if test="uniqueKey != null">
+        UNIQUE_KEY = #{uniqueKey,jdbcType=CHAR},
+      </if>
+      <if test="sourceCount != null">
+        SOURCE_COUNT = #{sourceCount,jdbcType=BIGINT},
+      </if>
+      <if test="targetCount != null">
+        TARGET_COUNT = #{targetCount,jdbcType=BIGINT},
+      </if>
+      <if test="storeSize != null">
+        STORE_SIZE = #{storeSize,jdbcType=BIGINT},
+      </if>
+      <if test="seqLevel != null">
+        SEQ_LEVEL = #{seqLevel,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="disableStatus != null">
+        DISABLE_STATUS = #{disableStatus,jdbcType=INTEGER},
+      </if>
+      <if test="mainSubKey != null">
+        MAIN_SUB_KEY = #{mainSubKey,jdbcType=CHAR},
+      </if>
+      <if test="identityInsertKey != null">
+        IDENTITY_INSERT_KEY = #{identityInsertKey,jdbcType=CHAR},
+      </if>
+      <if test="partitionTable != null">
+        PARTITION_TABLE = #{partitionTable,jdbcType=CHAR},
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="tablespace != null">
+        TABLESPACE = #{tablespace,jdbcType=VARCHAR},
+      </if>
+      <if test="maskWay != null">
+        MASK_WAY = #{maskWay,jdbcType=VARCHAR},
+      </if>
+      <if test="synTag != null">
+        SYN_TAG = #{synTag,jdbcType=CHAR},
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="splitNumber != null">
+        SPLIT_NUMBER = #{splitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="submitNumber != null">
+        SUBMIT_NUMBER = #{submitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="lastAnalyzed != null">
+        LAST_ANALYZED = #{lastAnalyzed,jdbcType=TIMESTAMP},
+      </if>
+      <if test="rebuildTarget != null">
+        REBUILD_TARGET = #{rebuildTarget,jdbcType=CHAR},
+      </if>
+      <if test="chunkCount != null">
+        CHUNK_COUNT = #{chunkCount,jdbcType=INTEGER},
+      </if>
+      <if test="bussineType != null">
+        BUSSINE_TYPE = #{bussineType,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="isResume != null">
+        IS_RESUME = #{isResume,jdbcType=CHAR},
+      </if>
+      <if test="skipDirtyData != null">
+        SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=CHAR},
+      </if>
+      <if test="skipTmptab != null">
+        SKIP_TMPTAB = #{skipTmptab,jdbcType=CHAR},
+      </if>
+      <if test="isSysCount != null">
+        IS_SYS_COUNT = #{isSysCount,jdbcType=CHAR},
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        TGT_TMP_TABLE_SPACE = #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="dropTmp != null">
+        DROP_TMP = #{dropTmp,jdbcType=CHAR},
+      </if>
+      <if test="tableHisId != null">
+        TABLE_HIS_ID = #{tableHisId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTableSql != null">
+        CREATE_TABLE_SQL = #{createTableSql,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.zhhr.entity.MsTableTask">
+    update ms_table_task
+    set TABLE_NO = #{tableNo,jdbcType=VARCHAR},
+      TASK_ID = #{taskId,jdbcType=VARCHAR},
+      SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      CATEGORY = #{category,jdbcType=VARCHAR},
+      SUBCATEGORY = #{subcategory,jdbcType=VARCHAR},
+      TARGET_TABLE_OWNER = #{targetTableOwner,jdbcType=VARCHAR},
+      TARGET_TABLE_NAME = #{targetTableName,jdbcType=VARCHAR},
+      CREATE_TARGET_TAB = #{createTargetTab,jdbcType=CHAR},
+      UNIQUE_KEY = #{uniqueKey,jdbcType=CHAR},
+      SOURCE_COUNT = #{sourceCount,jdbcType=BIGINT},
+      TARGET_COUNT = #{targetCount,jdbcType=BIGINT},
+      STORE_SIZE = #{storeSize,jdbcType=BIGINT},
+      SEQ_LEVEL = #{seqLevel,jdbcType=INTEGER},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      DISABLE_STATUS = #{disableStatus,jdbcType=INTEGER},
+      MAIN_SUB_KEY = #{mainSubKey,jdbcType=CHAR},
+      IDENTITY_INSERT_KEY = #{identityInsertKey,jdbcType=CHAR},
+      PARTITION_TABLE = #{partitionTable,jdbcType=CHAR},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      TABLESPACE = #{tablespace,jdbcType=VARCHAR},
+      MASK_WAY = #{maskWay,jdbcType=VARCHAR},
+      SYN_TAG = #{synTag,jdbcType=CHAR},
+      EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      SPLIT_NUMBER = #{splitNumber,jdbcType=BIGINT},
+      SUBMIT_NUMBER = #{submitNumber,jdbcType=BIGINT},
+      LAST_ANALYZED = #{lastAnalyzed,jdbcType=TIMESTAMP},
+      REBUILD_TARGET = #{rebuildTarget,jdbcType=CHAR},
+      CHUNK_COUNT = #{chunkCount,jdbcType=INTEGER},
+      BUSSINE_TYPE = #{bussineType,jdbcType=VARCHAR},
+      THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      IS_RESUME = #{isResume,jdbcType=CHAR},
+      SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=CHAR},
+      SKIP_TMPTAB = #{skipTmptab,jdbcType=CHAR},
+      IS_SYS_COUNT = #{isSysCount,jdbcType=CHAR},
+      TGT_TMP_TABLE_SPACE = #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      DROP_TMP = #{dropTmp,jdbcType=CHAR},
+      TABLE_HIS_ID = #{tableHisId,jdbcType=VARCHAR},
+      CREATE_TABLE_SQL = #{createTableSql,jdbcType=LONGVARCHAR}
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.MsTableTask">
+    update ms_table_task
+    set TABLE_NO = #{tableNo,jdbcType=VARCHAR},
+      TASK_ID = #{taskId,jdbcType=VARCHAR},
+      SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      CATEGORY = #{category,jdbcType=VARCHAR},
+      SUBCATEGORY = #{subcategory,jdbcType=VARCHAR},
+      TARGET_TABLE_OWNER = #{targetTableOwner,jdbcType=VARCHAR},
+      TARGET_TABLE_NAME = #{targetTableName,jdbcType=VARCHAR},
+      CREATE_TARGET_TAB = #{createTargetTab,jdbcType=CHAR},
+      UNIQUE_KEY = #{uniqueKey,jdbcType=CHAR},
+      SOURCE_COUNT = #{sourceCount,jdbcType=BIGINT},
+      TARGET_COUNT = #{targetCount,jdbcType=BIGINT},
+      STORE_SIZE = #{storeSize,jdbcType=BIGINT},
+      SEQ_LEVEL = #{seqLevel,jdbcType=INTEGER},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      DISABLE_STATUS = #{disableStatus,jdbcType=INTEGER},
+      MAIN_SUB_KEY = #{mainSubKey,jdbcType=CHAR},
+      IDENTITY_INSERT_KEY = #{identityInsertKey,jdbcType=CHAR},
+      PARTITION_TABLE = #{partitionTable,jdbcType=CHAR},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      TABLESPACE = #{tablespace,jdbcType=VARCHAR},
+      MASK_WAY = #{maskWay,jdbcType=VARCHAR},
+      SYN_TAG = #{synTag,jdbcType=CHAR},
+      EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      SPLIT_NUMBER = #{splitNumber,jdbcType=BIGINT},
+      SUBMIT_NUMBER = #{submitNumber,jdbcType=BIGINT},
+      LAST_ANALYZED = #{lastAnalyzed,jdbcType=TIMESTAMP},
+      REBUILD_TARGET = #{rebuildTarget,jdbcType=CHAR},
+      CHUNK_COUNT = #{chunkCount,jdbcType=INTEGER},
+      BUSSINE_TYPE = #{bussineType,jdbcType=VARCHAR},
+      THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      IS_RESUME = #{isResume,jdbcType=CHAR},
+      SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=CHAR},
+      SKIP_TMPTAB = #{skipTmptab,jdbcType=CHAR},
+      IS_SYS_COUNT = #{isSysCount,jdbcType=CHAR},
+      TGT_TMP_TABLE_SPACE = #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      DROP_TMP = #{dropTmp,jdbcType=CHAR},
+      TABLE_HIS_ID = #{tableHisId,jdbcType=VARCHAR}
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </update>
+
+  	<!-- 通过taskid得到任务表list-->
+  <select id="getMsTableTaskByTaskId" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+		<if test="taskId !=null and !taskId.isEmpty() ">
+          and task_id = #{taskId,jdbcType=VARCHAR} order by BUSSINE_TYPE
+      </if>
+   </select>
+     	<!-- 通过taskid得到没有禁用任务表list-->
+  <select id="getDisableMsTableTaskByTaskId" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+          and task_id = #{taskId,jdbcType=VARCHAR} 
+          and DISABLE_STATUS = 0 
+           order by DISABLE_STATUS,seq_level desc,bussine_type,TABLE_NAME desc
+   </select>
+   <select id="getMsTableTaskByTaskName" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task ms where 1=1 
+          and ms.source_id = #{sourceId,jdbcType=VARCHAR} 
+           order by TABLE_NAME 
+   </select>
+  <!-- 通过taskid得到没有禁用且不是成功状态的任务表list-->
+  <select id="getDisableAndFailMsTableTaskByTaskId" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+          and task_id = #{taskId,jdbcType=VARCHAR}  
+          and DISABLE_STATUS = 0 
+          and status != 4 
+           order by DISABLE_STATUS,seq_level desc,bussine_type,TABLE_NAME desc
+   </select>
+   <select id="getTableColumnsTaskListByTableIdOnlyDisable" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from ms_table_columns_task 
+		where TABLE_ID = #{tableId,jdbcType=VARCHAR} AND DISABLE_STATUS = 0
+		order by seq asc                               
+   </select> 
+   <select id="getMsTableTaskByTaskAndTable" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+          and task_id = #{taskId,jdbcType=VARCHAR} 
+          and source_id = #{sourceId,jdbcType=VARCHAR} 
+          and target_table_owner = #{targetTableOwner,jdbcType=VARCHAR} 
+          and table_owner = #{tableOwner,jdbcType=VARCHAR} 
+          and table_name = #{tableName,jdbcType=VARCHAR} 
+           order by DISABLE_STATUS,seq_level desc,bussine_type,TABLE_NAME desc
+   </select>
+   <select id="getMsTableTaskByTable" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1  
+          and source_id = #{sourceId,jdbcType=VARCHAR} 
+          and table_owner = #{tableOwner,jdbcType=VARCHAR} 
+          and table_name = #{tableName,jdbcType=VARCHAR} 
+   </select>
+  <select id="getDisableAndFailTableTaskByTaskId2" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+          and task_id = #{taskId,jdbcType=VARCHAR}
+          and DISABLE_STATUS = 0 
+          and status != 4 
+           order by store_size 
+   </select>
+  	<!-- 通过条件得到任务表list-->
+  	  	<!-- 通过条件得到任务表list-->
+  <select id="getTabTaskPageByContition" resultMap="ResultMapWithBLOBs">
+		select htt.*,TIMESTAMPDIFF(SECOND,htt.start_date,htt.end_date) timeDiffent,htte.exceptioninf from ms_table_task htt 
+		left join ms_table_task_error_inf htte on 
+		htt.table_id = htte.table_id where 1=1 
+		<if test="tableTask.taskId !=null and !tableTask.taskId.isEmpty() ">
+          and htt.task_id = #{tableTask.taskId,jdbcType=VARCHAR}
+        </if>
+		<if test="tableTask.tableName !=null and !tableTask.tableName.isEmpty() ">
+          and htt.table_name like CONCAT('%',#{tableTask.tableName},'%')
+        </if>   
+		<if test="tableTask.startDate !=null ">
+          and htt.start_date &gt; #{tableTask.startDate} 
+        </if>  
+		<if test="tableTask.endDate !=null ">
+          and htt.end_date &lt; #{tableTask.endDate} 
+        </if>  
+		<if test="tableTask.status !=null and !tableTask.status.isEmpty() ">
+          and htt.status =#{tableTask.status}
+        </if>   
+		<if test="tableTask.seqLevel !=null and !tableTask.seqLevel.isEmpty() ">
+          and htt.seq_level =#{tableTask.seqLevel}
+        </if>   
+		<if test="tableTask.disableStatus !=null and !tableTask.disableStatus.isEmpty() ">
+          and htt.disable_status =#{tableTask.disableStatus}
+        </if>   
+         <if test="tableTask.bussineType !=null and !tableTask.bussineType.isEmpty() ">
+          and htt.bussine_Type =#{tableTask.bussineType}
+        </if> 
+        <if test="tableTask.partitionTable !=null and !tableTask.partitionTable.isEmpty() ">
+          and htt.partition_Table =#{tableTask.partitionTable}
+        </if>   
+        <if test="tableTask.maskWay !=null and !tableTask.maskWay.isEmpty() ">
+          and htt.mask_Way =#{tableTask.maskWay}
+        </if>            
+        order by htt.DISABLE_STATUS,htt.bussine_type,htt.TABLE_NAME,htt.seq_level desc
+                                  
+   </select>   
+  <select id="getTabTaskPageByContitionSort" resultMap="ResultMapWithBLOBs">
+		select htt.*,TIMESTAMPDIFF(SECOND,htt.start_date,htt.end_date) timeDiffent from ms_table_task htt 
+		where 1=1 
+		<if test="tableTask.taskId !=null and !tableTask.taskId.isEmpty() ">
+          and htt.task_id = #{tableTask.taskId,jdbcType=VARCHAR}
+        </if>
+		<if test="tableTask.tableName !=null and !tableTask.tableName.isEmpty() ">
+          and htt.table_name like CONCAT('%',#{tableTask.tableName},'%')
+        </if>   
+		<if test="tableTask.startDate !=null ">
+          and htt.start_date &gt; #{tableTask.startDate} 
+        </if>  
+		<if test="tableTask.endDate !=null ">
+          and htt.end_date &lt; #{tableTask.endDate} 
+        </if>  
+		<if test="tableTask.status !=null and !tableTask.status.isEmpty() ">
+          and (case when #{tableTask.status}=3 then htt.status in (3,12,14,16) else htt.status = #{tableTask.status} end)
+        </if>   
+		<if test="tableTask.seqLevel !=null and !tableTask.seqLevel.isEmpty() ">
+          and htt.seq_level =#{tableTask.seqLevel}
+        </if>   
+		<if test="tableTask.disableStatus !=null and !tableTask.disableStatus.isEmpty() ">
+          and htt.disable_status =#{tableTask.disableStatus}
+        </if>           
+          <if test="tableTask.bussineType !=null and !tableTask.bussineType.isEmpty() ">
+          and htt.bussine_Type =#{tableTask.bussineType}
+        </if> 
+        <if test="tableTask.partitionTable !=null and !tableTask.partitionTable.isEmpty() ">
+          and htt.partition_Table =#{tableTask.partitionTable}
+        </if>   
+        <if test="tableTask.maskWay !=null and !tableTask.maskWay.isEmpty() ">
+          and htt.mask_Way =#{tableTask.maskWay}
+        </if>            
+        <!-- order by htt.DISABLE_STATUS,htt.bussine_type,htt.TABLE_NAME,htt.seq_level desc--> 
+        <!--  order by  TABLE_NAME desc  -->  
+        <if test="onSortColumn !=null and onOrderColumn !=null">
+        order by   ${onSortColumn}  ${onOrderColumn}     
+        
+        </if>
+   </select>  
+   
+
+    <!-- 修改表任务 -->
+	<update id="modTableTask"  >
+		update ms_table_task set 
+		<if test="seqLevel !=null and !seqLevel.isEmpty() ">
+			SEQ_LEVEL = #{seqLevel} ,
+		</if>
+		<if test="maskWay !=null and !maskWay.isEmpty() ">
+			MASK_WAY = #{maskWay} ,
+		</if>
+		<if test="splitNumber !=null and !splitNumber.isEmpty() ">
+			SPLIT_NUMBER = #{splitNumber} ,
+		</if>		
+		<if test="submitNumber !=null and !submitNumber.isEmpty() ">
+			SUBMIT_NUMBER = #{submitNumber} ,
+		</if>			
+		<if test="rebuildTarget !=null and !rebuildTarget.isEmpty() ">
+			REBUILD_TARGET = #{rebuildTarget} ,
+		</if>	
+		<if test="disableStatus !=null and !disableStatus.isEmpty() ">
+			DISABLE_STATUS = #{disableStatus} ,
+		</if>	
+		<if test="threadCount !=null">
+			THREAD_COUNT = #{threadCount} ,
+		</if>
+		<if test="tableTaskStatus !=null">
+			STATUS = #{tableTaskStatus} ,
+		</if>
+		<if test="delTable !=null">
+			SUBCATEGORY = #{delTable}
+		</if>								
+		where TABLE_ID = #{tableId}
+	</update>    
+   
+  <!-- 通过taskid获取任务表list(本地脱敏的,只包含脱敏任务)-->
+  <select id="getLocalTaskByTaskId" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where BUSSINE_TYPE='MASKING' and DISABLE_STATUS = 0 
+		<if test="taskId !=null and !taskId.isEmpty() ">
+          and task_id = #{taskId,jdbcType=VARCHAR}
+      </if>
+		order by bussine_type,DISABLE_STATUS,TABLE_NAME,SEQ_LEVEL desc
+   </select>
+   
+   <!-- 根据taskId和状态数组查询数量(查询启用状态的) -->
+   <select id="getStatusCount" resultType="java.lang.Integer">
+   		select count(1) from ms_table_task where task_id=#{taskId} and DISABLE_STATUS=0 and status in
+   		<foreach collection="status" item="status" open="(" close=")" separator=",">
+   			#{status}
+   		</foreach>
+   </select>
+   
+   <!-- 通过ID获取任务总数,完成数,失败数 -->
+   <select id="getTableTaskCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+		select count(*) from ms_table_task where TASK_ID=#{taskId}
+   </select>
+   
+   <!-- 通过ID获取任务总数,完成数,失败数 -->
+   <select id="getTaskCount" parameterType="java.lang.String" resultType="java.util.HashMap">
+		select t.num totalnum,c.num comnum,f.num failnum from (select count(1) as num from ms_table_task where TASK_ID=#{taskId} and disable_status=0)  t,
+			(select count(1) as num from ms_table_task where (`STATUS`=4 or `STATUS`=5 or `STATUS`=9 or `STATUS`=18) and TASK_ID=#{taskId})  c,
+			(select count(1) as num from ms_table_task where `STATUS` IN (5,11,13,15,17) and TASK_ID=#{taskId}) f  
+   </select>
+   <!-- 160614 添加完成条数 -->
+   <select id="getTaskCount1" parameterType="java.lang.String" resultType="java.util.HashMap">
+	<!-- 	select t.num totalnum,c.num comnum,f.num failnum from (select count(1) as num from ms_table_task where TASK_ID=#{taskId} and disable_status=0)  t,
+			(select count(1) as num from ms_table_task where (`STATUS`=4 or `STATUS`=5 or `STATUS`=9 or `STATUS`=18) and TASK_ID=#{taskId})  c,
+			(select count(1) as num from ms_table_task where `STATUS` IN (5,11,13,15,17) and TASK_ID=#{taskId}) f  --> 
+		select t.num totalnum,c.num comnum,f.num failnum ,g.count countnum from (select count(1) as num from ms_table_task where TASK_ID=#{taskId} and disable_status=0)  t,
+			(select count(1) as num ,IFNULL(sum(TARGET_COUNT),0) as count from ms_table_task where (`STATUS`=4 or `STATUS`=5 or `STATUS`=9 or `STATUS`=18 or `STATUS`=22) and TASK_ID=#{taskId})  c,
+			(select count(1) as num from ms_table_task where `STATUS` IN (5,11,13,15,17) and TASK_ID=#{taskId}) f,
+			(select IFNULL(sum(TARGET_COUNT),0) as count from ms_table_task where (`STATUS`=4 or `STATUS`=5 or `STATUS`=9 or `STATUS`=18 or `STATUS`=22) and TASK_ID=#{taskId})  g
+   </select>
+   
+     	<!-- 通过tableid得到任务表list-->
+  <select id="getTableTaskByTableId" resultMap="ResultMapWithBLOBs">
+	    select 
+	    <include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+		from ms_table_task where 1=1 
+		<if test="tableId !=null and !tableId.isEmpty() ">
+          and table_Id = #{tableId,jdbcType=VARCHAR} order by BUSSINE_TYPE
+      </if>
+   </select>
+   
+   
+   	<!--更新任务任务结束时间为空 -->
+	<update id="updateNullTableTaskEndDate" parameterType="java.lang.String">
+		update MS_TABLE_TASK set END_DATE=null where table_id=#{tableId}
+	</update>
+	
+	 
+   	<!--更新任务任务结束时间为空 -->
+	<update id="updateNullTableTaskStartDate" parameterType="java.lang.String">
+		update MS_TABLE_TASK set START_DATE=null where table_id=#{tableId}
+	</update>
+	
+		<!--更新任务任务结束时间为空 -->
+	<update id="updateNullTableTaskRetMessage" parameterType="java.lang.String">
+		update MS_TABLE_TASK set RETMESSAGE=null where table_id=#{tableId}
+	</update>
+	
+	<!-- 通过任务ID修改表任务 -->
+	<update id="updateTableTaskByTaskId" parameterType="com.zhhr.entity.MsTableTask">
+	    	update ms_table_task
+	    <set>
+			<if test="rebuildTarget != null">
+				REBUILD_TARGET = #{rebuildTarget,jdbcType=VARCHAR},
+			</if>
+			<if test="isSysCount != null">
+				IS_SYS_COUNT = #{isSysCount,jdbcType=VARCHAR},
+			</if>
+			<if test="rebuildTarget != null">
+				REBUILD_TARGET = #{rebuildTarget,jdbcType=VARCHAR},
+			</if>
+			<if test="skipDirtyData != null">
+				SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=VARCHAR},
+			</if>
+			<if test="skipTmptab != null">
+				SKIP_TMPTAB = #{skipTmptab,jdbcType=VARCHAR},
+			</if>
+			<if test="bussineType != null">
+				BUSSINE_TYPE = #{bussineType,jdbcType=VARCHAR},
+			</if>	
+			<if test="dropTmp != null">
+				DROP_TMP = #{dropTmp,jdbcType=VARCHAR}
+			</if>																				
+	    </set>  
+	    	where TASK_ID =#{taskId}
+	</update>
+		
+   <update id="updateStatusByTaskIdAndStatus">
+   update ms_table_task set 
+   START_DATE = #{startDate,jdbcType=TIMESTAMP},
+   STATUS = #{newStatus,jdbcType=INTEGER} where TABLE_ID = #{tableId,jdbcType=VARCHAR} and
+   STATUS = #{oldStatus,jdbcType=INTEGER}
+   	
+	</update>
+	
+	<!-- 修改执行条件 -->
+	<update id="updateByTableid"   parameterType="java.lang.String">
+   update ms_table_task set 
+  EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+   TABLE_ID = #{tableId,jdbcType=VARCHAR} }
+   	
+	</update>
+	
+	<!-- 状态置反 -->
+	<update id="statusReset">
+		update ms_table_task SET DISABLE_STATUS =(CASE DISABLE_STATUS WHEN 1 THEN 0 ELSE 1 END)  
+			WHERE TASK_ID =#{taskId,jdbcType=VARCHAR}	
+	</update>
+	
+	<!-- 设置状态 -->
+	<update id="setStatus">
+		update ms_table_task SET DISABLE_STATUS = #{disableStatus}  WHERE TASK_ID =#{taskId}	
+	</update>	
+	<!-- 线程池执行结束将执行中的任务更改为失败 -->
+	 <update id="updateStatusByTaskIdAndStatusAndStatus">
+    update ms_table_task set STATUS=#{newStatus,jdbcType=INTEGER},retmessage=#{retMessage,jdbcType=VARCHAR}
+     where STATUS = #{oldStatus,jdbcType=INTEGER} and TASK_ID =#{taskId,jdbcType=VARCHAR}
+	</update>
+	
+	<!--根据任务id 修改表的脱敏方式  qsf0517 -->
+	<update id="updateMaskWayByTaskId">
+		update ms_table_task SET mask_way =#{aftermaskWay}  WHERE TASK_ID =#{taskId} and mask_way =#{beforemaskWay} 
+	</update>
+	
+	<!-- 修改迁移的表任务状态 -->
+	<update id="updateDisableStatus">
+		update ms_table_task set DISABLE_STATUS =#{disableStatus} where TASK_ID=#{taskId} and BUSSINE_TYPE='MOVE'
+	</update>
+	
+	<!-- 删除主任务 -->
+	<delete id="deleteMoveTableTask" parameterType="java.lang.String">
+	    delete from ms_table_task
+	    where TASK_ID = #{taskId} and BUSSINE_TYPE='MOVE'
+  	</delete>
+  	
+  	<!-- 更新表任务是否跳过脏数据-->
+	<update id="updateSkipDirtyData">
+		update ms_table_task set SKIP_DIRTY_DATA = #{skipDirtyData} where TASK_ID=#{taskId}
+	</update>
+	
+	<!-- 更新表任务是否取自系统表-->
+	<update id="updateIsSysCount">
+		update ms_table_task set IS_SYS_COUNT = #{isSysCount} where TASK_ID=#{taskId}
+	</update>
+	
+	<!-- 线程池执行结束将执行中的任务更改为失败 -->
+	 <update id="updateStatusByTableTaskIdAndStatusAndStatus">
+    update ms_table_task set STATUS=#{newStatus,jdbcType=INTEGER},retmessage=#{retMessage,jdbcType=VARCHAR}
+     where STATUS = #{oldStatus,jdbcType=INTEGER} and TABLE_ID =#{tableId,jdbcType=VARCHAR}
+	</update>
+	
+	<!-- 设置状态 -->
+	<update id="updateSourceCount">
+		update ms_table_task SET TARGET_COUNT = TARGET_COUNT +#{targetCount}  WHERE TABLE_ID =#{tableId}	
+	</update>	
+	
+	<select id="getTaskByTaskIdAndTabOwner" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+		select 
+		<include refid="Base_Column_List" />
+	    ,
+	    <include refid="Blob_Column_List" />
+	    from ms_table_task where task_id=#{taskId,jdbcType=VARCHAR} and table_owner=#{tabowner,jdbcType=VARCHAR}
+	</select>
+	
+	<!-- 查询 5,13,15,17,18 失败状态的表 -->
+   <select id="selectFaileTable" parameterType="java.lang.String" resultType="java.lang.Integer">
+		SELECT COUNT(1) FROM ms_table_task WHERE  task_id=#{taskId,jdbcType=VARCHAR} AND STATUS IN(5,13,15,17,18);
+   </select>
+   
+   <!-- 更新表任务是否跳过脏数据-->
+	<update id="updateThreadCount">
+		update ms_table_task set THREAD_COUNT = #{threadCount} where TASK_ID=#{taskId}
+	</update>
+	
+	 <!-- 更新表任务是否清除目标表数据   SUBCATEGORY是否清除目标表数据:Y清除;N不清除-->
+	<update id="updateTruncateTgtData">
+		update ms_table_task set SUBCATEGORY = #{subcategory,jdbcType=VARCHAR} where TASK_ID=#{taskId}
+	</update>
+	
+	<!-- 修改分区表是否有用户自定义的分区 attribute5:Y:有,N:没有  -->
+	<update id="updateTableTaskPartitionInfo"  >
+		update ms_table_task set ATTRIBUTE5 = #{attribute5} where TASK_ID = #{taskId} and TABLE_NAME = #{tableName}
+	</update> 
+	
+	<!-- 通过taskid得到所有用户-->
+  	<select id="getOwners" resultType="java.lang.String">
+	    select 
+	    TABLE_OWNER
+		from ms_table_task where 1=1 
+        and task_id = #{taskId,jdbcType=VARCHAR} order by BUSSINE_TYPE
+   </select>
+   
+   <!-- 通过taskid得到所有用户-->
+  	<select id="getTablesByTaskIdAndOwner" resultType="java.lang.String">
+	    select 
+	    TABLE_NAME
+		from ms_table_task where 1=1 
+        and task_id = #{taskId} 
+        and TABLE_OWNER = #{owner}
+        order by BUSSINE_TYPE
+   </select>
+   
+   <!-- 根据导入文件更新表任务 -->
+   <update id="updateTableTaskMessage">
+   	update ms_table_task set SUBCATEGORY = #{type} ,EXECUTE_CONDITION=#{exeCondition},DISABLE_STATUS=0,
+	BUSSINE_TYPE=(case when EXECUTE_CONDITION IS NULL then 
+	(case BUSSINE_TYPE when 'MOVE' then 'MOVE' when 'MASKING' then 'MASKING' when 'ZMASK' then 'MASKING' when 'ZMOVE' then 'MOVE' end) 
+	else (case BUSSINE_TYPE when 'MOVE' then 'ZMOVE' when 'MASKING' then 'ZMASK' when 'ZMASK' then 'ZMASK' when 'ZMOVE' then 'ZMOVE' end) 
+	end)
+	where TASK_ID=#{taskId} and TABLE_OWNER=#{owner} and TABLE_NAME=#{table}
+   </update>
+       <!-- 修改表任务 -->
+	<update id="modTableTaskBack"  >
+		update ms_table_task set 
+		<if test="seqLevel !=null and !seqLevel.isEmpty() ">
+			SEQ_LEVEL = #{seqLevel} ,
+		</if>
+		<if test="maskWay !=null and !maskWay.isEmpty() ">
+			MASK_WAY = #{maskWay} ,
+		</if>
+		<if test="splitNumber !=null and !splitNumber.isEmpty() ">
+			SPLIT_NUMBER = #{splitNumber} ,
+		</if>		
+		<if test="submitNumber !=null and !submitNumber.isEmpty() ">
+			SUBMIT_NUMBER = #{submitNumber} ,
+		</if>			
+		<if test="rebuildTarget !=null and !rebuildTarget.isEmpty() ">
+			REBUILD_TARGET = #{rebuildTarget} ,
+		</if>	
+		<if test="disableStatus !=null and !disableStatus.isEmpty() ">
+			DISABLE_STATUS = #{disableStatus} ,
+		</if>	
+		<if test="threadCount !=null">
+			THREAD_COUNT = #{threadCount} ,
+		</if>
+		<if test="tableTaskStatus !=null">
+			STATUS = #{tableTaskStatus} ,
+		</if>								
+		<if test="dropTmp !=null and !dropTmp.isEmpty()">
+			DROP_TMP = #{dropTmp} ,
+		</if>							
+		<if test="isSysCount!=null and !isSysCount.isEmpty()">
+			IS_SYS_COUNT= #{isSysCount} ,
+		</if>								
+		<if test="skipDirtyData!=null and !skipDirtyData.isEmpty()">
+			SKIP_DIRTY_DATA= #{skipDirtyData} ,
+		</if>								
+		<if test="subcategory!=null ">
+			SUBCATEGORY= #{subcategory} 
+		</if>								
+		where TABLE_ID = #{tableId}
+	</update> 
+	
+	<select id="checkOwner" resultType="java.lang.Integer">
+	 	select count(1) from ms_table_task where task_id = #{taskId} and TABLE_OWNER=#{owner}
+	</select>
+	
+	<select id="getTableByTaskIdAndOwner" resultMap="ResultMapWithBLOBs">
+		select 
+		<include refid="Base_Column_List" />
+		,
+		<include refid="Blob_Column_List" />
+		from ms_table_task
+		where TASK_ID = #{taskId}  and TABLE_OWNER=#{owner}
+		and TABLE_NAME=#{table}
+	</select>
+	
+	<update id="updateTableTargetCount">
+   	update ms_table_task set TARGET_COUNT = #{targetCount} where TABLE_ID=#{tableId}
+   </update>
+   
+   <!-- 修改分区表是否有用户自定义的分区 attribute5:Y:有,N:没有  和启用禁用  -->
+	<update id="updateTableTaskPartInfoAndDisableStatus"  >
+		update ms_table_task set ATTRIBUTE5 = #{attribute5},DISABLE_STATUS=0 where TASK_ID = #{taskId} and TABLE_NAME = #{tableName}
+	</update> 
+	
+	<!-- 设置状态和不被选中 -->
+	<update id="setStatusAndAttribute5">
+		update ms_table_task SET DISABLE_STATUS = #{disableStatus},ATTRIBUTE5 ='N'  WHERE TASK_ID =#{taskId}	
+	</update>	
+	
+	
+	<!-- 根据主任务id修改表任务为主任务执行状态 -->
+	<update id="setMainTaskStatusByTaskId">
+		update ms_table_task SET CATEGORY = 'MAIN'  WHERE TASK_ID =#{taskId}	
+	</update>	
+	
+		
+	<!-- 根据表任务id修改表任务为表任务执行状态 -->
+	<update id="setSubTaskStatusByTableId">
+		update ms_table_task SET CATEGORY = 'SUB'  WHERE TABLE_ID=#{tableId}
+	</update>	
+	
+	<!-- 根据taskId更新表任务的执行条件 -->
+	<update id="updateExeConditionByTaskId">
+		update ms_table_task set EXECUTE_CONDITION = #{condition} where TASK_ID=#{taskId}
+	</update>
+	
+	<select id="exportTaskTmp" parameterType="java.lang.String" resultType="java.util.LinkedHashMap">
+	SELECT 
+		tbl.TABLE_OWNER SOURCE_OWNER
+		,tbl.TABLE_NAME TABLE_NAME
+		,c.COLUMN_NAME MASKING_COL_NAME
+		,'' UNIQUE_COL_NAME
+		,tbl.TARGET_TABLE_OWNER TARGET_OWNER
+		,'校验' DATA_COUNT_CHECKOUT
+		,'校验' DATA_DISTINCT_CHECKOUT
+		,'不校验' DATA_CONTENT 
+	FROM hd_table_columns_task c
+	LEFT JOIN ms_table_task tbl ON c.TABLE_ID = tbl.TABLE_ID
+	LEFT JOIN hd_source_target_def st ON tbl.SOURCE_ID = st.SOURCE_TARGET_ID
+	WHERE 
+		tbl.TASK_ID = #{taskID,jdbcType=VARCHAR}
+		AND tbl.DISABLE_STATUS = '0'
+		AND c.BUSSINE_TYPE = 'MASKING'
+	ORDER BY c.TABLE_ID,c.SEQ ASC
+  </select>
+  
+  <select id="exportTableTmp" parameterType="java.lang.String" resultType="java.util.LinkedHashMap">
+	SELECT 
+		tbl.TABLE_OWNER SOURCE_OWNER
+		,tbl.TABLE_NAME TABLE_NAME
+		,c.COLUMN_NAME MASKING_COL_NAME
+		,'' UNIQUE_COL_NAME
+		,tbl.TARGET_TABLE_OWNER TARGET_OWNER
+		,'校验' DATA_COUNT_CHECKOUT
+		,'校验' DATA_DISTINCT_CHECKOUT
+		,'不校验' DATA_CONTENT 
+	FROM hd_table_columns_task c
+	LEFT JOIN ms_table_task tbl ON c.TABLE_ID = tbl.TABLE_ID
+	LEFT JOIN hd_source_target_def st ON tbl.SOURCE_ID = st.SOURCE_TARGET_ID
+	WHERE 
+		c.TABLE_ID = #{tableID,jdbcType=VARCHAR} 
+		AND c.BUSSINE_TYPE = 'MASKING'
+	ORDER BY c.TABLE_ID,c.SEQ ASC
+  </select>
+</mapper>

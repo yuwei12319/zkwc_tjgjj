@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.NotifyMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Notify">
+    <id column="ID" jdbcType="INTEGER" property="id" />
+    <result column="ORGID" jdbcType="VARCHAR" property="orgid" />
+    <result column="CREATER" jdbcType="VARCHAR" property="creater" />
+    <result column="DEPTID" jdbcType="VARCHAR" property="deptid" />
+    <result column="DEPTNAME" jdbcType="VARCHAR" property="deptname" />
+    <result column="TITLE" jdbcType="VARCHAR" property="title" />
+    <result column="AUTHOR" jdbcType="VARCHAR" property="author" />
+    <result column="AUDITOR" jdbcType="VARCHAR" property="auditor" />
+    <result column="SENDTIME" jdbcType="VARCHAR" property="sendtime" />
+    <result column="INVILIDDATE" jdbcType="VARCHAR" property="inviliddate" />
+    <result column="TYPE" jdbcType="VARCHAR" property="type" />
+    <result column="ATTACHS" jdbcType="INTEGER" property="attachs" />
+    <result column="STATUS" jdbcType="VARCHAR" property="status" />
+    <result column="CREATERNAME" jdbcType="VARCHAR" property="creatername" />
+    <result column="BNOTE" jdbcType="VARCHAR" property="bnote" />
+    <result column="LEVELS" jdbcType="VARCHAR" property="levels" />
+    <result column="USERNAMES" jdbcType="VARCHAR" property="usernames" />
+    <result column="RECEIVES" jdbcType="VARCHAR" property="receives" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.zhhr.entity.Notify">
+    <result column="CONTENT" jdbcType="LONGVARCHAR" property="content" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, ORGID, CREATER, DEPTID, DEPTNAME, TITLE, AUTHOR, AUDITOR, SENDTIME, INVILIDDATE, 
+    TYPE, ATTACHS, STATUS, CREATERNAME, BNOTE, LEVELS, USERNAMES, RECEIVES
+  </sql>
+  <sql id="Blob_Column_List">
+    CONTENT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from im_notify
+    where ID = #{id,jdbcType=INTEGER}
+  </select>
+  
+  
+   <select id="selectByUser" parameterType="java.lang.Integer" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from im_notify  where 1=1 
+      <if test="id != null">
+     and  id =  #{id,jdbcType=INTEGER} 
+      </if>
+      <if test="orgid != null">
+     and  orgid=   #{orgid,jdbcType=VARCHAR}
+      </if>
+      <if test="creater != null">
+     and   creater=  #{creater,jdbcType=VARCHAR}
+      </if>
+      <if test="deptid != null">
+     and  deptid=   #{deptid,jdbcType=VARCHAR}
+      </if>
+      <if test="deptname != null">
+     and  deptname=   #{deptname,jdbcType=VARCHAR}
+      </if>
+      <if test="title != null">
+     and  title=   #{title,jdbcType=VARCHAR}
+      </if>
+      <if test="author != null">
+     and   author=  #{author,jdbcType=VARCHAR}
+      </if>
+      <if test="auditor != null">
+     and   auditor=  #{auditor,jdbcType=VARCHAR}
+      </if>
+      <if test="sendtime != null">
+     and  sendtime=   #{sendtime,jdbcType=VARCHAR}
+      </if>
+      <if test="inviliddate != null">
+     and  inviliddate   <![CDATA[ >= ]]>   #{inviliddate,jdbcType=VARCHAR}
+      </if>
+      <if test="type != null">
+      and  type=  #{type,jdbcType=VARCHAR}
+      </if>
+      <if test="attachs != null">
+      and  attachs=  #{attachs,jdbcType=INTEGER}
+      </if>
+      <if test="status != null">
+      and  status=  #{status,jdbcType=VARCHAR}
+      </if>
+      <if test="creatername != null">
+       and  creatername= #{creatername,jdbcType=VARCHAR}
+      </if>
+      <if test="bnote != null">
+       and  bnote= #{bnote,jdbcType=VARCHAR}
+      </if>
+      <if test="levels != null">
+       and levels=  #{levels,jdbcType=VARCHAR}
+      </if>
+      <if test="usernames != null">
+       and usernames=  #{usernames,jdbcType=VARCHAR}
+      </if>
+      <if test="receives != null">
+       and  receives= #{receives,jdbcType=VARCHAR}
+      </if>
+      <if test="content != null">
+       and content=  #{content,jdbcType=LONGVARCHAR}
+      </if>
+      
+      order by ID desc 
+       limit 1
+  </select>
+  
+  
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_notify
+    where ID = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.Notify">
+    insert into im_notify (ID, ORGID, CREATER, 
+      DEPTID, DEPTNAME, TITLE, 
+      AUTHOR, AUDITOR, SENDTIME, 
+      INVILIDDATE, TYPE, ATTACHS, 
+      STATUS, CREATERNAME, BNOTE, 
+      LEVELS, USERNAMES, RECEIVES, 
+      CONTENT)
+    values (#{id,jdbcType=INTEGER}, #{orgid,jdbcType=VARCHAR}, #{creater,jdbcType=VARCHAR}, 
+      #{deptid,jdbcType=VARCHAR}, #{deptname,jdbcType=VARCHAR}, #{title,jdbcType=VARCHAR}, 
+      #{author,jdbcType=VARCHAR}, #{auditor,jdbcType=VARCHAR}, #{sendtime,jdbcType=VARCHAR}, 
+      #{inviliddate,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, #{attachs,jdbcType=INTEGER}, 
+      #{status,jdbcType=VARCHAR}, #{creatername,jdbcType=VARCHAR}, #{bnote,jdbcType=VARCHAR}, 
+      #{levels,jdbcType=VARCHAR}, #{usernames,jdbcType=VARCHAR}, #{receives,jdbcType=VARCHAR}, 
+      #{content,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.Notify">
+    insert into im_notify
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="orgid != null">
+        ORGID,
+      </if>
+      <if test="creater != null">
+        CREATER,
+      </if>
+      <if test="deptid != null">
+        DEPTID,
+      </if>
+      <if test="deptname != null">
+        DEPTNAME,
+      </if>
+      <if test="title != null">
+        TITLE,
+      </if>
+      <if test="author != null">
+        AUTHOR,
+      </if>
+      <if test="auditor != null">
+        AUDITOR,
+      </if>
+      <if test="sendtime != null">
+        SENDTIME,
+      </if>
+      <if test="inviliddate != null">
+        INVILIDDATE,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="attachs != null">
+        ATTACHS,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="creatername != null">
+        CREATERNAME,
+      </if>
+      <if test="bnote != null">
+        BNOTE,
+      </if>
+      <if test="levels != null">
+        LEVELS,
+      </if>
+      <if test="usernames != null">
+        USERNAMES,
+      </if>
+      <if test="receives != null">
+        RECEIVES,
+      </if>
+      <if test="content != null">
+        CONTENT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="orgid != null">
+        #{orgid,jdbcType=VARCHAR},
+      </if>
+      <if test="creater != null">
+        #{creater,jdbcType=VARCHAR},
+      </if>
+      <if test="deptid != null">
+        #{deptid,jdbcType=VARCHAR},
+      </if>
+      <if test="deptname != null">
+        #{deptname,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="author != null">
+        #{author,jdbcType=VARCHAR},
+      </if>
+      <if test="auditor != null">
+        #{auditor,jdbcType=VARCHAR},
+      </if>
+      <if test="sendtime != null">
+        #{sendtime,jdbcType=VARCHAR},
+      </if>
+      <if test="inviliddate != null">
+        #{inviliddate,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="attachs != null">
+        #{attachs,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creatername != null">
+        #{creatername,jdbcType=VARCHAR},
+      </if>
+      <if test="bnote != null">
+        #{bnote,jdbcType=VARCHAR},
+      </if>
+      <if test="levels != null">
+        #{levels,jdbcType=VARCHAR},
+      </if>
+      <if test="usernames != null">
+        #{usernames,jdbcType=VARCHAR},
+      </if>
+      <if test="receives != null">
+        #{receives,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Notify">
+    update im_notify
+    <set>
+      <if test="orgid != null">
+        ORGID = #{orgid,jdbcType=VARCHAR},
+      </if>
+      <if test="creater != null">
+        CREATER = #{creater,jdbcType=VARCHAR},
+      </if>
+      <if test="deptid != null">
+        DEPTID = #{deptid,jdbcType=VARCHAR},
+      </if>
+      <if test="deptname != null">
+        DEPTNAME = #{deptname,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        TITLE = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="author != null">
+        AUTHOR = #{author,jdbcType=VARCHAR},
+      </if>
+      <if test="auditor != null">
+        AUDITOR = #{auditor,jdbcType=VARCHAR},
+      </if>
+      <if test="sendtime != null">
+        SENDTIME = #{sendtime,jdbcType=VARCHAR},
+      </if>
+      <if test="inviliddate != null">
+        INVILIDDATE = #{inviliddate,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="attachs != null">
+        ATTACHS = #{attachs,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creatername != null">
+        CREATERNAME = #{creatername,jdbcType=VARCHAR},
+      </if>
+      <if test="bnote != null">
+        BNOTE = #{bnote,jdbcType=VARCHAR},
+      </if>
+      <if test="levels != null">
+        LEVELS = #{levels,jdbcType=VARCHAR},
+      </if>
+      <if test="usernames != null">
+        USERNAMES = #{usernames,jdbcType=VARCHAR},
+      </if>
+      <if test="receives != null">
+        RECEIVES = #{receives,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        CONTENT = #{content,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.zhhr.entity.Notify">
+    update im_notify
+    set ORGID = #{orgid,jdbcType=VARCHAR},
+      CREATER = #{creater,jdbcType=VARCHAR},
+      DEPTID = #{deptid,jdbcType=VARCHAR},
+      DEPTNAME = #{deptname,jdbcType=VARCHAR},
+      TITLE = #{title,jdbcType=VARCHAR},
+      AUTHOR = #{author,jdbcType=VARCHAR},
+      AUDITOR = #{auditor,jdbcType=VARCHAR},
+      SENDTIME = #{sendtime,jdbcType=VARCHAR},
+      INVILIDDATE = #{inviliddate,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=VARCHAR},
+      ATTACHS = #{attachs,jdbcType=INTEGER},
+      STATUS = #{status,jdbcType=VARCHAR},
+      CREATERNAME = #{creatername,jdbcType=VARCHAR},
+      BNOTE = #{bnote,jdbcType=VARCHAR},
+      LEVELS = #{levels,jdbcType=VARCHAR},
+      USERNAMES = #{usernames,jdbcType=VARCHAR},
+      RECEIVES = #{receives,jdbcType=VARCHAR},
+      CONTENT = #{content,jdbcType=LONGVARCHAR}
+    where ID = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Notify">
+    update im_notify
+    set ORGID = #{orgid,jdbcType=VARCHAR},
+      CREATER = #{creater,jdbcType=VARCHAR},
+      DEPTID = #{deptid,jdbcType=VARCHAR},
+      DEPTNAME = #{deptname,jdbcType=VARCHAR},
+      TITLE = #{title,jdbcType=VARCHAR},
+      AUTHOR = #{author,jdbcType=VARCHAR},
+      AUDITOR = #{auditor,jdbcType=VARCHAR},
+      SENDTIME = #{sendtime,jdbcType=VARCHAR},
+      INVILIDDATE = #{inviliddate,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=VARCHAR},
+      ATTACHS = #{attachs,jdbcType=INTEGER},
+      STATUS = #{status,jdbcType=VARCHAR},
+      CREATERNAME = #{creatername,jdbcType=VARCHAR},
+      BNOTE = #{bnote,jdbcType=VARCHAR},
+      LEVELS = #{levels,jdbcType=VARCHAR},
+      USERNAMES = #{usernames,jdbcType=VARCHAR},
+      RECEIVES = #{receives,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

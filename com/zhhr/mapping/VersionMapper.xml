@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.VersionMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Version">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="FUNCTIONAL" jdbcType="VARCHAR" property="functional" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+  </resultMap>
+
+  <resultMap id="ColumnResultMap" type="com.zhhr.vo.PushColumnVo">
+    <result column="COLUMN_ID" jdbcType="VARCHAR" property="columnId" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="COLUMN_CODE" jdbcType="VARCHAR" property="columnCode" />
+    <result column="CLASSFIER_ID" jdbcType="VARCHAR" property="classfierId" />
+    <result column="DATAMEAN" jdbcType="VARCHAR" property="datamean" />
+    <result column="IS_KEY" jdbcType="VARCHAR" property="isKey" />
+    <result column="IS_FOREIGN" jdbcType="VARCHAR" property="isForeign" />
+    <result column="IS_NULL" jdbcType="VARCHAR" property="isNull" />
+    <result column="INITIAL_VALUE" jdbcType="VARCHAR" property="initialValue" />
+    <result column="IS_UNIQUE" jdbcType="VARCHAR" property="isUnique" />
+    <result column="IS_INCREMENT" jdbcType="VARCHAR" property="isIncrement" />
+    <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+    <result column="LENGTH" jdbcType="VARCHAR" property="length" />
+    <result column="DICIMAL_PLACE" jdbcType="VARCHAR" property="dicimalPlace" />
+    <result column="DICT_GROUP_ID" jdbcType="VARCHAR" property="dictGroupId" />
+    <result column="DESEN_TYPE" jdbcType="VARCHAR" property="desenType" />
+    <result column="DESEN_CERTI_TYPE" jdbcType="VARCHAR" property="desenCertiType" />
+    <result column="COLUMN_ORDER" jdbcType="VARCHAR" property="columnOrder" />
+    <result column="ANNOTATION" jdbcType="VARCHAR" property="annotation" />
+    <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableViewCode" />
+    <result column="TABLE_VIEW_NAME" jdbcType="VARCHAR" property="tableViewName" />
+    <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId" />
+    <result column="TABLE_VIEW_ID" jdbcType="VARCHAR" property="tableViewId" />
+    <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode" />
+    <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode" />
+    <result column="SYSTEM_NAME" jdbcType="VARCHAR" property="systemName" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    ID, NAME, FUNCTIONAL, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, 
+    DESCRIPTION, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_version
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_version
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.Version">
+    insert into hd_version (ID, NAME, FUNCTIONAL, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5)
+    values (#{id,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{functional,jdbcType=VARCHAR}, 
+      #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.Version">
+    insert into hd_version
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="name != null">
+        NAME,
+      </if>
+      <if test="functional != null">
+        FUNCTIONAL,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="functional != null">
+        #{functional,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Version">
+    update hd_version
+    <set>
+      <if test="name != null">
+        NAME = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="functional != null">
+        FUNCTION = #{functional,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Version">
+    update hd_version
+    set NAME = #{name,jdbcType=VARCHAR},
+      FUNCTIONAL = #{functional,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <!-- 获取版本信息 -->
+  <select id="selectAll" resultMap="BaseResultMap">
+  	select 
+    <include refid="Base_Column_List" />
+    from hd_version order by LAST_UPDATE_DATE desc
+  </select>
+  
+  <!-- 保存版本信息 -->
+  <insert id="insertAll" parameterType="java.util.List">
+    insert into hd_version 
+    (ID, NAME, FUNCTIONAL, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5)
+    values
+    <foreach collection="list" item="item" index="index" separator="," >  
+    (#{item.id,jdbcType=VARCHAR}, #{item.name,jdbcType=VARCHAR}, #{item.functional,jdbcType=VARCHAR}, 
+      #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.description,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, 
+      #{item.attribute2,jdbcType=VARCHAR}, #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, 
+      #{item.attribute5,jdbcType=VARCHAR})
+     </foreach>
+  </insert>
+  
+  <!-- 编辑版本信息 -->
+  <select id="selectByName" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_version where NAME = #{name,jdbcType=VARCHAR}
+  </select>
+  
+  <!-- 根据版本名删除 -->
+  <delete id="deleteByName" parameterType="java.lang.String">
+    delete from hd_version
+    where NAME = #{name,jdbcType=VARCHAR}
+  </delete>
+
+  <!--(String sysCode,String schema)-->
+  <select id="getSchema" parameterType="java.lang.String" resultMap="ColumnResultMap">
+    select DISTINCT d.database_code,sys.system_code from t_push_databaselist_tmp d,t_push_systemlist_tmp sys where d.system_id = sys.system_id
+                                                                                                               and d.database_code=#{database_code,jdbcType=VARCHAR} and sys.system_code=#{system_code,jdbcType=VARCHAR}
+  </select>
+  <!--(String sysCode,String schema,String table)-->
+  <select id="getSchemaTable" parameterType="java.lang.String" resultMap="ColumnResultMap">
+
+    select DISTINCT d.database_code,sys.system_code,tab.table_view_code from t_push_databaselist_tmp d,t_push_systemlist_tmp sys,t_push_tableviewlist_tmp tab
+    where d.system_id = sys.system_id and d.database_id = tab.database_id
+      and d.database_code=#{schema,jdbcType=VARCHAR} and sys.system_code=#{system_code,jdbcType=VARCHAR} and tab.table_view_code=#{table,jdbcType=VARCHAR}
+  </select>
+  <!--(String sysCode,String schema,String table)-->
+  <select id="getSchemaTableCol" parameterType="java.lang.String" resultMap="ColumnResultMap">
+
+    select DISTINCT d.database_code,sys.system_code,tab.table_view_code,col.column_code,col.desen_type,col.CREATE_TIME from
+    t_push_databaselist_tmp d,t_push_systemlist_tmp sys,t_push_tableviewlist_tmp tab,t_push_columnlist_tmp col
+    where d.system_id = sys.system_id and d.database_id = tab.database_id and tab.table_view_id = col.table_view_id
+      and d.database_code=#{database_code,jdbcType=VARCHAR} and sys.system_code=#{system_code,jdbcType=VARCHAR} and tab.table_view_code=#{table_view_code,jdbcType=VARCHAR}
+    order by CREATE_TIME asc
+
+  </select>
+
+  <select id="getMetaSchemaTableCol" parameterType="java.lang.String" resultMap="ColumnResultMap">
+
+    select DISTINCT d.database_code,sys.SYSTEM_NAME,sys.system_code,tab.table_view_name,tab.table_view_code,col.column_code,col.column_name,col.desen_type,col.CREATE_TIME from
+                                                                                                                         t_push_databaselist_tmp d,t_push_systemlist_tmp sys,t_push_tableviewlist_tmp tab,t_push_columnlist_tmp col
+    where d.system_id = sys.system_id and d.database_id = tab.database_id and tab.table_view_id = col.table_view_id
+      and d.database_code=#{database_code,jdbcType=VARCHAR} and sys.system_code=#{system_code,jdbcType=VARCHAR}
+    order by CREATE_TIME asc
+
+  </select>
+
+</mapper>

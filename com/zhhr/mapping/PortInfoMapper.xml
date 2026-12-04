@@ -1,0 +1,919 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhhr.dao.PortInfoMapper">
+  <resultMap id="PortResultMap" type="com.zhhr.entity.PortWoInfo">
+    <id column="WO_ID" jdbcType="VARCHAR" property="woId" />
+    <result column="WO_NO" jdbcType="VARCHAR" property="woNo" />
+    <result column="WO_PARENT_NO" jdbcType="VARCHAR" property="woParentNo" />
+    <result column="WO_STATUS" jdbcType="VARCHAR" property="woStatus" />
+    <result column="TITLE" jdbcType="VARCHAR" property="title" />
+    <result column="APPLY_COMPANY" jdbcType="VARCHAR" property="applyCompany" />
+    <result column="APPLY_PERSON" jdbcType="VARCHAR" property="applyPerson" />
+    <result column="DATA_EXP_COMPANY" jdbcType="VARCHAR" property="dataExpCompany" />
+    <result column="DATA_EXP_GROUP" jdbcType="VARCHAR" property="dataExpGroup" />
+    <result column="DATA_EXP_PERSON" jdbcType="VARCHAR" property="dataExpPerson" />
+    <result column="DEAL_COMPANY" jdbcType="VARCHAR" property="dealCompany" />
+    <result column="DEAL_GROUP" jdbcType="VARCHAR" property="dealGroup" />
+    <result column="DEAL_PERSON" jdbcType="VARCHAR" property="dealPerson" />
+    <result column="TYPE" jdbcType="VARCHAR" property="type" />
+    <result column="SUBTYPE" jdbcType="VARCHAR" property="subType" />
+    <result column="PROJECT" jdbcType="VARCHAR" property="project" />
+    <result column="EXPLAIN" jdbcType="VARCHAR" property="explain" />
+    <result column="FLAG_ENCRYPT" jdbcType="VARCHAR" property="flagEncrypt" />
+    <result column="FLAG_SUCCESS_ENCRYPT" jdbcType="VARCHAR" property="flagSuccessEncrypt" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="SAVE_DATE" jdbcType="TIMESTAMP" property="saveDate" />
+    <result column="SEND_DATE" jdbcType="TIMESTAMP" property="sendDate" />
+  </resultMap>
+  <resultMap id="PortWoTaskMap" type="com.zhhr.entity.PortWoTask">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="WO_ID" jdbcType="VARCHAR" property="woId" />
+    <result column="WO_NO" jdbcType="VARCHAR" property="woNo" />
+    <result column="WO_PARENT_NO" jdbcType="VARCHAR" property="woParentNo" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="TASK_NO" jdbcType="VARCHAR" property="taskNo" />
+    <result column="TASK_NAME" jdbcType="VARCHAR" property="taskName" />
+    <result column="TASK_TYPE" jdbcType="VARCHAR" property="taskType" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="SAVE_DATE" jdbcType="TIMESTAMP" property="saveDate" />
+  </resultMap>
+	<!-- 脱敏列 -->
+   <resultMap id="MaskColsMap" type="com.zhhr.vo.MaskCol">
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="securityRuleId" />
+    <result column="DATA_LENGTH" jdbcType="INTEGER" property="dataLength" />
+    </resultMap>
+   <!-- 脱敏列 -->
+  <sql id="Port_Column_List">
+    APPLY_ID, APPLY_NO, APPLY_NAME, APPLY_DATE, REASON, APPLY_USER, APPLY_TEL,
+	APPLY_DEPT, DATA_SYS, DATA_SYS_USER, DATA_SYS_TEL, DATA_SYS_DEPT, DATA_SYS_IP,
+	DB_SID, DB_VENDOR, DB_USER, DB_PASS, INSERT_TIME, UPDATE_TIME, KB_ID, OPT_USER,
+	APPLY_TYPE, DOWNLOAD_DATE, USED_MAN, USED_TEL, USED_DEPT, USED_TIME,
+	DESTROY_TYPE, DOWNLOAD_URL, BUILD_CONF, DB_PORT, MASK_SECURITY, TARGET_IP,
+	TARGET_PORT, SEPARATOR, CHARACTER, SYSTEMNAME, FREQUENCY, SOURCE_URL, APPLY_NO2,
+	STATUS, ABSOLUTEPATH, TARGET_USER
+  </sql>
+  <sql id="Table_Base_Column_List">
+  	ID,TABLE_NAME,TABLE_OWNER,APPLY_ID,SAVE_TIME,
+	DESTROY_TYPE,DOWNLOAD_RANGE,DOWNLOAD_NUM,TABLE_RULES,COL_TYPE,CONFIG_ID
+  </sql>
+  <sql id="Col_Base_Column_List">
+  	ID,CODE,DIS_NAME,DATA_TYPE,
+	IS_MASK,MASK_RULE,APPLY_ID,DATA_RULE,TABLE_ID
+  </sql>
+  <sql id="Query_Column_List">
+  	ID,CODE,NAME,PARENT_CODE,DISP_NAME,EXPRESSION,DESCPT,ORDERBY
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="PortResultMap">
+    SELECT 
+    <include refid="Port_Column_List" />
+    FROM MS_BASE_INFO
+    WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    DELETE FROM MS_BASE_INFO
+    WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>
+  
+  <insert id="insertSelective" parameterType="com.zhhr.entity.PortWoInfo">
+    INSERT INTO ZTC_WO_INFO 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="woId != null">
+        WO_ID,
+      </if>
+      <if test="woNo != null">
+        WO_NO,
+      </if>
+      <if test="woParentNo != null">
+        WO_PARENT_NO,
+      </if>
+      <if test="woStatus != null">
+        WO_STATUS,
+      </if>
+      <if test="title != null">
+        TITLE,
+      </if>
+      <if test="applyCompany != null">
+        APPLY_COMPANY,
+      </if>
+      <if test="applyPerson != null">
+        APPLY_PERSON,
+      </if>
+      <if test="dataExpCompany != null">
+        DATA_EXP_COMPANY,
+      </if>
+      <if test="dataExpGroup != null">
+        DATA_EXP_GROUP,
+      </if>
+      <if test="dataExpPerson != null">
+        DATA_EXP_PERSON,
+      </if>
+      <if test="dealCompany != null">
+        DEAL_COMPANY,
+      </if>
+      <if test="dealGroup != null">
+        DEAL_GROUP,
+      </if>
+      <if test="dealPerson != null">
+        DEAL_PERSON,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="subType != null">
+        SUBTYPE,
+      </if>
+      <if test="project != null">
+        PROJECT,
+      </if>
+      <if test="flagEncrypt != null">
+        FLAG_ENCRYPT,
+      </if>
+      <if test="flagSuccessEncrypt != null">
+        FLAG_SUCCESS_ENCRYPT,
+      </if>
+      <if test="explain != null">
+        `EXPLAIN`,
+      </if>
+      <if test="saveDate != null">
+        SAVE_DATE,
+      </if>
+      <if test="sendDate != null">
+        SEND_DATE,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="woId != null">
+        #{woId,jdbcType=VARCHAR},
+      </if>
+      <if test="woNo != null">
+        #{woNo,jdbcType=VARCHAR},
+      </if>
+      <if test="woParentNo != null">
+        #{woParentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="woStatus != null">
+        #{woStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="applyCompany != null">
+        #{applyCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="applyPerson != null">
+        #{applyPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpCompany != null">
+        #{dataExpCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpGroup != null">
+        #{dataExpGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpPerson != null">
+        #{dataExpPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="dealCompany != null">
+        #{dealCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="dealGroup != null">
+        #{dealGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="dealPerson != null">
+        #{dealPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="subType != null">
+        #{subType,jdbcType=VARCHAR},
+      </if>
+      <if test="project != null">
+        #{project,jdbcType=VARCHAR},
+      </if>
+      <if test="flagEncrypt != null">
+        #{flagEncrypt,jdbcType=VARCHAR},
+      </if>
+      <if test="flagSuccessEncrypt != null">
+        #{flagSuccessEncrypt,jdbcType=VARCHAR},
+      </if>
+      <if test="explain != null">
+        #{explain,jdbcType=VARCHAR},
+      </if>
+      <if test="saveDate != null">
+        #{saveDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendDate != null">
+        #{sendDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <insert id="insertSelectiveTable" parameterType="com.zhhr.entity.PortWoTask">
+    INSERT INTO ZTC_WO_TASK 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="woId != null">
+  		WO_ID, 
+      </if>
+      <if test="woNo != null">
+        WO_NO,
+      </if>
+      <if test="woParentNo != null">
+        WO_PARENT_NO,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="taskNo != null">
+        TASK_NO,
+      </if>
+      <if test="taskName != null">
+        TASK_NAME,
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE,
+      </if>
+      <if test="saveDate != null">
+        SAVE_DATE,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR}, 
+      </if>
+      <if test="woId != null">
+        #{woId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="woNo != null">
+        #{woNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="woParentNo != null">
+        #{woParentNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="taskNo != null">
+        #{taskNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="taskName != null">
+        #{taskName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="taskType != null">
+        #{taskType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="saveDate != null">
+        #{saveDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+    <insert id="insertMsLog" parameterType="com.zhhr.entity.MsLog">
+    INSERT INTO MS_LOG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="optDate != null">
+  		OPT_DATE, 
+      </if>
+      <if test="optUser != null">
+        OPT_USER,
+      </if>
+      <if test="applyNo != null">
+        APPLY_NO,
+      </if>
+      <if test="applyType != null">
+        APPLY_TYPE,
+      </if>
+      <if test="optFlag != null">
+        OPT_FLAG,
+      </if>
+      <if test="delFlag != null">
+        DEL_FLAG,
+      </if>
+      
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR}, 
+      </if>
+      <if test="optDate != null">
+        #{optDate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="optUser != null">
+        #{optUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyNo != null">
+        #{applyNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyType != null">
+        #{applyType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="optFlag != null">
+        #{optFlag,jdbcType=VARCHAR}, 
+      </if>
+      <if test="delFlag != null">
+        #{delFlag,jdbcType=VARCHAR}, 
+      </if>
+      
+    </trim>
+  </insert>
+  
+  <update id="updateSelective" parameterType="com.zhhr.entity.PortWoInfo">
+    update ZTC_WO_INFO
+    <set>
+      
+      <if test="woId != null">
+        WO_ID = #{woId,jdbcType=VARCHAR},
+      </if>
+      <if test="woNo != null">
+        WO_NO = #{woNo,jdbcType=VARCHAR},
+      </if>
+      <if test="woParentNo != null">
+        WO_PARENT_NO = #{woParentNo,jdbcType=VARCHAR},
+      </if>
+      <if test="woStatus != null">
+        WO_STATUS = #{woStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        TITLE = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="applyCompany != null">
+        APPLY_COMPANY = #{applyCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="applyPerson != null">
+        APPLY_PERSON = #{applyPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpCompany != null">
+        DATA_EXP_COMPANY = #{applyPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpGroup != null">
+        DATA_EXP_GROUP = #{dataExpGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="dataExpPerson != null">
+        DATA_EXP_PERSON = #{dataExpPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="dealCompany != null">
+        DEAL_COMPANY = #{dealCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="dealGroup != null">
+        DEAL_GROUP = #{dealGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="dealPerson != null">
+        DEAL_PERSON = #{dealPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="subType != null">
+        SUBTYPE = #{subType,jdbcType=VARCHAR},
+      </if>
+      <if test="project != null">
+        PROJECT = #{project,jdbcType=VARCHAR},
+      </if>
+      <if test="flagEncrypt != null">
+        FLAG_ENCRYPT = #{flagEncrypt,jdbcType=VARCHAR},
+      </if>
+      <if test="flagSuccessEncrypt != null">
+        FLAG_SUCCESS_ENCRYPT = #{flagSuccessEncrypt,jdbcType=VARCHAR},
+      </if>
+      <if test="explain != null">
+        `EXPLAIN`= #{explain,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="saveDate != null">
+        SAVE_DATE = #{saveDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendDate != null">
+        SEND_DATE = #{sendDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where WO_ID = #{woId,jdbcType=VARCHAR}
+  </update>
+  <!-- 分页查询主节点数据 -->
+  
+  <select id="getImportBaseInfoPageSort" parameterType="java.lang.String" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where 1=1 
+ <!--     <if test="condition2 !=null and !condition2.isEmpty() ">
+      			and ${condition2} 
+      </if>
+      <if test="sort !=null and !sort.isEmpty() and sort !='SOURCE_ID' and sort !='TARGET_ID'">
+            ORDER BY  ${sort}  ${order}
+       </if>  
+       <if test="sort =='SOURCE_ID' or sort =='TARGET_ID'">
+            ORDER BY  ms.INSERT_TIME  ${order}
+       </if>  -->
+       ORDER BY ztc.ATTRIBUTE3 DESC,ztc.APPLY_PERSON
+  </select>
+  <select id="getImportBaseInfoPageSort3" parameterType="java.lang.String" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where ztc.DEAL_PERSON =#{userLogin,jdbcType=VARCHAR}  
+ <!--     <if test="condition2 !=null and !condition2.isEmpty() ">
+      			and ${condition2} 
+      </if>
+      <if test="sort !=null and !sort.isEmpty() and sort !='SOURCE_ID' and sort !='TARGET_ID'">
+            ORDER BY  ${sort}  ${order}
+       </if>  
+       <if test="sort =='SOURCE_ID' or sort =='TARGET_ID'">
+            ORDER BY  ms.INSERT_TIME  ${order}
+       </if>  -->
+       ORDER BY ztc.ATTRIBUTE3 DESC,ztc.APPLY_PERSON
+  </select>
+   <select id="getImportBaseInfoPageSort1" parameterType="java.lang.String" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where 1=1 
+ 	<if test="woNo !=null and !woNo.isEmpty() ">
+      			and ztc.WO_NO =#{woNo,jdbcType=VARCHAR} 
+      </if>
+      <if test="woStatus !=null and !woStatus.isEmpty() ">
+      			and ztc.WO_STATUS =#{woStatus,jdbcType=VARCHAR}  
+      </if>
+      <if test="applyPerson !=null and !applyPerson.isEmpty() ">
+      			and ztc.APPLY_PERSON =#{applyPerson,jdbcType=VARCHAR}
+      </if>
+      <if test="saveDate !=null and !saveDate.isEmpty() ">
+      			and ztc.SAVE_DATE &gt; #{saveDate,jdbcType=TIMESTAMP} 
+      </if>
+      <if test="sendDate !=null and !sendDate.isEmpty() ">
+      			and ztc.SEND_DATE &gt; #{sendDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="dataExpPerson !=null and !dataExpPerson.isEmpty() ">
+      			and ztc.DATA_EXP_PERSON =#{dataExpPerson,jdbcType=VARCHAR}
+      </if>
+      <if test="dealPerson !=null and !dealPerson.isEmpty() ">
+      			and ztc.DEAL_PERSON =#{dealPerson,jdbcType=VARCHAR}
+      </if>
+       ORDER BY ztc.ATTRIBUTE3 DESC,ztc.APPLY_PERSON
+  </select>
+  
+  <select id="getImportBaseInfoPageSort2" parameterType="java.lang.String" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where ztc.DEAL_PERSON =#{userLogin,jdbcType=VARCHAR}  
+ 	<if test="woNo !=null and !woNo.isEmpty() ">
+      			and ztc.WO_NO =#{woNo,jdbcType=VARCHAR} 
+      </if>
+      <if test="woStatus !=null and !woStatus.isEmpty() ">
+      			and ztc.WO_STATUS =#{woStatus,jdbcType=VARCHAR}  
+      </if>
+      <if test="applyPerson !=null and !applyPerson.isEmpty() ">
+      			and ztc.APPLY_PERSON =#{applyPerson,jdbcType=VARCHAR}
+      </if>
+      <if test="saveDate !=null and !saveDate.isEmpty() ">
+      			and ztc.SAVE_DATE &gt; #{saveDate,jdbcType=TIMESTAMP} 
+      </if>
+      <if test="sendDate !=null and !sendDate.isEmpty() ">
+      			and ztc.SEND_DATE &gt; #{sendDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="dataExpPerson !=null and !dataExpPerson.isEmpty() ">
+      			and ztc.DATA_EXP_PERSON =#{dataExpPerson,jdbcType=VARCHAR}
+      </if>
+      <if test="dealPerson !=null and !dealPerson.isEmpty() ">
+      			and ztc.DEAL_PERSON =#{dealPerson,jdbcType=VARCHAR}
+      </if>
+       ORDER BY ztc.ATTRIBUTE3 DESC,ztc.APPLY_PERSON
+  </select>
+  <select id="getImportBaseInfoSort" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where 1=1 
+      <if test="woNo !=null and !woNo.isEmpty() ">
+                and ztc.WO_NO =#{woNo,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY ztc.SAVE_DATE DESC,ztc.SEND_DATE DESC
+  </select>
+  
+  <select id="getImportBaseInfoSortById" resultMap="PortResultMap">
+      select ztc.* from ztc_wo_info ztc     
+      where 1=1 
+      <if test="woId !=null and !woId.isEmpty() ">
+                and ztc.WO_ID =#{woId,jdbcType=VARCHAR} 
+      </if>    
+  </select>
+  <select id="getImportWoTaskPageSort" resultMap="PortWoTaskMap">
+      select mt.* from ztc_wo_info mi,ztc_wo_task  mt    
+      where 1=1 and mi.WO_ID = mt.WO_ID 
+      <if test="woNo !=null and !woNo.isEmpty() ">
+                and mi.WO_NO = #{woNo,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY mt.TASK_NAME 
+  </select> 
+ 
+  <select id="getApplyTableNameByNoAndSource" parameterType="java.lang.String" resultType="java.lang.String">
+		select mt.TABLE_NAME from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="tableOwner !=null and !tableOwner.isEmpty() ">
+                and mt.TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} 
+      </if>     
+      ORDER BY mt.TABLE_NAME 
+	</select> 
+	<select id="getApplyTableOwnerByNo" parameterType="java.lang.String" resultType="java.lang.String">
+		select distinct(mt.TABLE_OWNER) from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>    
+      ORDER BY mt.TABLE_OWNER 
+	</select> 
+  <select id="getImportWoTaskSort" resultMap="PortWoTaskMap">
+      select mt.* from ztc_wo_info mi,ztc_wo_task  mt    
+      where 1=1 and mi.WO_ID = mt.WO_ID    
+      <if test="woNo !=null and !woNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="taskId !=null and !taskId.isEmpty() ">
+                and mt.TASK_ID = #{taskId,jdbcType=VARCHAR} 
+      </if>      
+  </select>
+  
+  <!-- 分页查询主节点数据 -->
+  <!-- 170525 qsf 修改 后台排序  -->
+  <select id="getTaskPageSort" resultMap="PortResultMap">
+      <if test="onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+      select hd.*,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+      </if>
+        <if test="onSortColumn =='SOURCE_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+       </if>
+        <if test="onSortColumn =='TARGET_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+       </if>
+      
+      <if test="sOrt =='SOURCE_ID' ">
+      		left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+      </if>
+      <if test="sOrt =='TARGET_ID' ">
+      		left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+      </if>      
+      where 1=1
+      <if test="taskName !=null and !taskName.isEmpty() ">
+                and hd.TASK_NAME like CONCAT('%',#{taskName},'%') 
+      </if> 
+      <if test="enforceStartDate !=null and !enforceStartDate.isEmpty() ">
+                and hd.START_DATE &gt; #{enforceStartDate,jdbcType=VARCHAR} 
+      </if>            
+      <if test="enforceEndDate !=null and !enforceEndDate.isEmpty() ">
+                and hd.END_DATE  &lt; #{enforceEndDate,jdbcType=VARCHAR} 
+      </if>  
+      <if test="status !=null and !status.isEmpty() ">
+                and hd.STATUS =#{status,jdbcType=VARCHAR} 
+      </if>
+      <if test="taskType !=null and !taskType.isEmpty() ">
+                and hd.TASK_TYPE =#{taskType,jdbcType=VARCHAR} 
+      </if>      
+      <if test="sourceOrTargetName !=null and !sourceOrTargetName.isEmpty() ">
+                and hst.NAME like CONCAT('%',#{sourceOrTargetName},'%') 
+      </if>          
+            and hd.CREATED_BY =#{userId}  AND hd.TASK_TYPE != 'FILE_IMPORT_DB'
+       <if test="onSortColumn !=null and !onSortColumn.isEmpty() and onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+            ORDER BY  ${onSortColumn}  ${onOrderColumn}
+       </if>  
+       <if test="onSortColumn =='SOURCE_ID' or onSortColumn =='TARGET_ID'">
+            ORDER BY  hst.NAME   ${onOrderColumn}
+       </if>  
+  </select>
+
+  <!-- 删除列级 -->
+  <delete id="delTableColumn" parameterType="java.lang.String">
+      DELETE FROM MS_APPLY_COL WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR} 
+  </delete>  
+  
+  <!-- 删除表级 -->
+  <delete id="delTable" parameterType="java.lang.String">
+     delete from MS_APPLY_TABLE where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>   
+  
+  
+  <!-- 删除任务 -->
+  <delete id="delTask" parameterType="java.lang.String">
+     delete from MS_BASE_INFO where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>   
+  
+  <!-- 删除关联任务 -->
+  <delete id="delWoTask" parameterType="java.lang.String">
+     delete from ztc_wo_task where WO_NO = #{woNo,jdbcType=VARCHAR}
+  </delete>  
+  
+  <!-- 用户是否有权限改模板 -->
+  <select id="IsAuthorized" parameterType="java.lang.String" resultType="int">
+  	select count(1) from HD_USERS where CHANGETEMPLATE = 'Y'
+  	and USER_ID =#{userId,jdbcType=VARCHAR}
+  </select>
+  
+  
+  <!-- 校验任务名 -->  
+  <select id="checkTaskName" parameterType="java.lang.String" resultMap="PortResultMap">
+     select 
+    <include refid="Port_Column_List" />
+    	from hd_task
+    	where ID != #{taskId,jdbcType=VARCHAR}
+    	and TASK_NAME = #{taskName,jdbcType=VARCHAR} and CREATED_BY = #{userId,jdbcType=VARCHAR}
+  </select>
+	
+	<!-- 查询模板算法数量 -->
+	<select id="checkAlgTemplate" parameterType="java.lang.String" resultType="int">
+		select count(1) from HD_TEMPLATE_RELATION where TEMPLATE_ID=#{templateId}
+	</select> 
+	
+	<!-- 根据模板ID查询Task -->
+	<select id="selectByTemplateId" resultMap="PortResultMap">
+		select
+		<include refid="Port_Column_List" />
+    	from hd_task
+    	where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+	</select> 
+	<!-- 根据ID查询Task -->
+	<select id="getTaskList" resultMap="PortResultMap">
+		select
+		<include refid="Port_Column_List" />
+    	from hd_task
+    	where SOURCE_ID = #{sourceId,jdbcType=VARCHAR} and TARGET_ID = #{targetId,jdbcType=VARCHAR} and SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR} and TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+	</select> 
+	
+	<!-- 修改状态 -->
+	<update id="modStatus" parameterType="java.lang.String">
+		update HD_TASK set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
+	</update>
+	
+	<!-- 根据扫描任务id查询是否存在脱敏任务 -->
+	<select id="getTaskByscanTaskId" resultType="java.lang.Integer">
+		select count(1) from hd_task
+    	where SCAN_TASK_ID = #{scanTaskId}
+	</select> 
+	<!-- 查询任务 -->
+	<select id="selectTaskBySourceTargetId" parameterType="java.lang.String" resultMap="PortResultMap"> 
+				select * from hd_task where 1=1 and
+      <if test="type !=null and type =='SOURCE' ">
+                source_id=#{sourceTargetId}
+      </if>	
+      <if test="type !=null and type =='TARGET' ">
+                target_id=#{sourceTargetId}
+      </if>	      	
+	</select>
+		<!--更新任务任务结束时间为空 -->
+	<update id="updateNullTaskEndDate" parameterType="java.lang.String">
+		update HD_TASK set END_DATE=null where id=#{taskId}
+	</update>
+	
+		<!--更新任务任务开始时间为空 -->
+	<update id="updateNullTaskStartDate" parameterType="java.lang.String">
+		update HD_TASK set START_DATE=null where id=#{taskId}
+	</update>
+	
+	<insert id="addTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">
+	INSERT INTO hd_timed_task 
+	(id, task_id, exec_type, start_time, end_time, exec_time1, exec_time2, cron_expression, extend01, extend02, extend03)
+	VALUES (#{timed_id,jdbcType=VARCHAR}, #{id,jdbcType=VARCHAR}, #{exec_type,jdbcType=INTEGER}, #{start_time,jdbcType=DATE}, 
+	#{end_time,jdbcType=DATE}, #{exec_time1,jdbcType=VARCHAR}, #{exec_time2,jdbcType=VARCHAR}, #{cron_expression,jdbcType=VARCHAR}, 
+	#{extend01,jdbcType=VARCHAR}, #{extend02,jdbcType=VARCHAR}, #{extend03,jdbcType=VARCHAR})
+  </insert>
+  
+  <select id="getTimedTaskByTaskId" parameterType="java.lang.String" resultType="com.zhhr.vo.TimedTaskBean"> 
+  <![CDATA[
+		SELECT id, 
+	task_id, 
+	exec_type, 
+	start_time, 
+	end_time, 
+	exec_time1, 
+	exec_time2, 
+	cron_expression, 
+	extend01, 
+	extend02, 
+	extend03 FROM hd_timed_task 
+		WHERE 
+		task_id = #{id,jdbcType=VARCHAR}
+]]>
+	</select>
+	
+	<!-- 删除列级 -->
+  <delete id="delTimedTask" parameterType="java.lang.String">
+      delete from hd_timed_task where task_id = #{id,jdbcType=VARCHAR}
+  </delete>  
+  
+  <update id="updateTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">
+  	UPDATE hd_timed_task 
+  	SET exec_type = #{exec_type,jdbcType=INTEGER},start_time=#{start_time,jdbcType=VARCHAR},
+  	end_time=#{end_time,jdbcType=VARCHAR},exec_time1=#{exec_time1,jdbcType=VARCHAR},
+  	exec_time2=#{exec_time2,jdbcType=VARCHAR},cron_expression=#{cron_expression,jdbcType=VARCHAR} where task_id = #{id,jdbcType=VARCHAR}
+  </update> 
+  
+  <!-- scanTaskId查询任务 -->
+  <select id="getTaskByScanTaskId" parameterType="java.lang.String" resultMap="PortResultMap">
+  		select * from hd_task where scan_task_id=#{scanTaskId}
+  </select>
+  
+  <!-- 查询扫描结果 attribute1 -->
+  <select id="getScanResAttrByTaskId" parameterType="java.lang.String" resultType="java.util.Map">
+  		select ATTRIBUTE1 from hd_scan_results where SCAN_TASK_ID in(
+			select SCAN_TASK_ID from hd_task where ID =#{taskId} )
+  </select>
+  <!-- 查询模板中包含的算法类型 -->
+  <select id="getElementNameFromTemplateRelation" parameterType="java.lang.String" resultType="java.util.Map">
+  	SELECT 
+	(SELECT D.ELEMENT_NAME FROM HD_ELEMENT_SEARCH_DETAILS D WHERE D.ELEMENT_ID=R.ELEMENT_ID) ELEMENT_NAME
+	FROM HD_TEMPLATE_RELATION R WHERE R.TEMPLATE_ID = #{templateId};
+  </select>
+  
+   <!-- 文件任务 -->
+  <select id="fileTask" resultMap="PortResultMap">
+  		select * from hd_task where task_type='FILE_TO_FILE' and status not in('0','1','2','6','7','10')
+  </select> 
+  
+  <select id="getApplyColTable" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID,
+    C.ID,C.CODE,C.DIS_NAME,C.DATA_TYPE,
+	C.IS_MASK,C.MASK_RULE,C.APPLY_ID,C.DATA_RULE,C.TABLE_ID
+    FROM MS_APPLY_COL C,MS_APPLY_TABLE T
+    WHERE C.APPLY_ID = T.APPLY_ID AND T.ID = C.TABLE_ID AND C.APPLY_ID = #{applyId,jdbcType=VARCHAR} 
+    AND C.TABLE_ID = #{tableId,jdbcType=VARCHAR} 
+  </select>
+  
+  <select id="getApplyTable" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="getApplyTable1" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} AND T.CONFIG_ID = '0'
+  </select>
+  
+  <select id="getApplyTableOwner" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT T.TABLE_OWNER
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} ORDER BY T.TABLE_OWNER
+  </select>
+  
+  <select id="getMsLog" parameterType="java.lang.String" resultType="java.lang.Integer">
+  	SELECT count(1)
+    FROM MS_LOG T 
+    WHERE T.APPLY_NO = #{applyNo,jdbcType=VARCHAR} AND T.APPLY_TYPE='2' AND T.OPT_FLAG='0' AND T.DEL_FLAG='1'
+  </select>
+  
+  <select id="getMsSecurity" parameterType="java.lang.String" resultType="java.lang.Integer">
+  	SELECT count(1)
+    FROM MS_SECURITY WHERE IP_ADDRESS=#{ipAddress,jdbcType=VARCHAR}  
+    AND upper(DATA_BASE_NAME)=upper(#{instanceName,jdbcType=VARCHAR}) 
+	AND DATA_BASE_PORT_NUMBER=#{port,jdbcType=VARCHAR}
+	AND upper(DATA_BASE_USER)=upper(#{userName,jdbcType=VARCHAR}) 
+  </select>
+  	<!-- 获取父节点所有code -->
+	<select id="getParentCodes" resultType="java.lang.String">
+		select code from ms_query where parent_code ='0'
+	</select>
+	<!-- 获取所有状态 -->
+	<select id="getWoStatusMap" resultType="java.lang.String">
+		SELECT distinct(WO_STATUS) FROM ztc_wo_info
+	</select>
+	<!-- 获取所有申请者 -->
+	<select id="getApplyPersonMap" resultType="java.lang.String">
+		SELECT distinct(APPLY_PERSON) FROM ztc_wo_info
+	</select>
+	<!-- 获取所有数据导出者 -->
+	<select id="getDataExpPersonMap" resultType="java.lang.String">
+		SELECT distinct(DATA_EXP_PERSON) FROM ztc_wo_info
+	</select>
+	<!-- 获取所有处理者 -->
+	<select id="getDealPersonMap" resultType="java.lang.String">
+		SELECT distinct(DEAL_PERSON) FROM ztc_wo_info
+	</select>
+  	<update id="updateAtMsLogDate" parameterType="java.sql.Date">
+		UPDATE MS_LOG SET DEL_FLAG = '0' WHERE OPT_DATE <![CDATA[ <= ]]> #{date,jdbcType=TIMESTAMP} AND OPT_FLAG = '0' AND DEL_FLAG = '1'
+  	</update>
+  	
+</mapper>

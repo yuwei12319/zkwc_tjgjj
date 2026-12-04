@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.FileWatermarkMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.WatermarkFileAttr">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="SCAN_PATH" jdbcType="VARCHAR" property="scanPath" />
+    <result column="FILE_NAME" jdbcType="VARCHAR" property="fileName" />
+    <result column="STUB_FILE_NAME" jdbcType="VARCHAR" property="stubFileName" />
+    <result column="FILE_DEPT" jdbcType="VARCHAR" property="fileDept" />
+    <result column="FILE_PATH" jdbcType="VARCHAR" property="filePath" />
+    <result column="STUB_FILE_PATH" jdbcType="VARCHAR" property="stubFilePath" />
+    <result column="FILE_CANREAD" jdbcType="VARCHAR" property="fileCanread" />
+    <result column="FILE_CANWRITE" jdbcType="VARCHAR" property="fileCanwrite" />
+    <result column="FILE_ISHIDDEN" jdbcType="VARCHAR" property="fileIshidden" />   
+    <result column="FILE_CREATIONDATE" jdbcType="TIMESTAMP" property="fileCreationDate" />
+    <result column="FILE_LASTMODIFIED" jdbcType="TIMESTAMP" property="fileLastmodified" />
+    <result column="FILE_LENGTH" jdbcType="BIGINT" property="fileLength" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+  </resultMap>
+	<sql id="Base_Column_List">
+		ID,
+		SCAN_PATH,
+		FILE_DEPT,
+		FILE_NAME,
+		STUB_FILE_NAME,
+		FILE_PATH,
+		STUB_FILE_PATH,
+		FILE_CANREAD,
+		FILE_CANWRITE,
+		FILE_ISHIDDEN,
+		FILE_CREATIONDATE,
+		FILE_LASTMODIFIED,
+		FILE_LENGTH,
+		CREATED_BY,
+		CREATION_DATE,
+		LAST_UPDATED_BY,
+		LAST_UPDATE_DATE,
+		ATTRIBUTE1,
+		ATTRIBUTE2,
+		ATTRIBUTE3,
+		ATTRIBUTE4,
+		ATTRIBUTE5
+	 </sql>
+  <insert id="insertWatermarkFileAttrs"  parameterType="java.util.List">
+    INSERT INTO hd_watermark_file_attributes (ID,SCAN_PATH,FILE_NAME,STUB_FILE_NAME,FILE_DEPT,FILE_PATH,STUB_FILE_PATH,FILE_CANREAD,FILE_CANWRITE,FILE_ISHIDDEN,FILE_CREATIONDATE,
+   	 FILE_LASTMODIFIED,FILE_LENGTH, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY,LAST_UPDATE_DATE, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5)
+       VALUES
+     <foreach collection="list" item="item" separator=",">
+	    ( #{item.id},
+	      #{item.scanPath},
+	      #{item.fileName},
+	      #{item.stubFileName},
+	      #{item.fileDept},
+	      #{item.filePath}, 
+	      #{item.stubFilePath},
+	      #{item.fileCanread}, 
+	      #{item.fileCanwrite}, 
+	      #{item.fileIshidden},
+	      #{item.fileCreationDate},
+	      #{item.fileLastmodified},
+	      #{item.fileLength}, 
+	      #{item.createdBy},
+	      #{item.creationDate},
+	      #{item.lastUpdatedBy}, 
+	      #{item.lastUpdateDate},
+	      #{item.attribute1}, 
+	      #{item.attribute2},
+	      #{item.attribute3},
+	      #{item.attribute4}, 
+	      #{item.attribute5})
+       </foreach>
+  </insert>
+    <select id="getCountByScanPath" resultType="java.lang.Integer">
+		SELECT COUNT(1) FROM hd_watermark_file_attributes WHERE SCAN_PATH=#{scanPath}
+  </select>
+  
+  <select id="getWatermarkFile" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_watermark_file_attributes
+      <where>
+	 FILE_CREATIONDATE &gt; #{startFileCreationDate,jdbcType=VARCHAR}  and FILE_CREATIONDATE &lt; #{endFileCreationDate,jdbcType=VARCHAR}
+	 
+      <if test="fileName !=null and !fileName.isEmpty() ">
+                AND FILE_NAME =#{fileName,jdbcType=VARCHAR} 
+      </if> 
+      <if test="fileCreationDate !=null and !fileCreationDate.isEmpty() ">
+                
+                AND FILE_CREATIONDATE=#{fileCreationDate,jdbcType=TIMESTAMP} 
+      </if>            
+      <if test="fileLastmodified !=null and !fileLastmodified.isEmpty() ">
+               AND FILE_LASTMODIFIED =#{fileLastmodified,jdbcType=TIMESTAMP} 
+      </if>  
+      <if test="fileLength !=null and !fileLength.isEmpty() ">
+                AND FILE_LENGTH =#{fileLength,jdbcType=BIGINT} 
+      </if>
+      <if test="fileDept !=null and !fileDept.isEmpty() ">
+                AND FILE_DEPT =#{fileDept,jdbcType=VARCHAR} 
+      </if>      
+      </where>
+      ORDER BY SCAN_PATH, FILE_PATH,FILE_NAME DESC
+  </select>
+</mapper>
