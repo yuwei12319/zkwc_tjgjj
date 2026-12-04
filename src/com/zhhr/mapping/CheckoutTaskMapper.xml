@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.CheckoutTaskMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.CheckoutTask">
+    <id column="CHECKOUT_TASK_ID" jdbcType="VARCHAR" property="checkoutTaskId" />
+    <result column="CHECKOUT_TASK_NAME" jdbcType="VARCHAR" property="checkoutTaskName" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="DATA_COUNT_CHECKOUT" jdbcType="CHAR" property="dataCountCheckout" />
+    <result column="DATA_DISTINCT_CHECKOUT" jdbcType="CHAR" property="dataDistinctCheckout" />
+    <result column="DATA_CONTENT" jdbcType="CHAR" property="dataContent" />
+    <result column="CHECKOUT_COUNT" jdbcType="BIGINT" property="checkoutCount" />
+    <result column="EXECUTE_WAY" jdbcType="INTEGER" property="executeWay" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="NEXT_TIME_EXECUTE_DATE" jdbcType="TIMESTAMP" property="nextTimeExecuteDate" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="SUM_TOTAL" jdbcType="INTEGER" property="sumTotal" />
+    <result column="COMPLETE_TOTAL" jdbcType="INTEGER" property="completeTotal" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  
+  <resultMap extends="BaseResultMap" id="BaseResultMap1" type="com.zhhr.entity.CheckoutTask">
+    <result column="SOURCE_NAME" jdbcType="VARCHAR" property="sourceName" />
+    <result column="TARGET_NAME" jdbcType="VARCHAR" property="targetName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CHECKOUT_TASK_ID, CHECKOUT_TASK_NAME, STATUS, SOURCE_ID, TARGET_ID, THREAD_COUNT, 
+    DATA_COUNT_CHECKOUT, DATA_DISTINCT_CHECKOUT, DATA_CONTENT, CHECKOUT_COUNT, EXECUTE_WAY, 
+    START_DATE, END_DATE, NEXT_TIME_EXECUTE_DATE, RETMESSAGE, SUM_TOTAL, COMPLETE_TOTAL, 
+    DESCRIPTION, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, ATTRIBUTE8, 
+    ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, 
+    ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_checkout_task
+    where CHECKOUT_TASK_ID = #{checkoutTaskId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_checkout_task
+    where CHECKOUT_TASK_ID = #{checkoutTaskId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.CheckoutTask">
+    insert into hd_checkout_task (CHECKOUT_TASK_ID, CHECKOUT_TASK_NAME, 
+      STATUS, SOURCE_ID, TARGET_ID, 
+      THREAD_COUNT, DATA_COUNT_CHECKOUT, DATA_DISTINCT_CHECKOUT, 
+      DATA_CONTENT, CHECKOUT_COUNT, EXECUTE_WAY, 
+      START_DATE, END_DATE, NEXT_TIME_EXECUTE_DATE, 
+      RETMESSAGE, SUM_TOTAL, COMPLETE_TOTAL, 
+      DESCRIPTION, LAST_UPDATE_DATE, LAST_UPDATED_BY, 
+      CREATION_DATE, CREATED_BY, ATTRIBUTE8, 
+      ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, 
+      ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, 
+      ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10
+      )
+    values (#{checkoutTaskId,jdbcType=VARCHAR}, #{checkoutTaskName,jdbcType=VARCHAR}, 
+      #{status,jdbcType=INTEGER}, #{sourceId,jdbcType=VARCHAR}, #{targetId,jdbcType=VARCHAR}, 
+      #{threadCount,jdbcType=INTEGER}, #{dataCountCheckout,jdbcType=CHAR}, #{dataDistinctCheckout,jdbcType=CHAR}, 
+      #{dataContent,jdbcType=CHAR}, #{checkoutCount,jdbcType=BIGINT}, #{executeWay,jdbcType=INTEGER}, 
+      #{startDate,jdbcType=TIMESTAMP}, #{endDate,jdbcType=TIMESTAMP}, #{nextTimeExecuteDate,jdbcType=TIMESTAMP}, 
+      #{retmessage,jdbcType=VARCHAR}, #{sumTotal,jdbcType=INTEGER}, #{completeTotal,jdbcType=INTEGER}, 
+      #{description,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.CheckoutTask">
+    insert into hd_checkout_task
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="checkoutTaskId != null">
+        CHECKOUT_TASK_ID,
+      </if>
+      <if test="checkoutTaskName != null">
+        CHECKOUT_TASK_NAME,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID,
+      </if>
+      <if test="targetId != null">
+        TARGET_ID,
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT,
+      </if>
+      <if test="dataCountCheckout != null">
+        DATA_COUNT_CHECKOUT,
+      </if>
+      <if test="dataDistinctCheckout != null">
+        DATA_DISTINCT_CHECKOUT,
+      </if>
+      <if test="dataContent != null">
+        DATA_CONTENT,
+      </if>
+      <if test="checkoutCount != null">
+        CHECKOUT_COUNT,
+      </if>
+      <if test="executeWay != null">
+        EXECUTE_WAY,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        NEXT_TIME_EXECUTE_DATE,
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE,
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL,
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="checkoutTaskId != null">
+        #{checkoutTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="checkoutTaskName != null">
+        #{checkoutTaskName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sourceId != null">
+        #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="dataCountCheckout != null">
+        #{dataCountCheckout,jdbcType=CHAR},
+      </if>
+      <if test="dataDistinctCheckout != null">
+        #{dataDistinctCheckout,jdbcType=CHAR},
+      </if>
+      <if test="dataContent != null">
+        #{dataContent,jdbcType=CHAR},
+      </if>
+      <if test="checkoutCount != null">
+        #{checkoutCount,jdbcType=BIGINT},
+      </if>
+      <if test="executeWay != null">
+        #{executeWay,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="sumTotal != null">
+        #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        #{completeTotal,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.CheckoutTask">
+    update hd_checkout_task
+    <set>
+      <if test="checkoutTaskName != null">
+        CHECKOUT_TASK_NAME = #{checkoutTaskName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="dataCountCheckout != null">
+        DATA_COUNT_CHECKOUT = #{dataCountCheckout,jdbcType=CHAR},
+      </if>
+      <if test="dataDistinctCheckout != null">
+        DATA_DISTINCT_CHECKOUT = #{dataDistinctCheckout,jdbcType=CHAR},
+      </if>
+      <if test="dataContent != null">
+        DATA_CONTENT = #{dataContent,jdbcType=CHAR},
+      </if>
+      <if test="checkoutCount != null">
+        CHECKOUT_COUNT = #{checkoutCount,jdbcType=BIGINT},
+      </if>
+      <if test="executeWay != null">
+        EXECUTE_WAY = #{executeWay,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        NEXT_TIME_EXECUTE_DATE = #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where CHECKOUT_TASK_ID = #{checkoutTaskId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.CheckoutTask">
+    update hd_checkout_task
+    set CHECKOUT_TASK_NAME = #{checkoutTaskName,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=INTEGER},
+      SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      DATA_COUNT_CHECKOUT = #{dataCountCheckout,jdbcType=CHAR},
+      DATA_DISTINCT_CHECKOUT = #{dataDistinctCheckout,jdbcType=CHAR},
+      DATA_CONTENT = #{dataContent,jdbcType=CHAR},
+      CHECKOUT_COUNT = #{checkoutCount,jdbcType=BIGINT},
+      EXECUTE_WAY = #{executeWay,jdbcType=INTEGER},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      NEXT_TIME_EXECUTE_DATE = #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where CHECKOUT_TASK_ID = #{checkoutTaskId,jdbcType=VARCHAR}
+  </update>
+  
+  
+  
+  
+  
+  <!-- zxs  add 2017-07-11 -->
+  
+  <select id="selectAllTask" parameterType="java.lang.String" resultMap="BaseResultMap1">
+  	SELECT a.*, b.`NAME` SOURCE_NAME,c.`NAME` TARGET_NAME
+  	 FROM HD_CHECKOUT_TASK a LEFT JOIN HD_SOURCE_TARGET_DEF b ON a.SOURCE_ID=b.SOURCE_TARGET_ID 
+  	 LEFT JOIN HD_SOURCE_TARGET_DEF c ON a.TARGET_ID=c.SOURCE_TARGET_ID   WHERE a.CREATED_BY  = #{createdBy,jdbcType=VARCHAR} order  by CREATION_DATE  desc
+  </select>
+  
+  <select id="getDownLoadTmp" parameterType="java.lang.String" resultType="java.util.LinkedHashMap">
+	SELECT 
+		t.SOURCE_OWNER,
+		t.TABLE_NAME,
+		mc.MASKING_COL_NAME,
+		uc.UNIQUE_COL_NAME,
+		t.TARGET_OWNER,
+		CASE mc.DATA_COUNT_CHECKOUT WHEN 'Y' THEN '校验' ELSE '不校验' END AS DATA_COUNT_CHECKOUT,
+		CASE mc.DATA_DISTINCT_CHECKOUT WHEN 'Y' THEN '校验' ELSE '不校验' END AS DATA_DISTINCT_CHECKOUT,
+		CASE mc.DATA_CONTENT WHEN 'Y' THEN '校验' ELSE '不校验' END AS DATA_CONTENT
+	FROM hd_checkout_table t
+	LEFT JOIN hd_checkout_table_masking_col mc ON t.CHECKOUT_TABLE_ID = mc.CHECKOUT_TABLE_ID
+	LEFT JOIN hd_checkout_table_unique_col uc ON t.CHECKOUT_TABLE_ID = uc.CHECKOUT_TABLE_ID
+	WHERE 
+		t.CHECKOUT_TASK_ID = #{taskID,jdbcType=VARCHAR}
+  </select>
+  
+
+  <!-- 开始时间和结束时间置空 -->
+  <update id="updateNullEndDate" parameterType="java.lang.String">
+  	update hd_checkout_task set START_DATE=null ,END_DATE=null 
+  	where CHECKOUT_TASK_ID=#{checkoutTaskId}
+  </update>
+
+</mapper>

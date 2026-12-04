@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SensitiveColRateSummaryMapper">
+  <!-- 1.1敏感字段占比统计 -->
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SensitiveColRateSummary">
+    <id column="id" jdbcType="VARCHAR" property="id" />
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="source_name" jdbcType="VARCHAR" property="sourceName" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="count_col" jdbcType="INTEGER" property="countCol" />
+    <result column="count_element_type" jdbcType="INTEGER" property="countElementType" />
+    <result column="count_element_col" jdbcType="INTEGER" property="countElementCol" />
+    <result column="element_col_rate" jdbcType="DOUBLE" property="elementColRate" />
+  </resultMap>
+  
+  <!-- 1.2敏感类型占比统计表 -->
+  <resultMap id="SensitiveTypeRateSummaryResultMap" type="com.zhhr.entity.SensitiveTypeRateSummary">
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="source_name" jdbcType="VARCHAR" property="sourceName" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="sum_col" jdbcType="INTEGER" property="sumCol" />
+    <result column="element_type" jdbcType="VARCHAR" property="elementType" />
+    <result column="count_element_col" jdbcType="INTEGER" property="countElementCol" />
+    <result column="count_element" jdbcType="INTEGER" property="countElement" />
+    <result column="element_col_rate" jdbcType="DOUBLE" property="elementColRate" />
+  </resultMap>
+  
+  <!-- 1.3敏感类型总体占比统计表 -->
+   <resultMap id="SensitiveTypeTotalRateSummaryResultMap" type="com.zhhr.entity.SensitiveTypeTotalRateSummary">
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="count_source" jdbcType="INTEGER" property="countSource" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="element_type" jdbcType="VARCHAR" property="elementType" />
+    <result column="sum_all_col" jdbcType="INTEGER" property="sumAllCol" />
+    <result column="sum_col" jdbcType="INTEGER" property="sumCol" />
+    <result column="count_element_col" jdbcType="INTEGER" property="countElementCol" />
+    <result column="count_element" jdbcType="INTEGER" property="countElement" />
+    <result column="element_col_rate" jdbcType="DOUBLE" property="elementColRate" />
+  </resultMap>
+  
+   <!-- 1.4敏感项比配率统计表 -->
+   <resultMap id="SensitiveItemRateSummaryMap" type="com.zhhr.entity.SensitiveItemRateSummary">
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="source_name" jdbcType="VARCHAR" property="sourceName" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="sum_col" jdbcType="INTEGER" property="sumCol" />
+    <result column="count_element" jdbcType="INTEGER" property="countElement" />
+    <result column="less60sum" jdbcType="INTEGER" property="less60sum" />
+    <result column="greater60sum" jdbcType="INTEGER" property="greater60sum" />
+    <result column="less60sum_rate" jdbcType="DOUBLE" property="less60sumRate" />
+  </resultMap>
+  
+  <!-- 1.5敏感项总体匹配率统计表 -->
+  <resultMap id="SensitiveItemTotalRateSummaryMap" type="com.zhhr.entity.SensitiveItemTotalRateSummary">
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="count_source" jdbcType="INTEGER" property="countSource" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="sum_col" jdbcType="INTEGER" property="sumCol" />
+    <result column="less60sum" jdbcType="INTEGER" property="less60sum" />
+    <result column="greater60sum" jdbcType="INTEGER" property="greater60sum" />
+    <result column="less60sum_rate" jdbcType="DOUBLE" property="less60sumRate" />
+  </resultMap>
+  
+  <!-- 1.6扫描成功率统计表 -->
+  <resultMap id="ScanSuccessRateSummaryMap" type="com.zhhr.entity.ScanSuccessRateSummary">
+    <result column="sum_scan_task" jdbcType="INTEGER" property="sumScanTask" />
+    <result column="sum_suc_scan_task" jdbcType="INTEGER" property="sumSucScanTask" />
+    <result column="sum_fail_scan_task" jdbcType="INTEGER" property="sumFailScanTask" />
+    <result column="sum_running_scan_task" jdbcType="INTEGER" property="sumRunningScanTask" />
+    <result column="fail_rate" jdbcType="DOUBLE" property="failRate" />
+  </resultMap>
+  
+   <!-- 1.7扫描任务执行时间统计 -->
+   <resultMap id="ScanTaskRuntimeSummaryMap" type="com.zhhr.entity.ScanTaskRuntimeSummary">
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="source_name" jdbcType="VARCHAR" property="sourceName" />
+    <result column="count_table" jdbcType="INTEGER" property="countTable" />
+    <result column="count_element" jdbcType="INTEGER" property="countElement" />
+    <result column="sum_col" jdbcType="INTEGER" property="sumCol" />
+    <result column="count_more15minute" jdbcType="INTEGER" property="countMore15minute" />
+    <result column="count_scan_task" jdbcType="INTEGER" property="countScanTask" />
+    <result column="more15_rate" jdbcType="DOUBLE" property="more15Rate" />
+  </resultMap>
+  
+  <!-- 1.8扫描任务分类型总体统计表 -->
+  <resultMap id="ScanTaskItemTotalSummaryMap" type="com.zhhr.entity.ScanTaskItemTotalSummary">
+    <result column="task_type" jdbcType="VARCHAR" property="taskType" />
+    <result column="media_type" jdbcType="VARCHAR" property="mediaType" />
+    <result column="data_base" jdbcType="VARCHAR" property="dataBase" />
+    <result column="count_all_table" jdbcType="INTEGER" property="countAllTable" />
+    <result column="count_col" jdbcType="INTEGER" property="countCol" />
+    <result column="count_element_col" jdbcType="INTEGER" property="countElementCol" />
+    <result column="col_element_rate" jdbcType="DOUBLE" property="colElementRate" />
+    <result column="lessthanorequal60" jdbcType="INTEGER" property="lessthanorequal60" />
+    <result column="less60element_rate" jdbcType="DOUBLE" property="less60elementRate" />
+  </resultMap>
+ 
+ 
+		<!-- 1.1敏感字段占比统计 -->
+		<select id="getSensitiveColRateSummaryDetail" parameterType="java.lang.String" resultMap="BaseResultMap">
+		${SQL}
+		</select>
+		
+		 <!-- 1.2敏感类型占比统计表 -->
+		 <select id="getSensitiveTypeRateSummary" parameterType="java.lang.String" resultMap="SensitiveTypeRateSummaryResultMap">
+		${SQL}
+		</select>
+		
+		<!-- 1.3敏感类型总体占比统计表 -->
+		 <select id="getSensitiveTypeTotalRateSummary" parameterType="java.lang.String" resultMap="SensitiveTypeTotalRateSummaryResultMap">
+		${SQL}
+		</select>
+		
+		 <!-- 1.4敏感类型总体占比统计表 -->
+		 <select id="getSensitiveItemRateSummary" parameterType="java.lang.String" resultMap="SensitiveItemRateSummaryMap">
+		${SQL}
+		</select>
+		
+			 <!-- 1.5敏感类型总体占比统计表 -->
+		 <select id="getSensitiveItemTotalRateSummary" parameterType="java.lang.String" resultMap="SensitiveItemTotalRateSummaryMap">
+		${SQL}
+		</select>
+		
+			 <!-- 1.6敏感类型总体占比统计表 -->
+		 <select id="getScanSuccessRateSummary" parameterType="java.lang.String" resultMap="ScanSuccessRateSummaryMap">
+		${SQL}
+		</select>
+		
+			 <!-- 1.7敏感类型总体占比统计表 -->
+		 <select id="getScanTaskRuntimeSummary" parameterType="java.lang.String" resultMap="ScanTaskRuntimeSummaryMap">
+		${SQL}
+		</select>
+		
+			 <!-- 1.8敏感类型总体占比统计表 -->
+		 <select id="getScanTaskItemTotalSummary" parameterType="java.lang.String" resultMap="ScanTaskItemTotalSummaryMap">
+		${SQL}
+		</select>
+
+  	  <insert id="excuteQueryViewInsert" parameterType="java.lang.String" >
+  		${SQL}
+  	 </insert>
+  	 <insert id="excuteSQL" parameterType="java.lang.String" >
+  		${excuteSQL}
+  	 </insert>
+</mapper>

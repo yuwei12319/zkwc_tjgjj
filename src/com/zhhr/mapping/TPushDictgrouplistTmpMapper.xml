@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushDictgrouplistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushDictgrouplistTmp">
+        <result column="DICT_GROUP_ID" jdbcType="VARCHAR" property="dictGroupId"/>
+        <result column="DICT_GROUP_CODE" jdbcType="VARCHAR" property="dictGroupCode"/>
+        <result column="DICT_GROUP_NAME" jdbcType="VARCHAR" property="dictGroupName"/>
+        <result column="DICT_GROUP_DESC" jdbcType="VARCHAR" property="dictGroupDesc"/>
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushDictgrouplistTmp">
+        insert into t_push_dictgrouplist_tmp (DICT_GROUP_ID, DICT_GROUP_CODE, DICT_GROUP_NAME,
+                                              DICT_GROUP_DESC, SYSTEM_CODE, VERSION_ID,
+                                              SYSTEM_ID)
+        values (#{dictGroupId,jdbcType=VARCHAR}, #{dictGroupCode,jdbcType=VARCHAR}, #{dictGroupName,jdbcType=VARCHAR},
+                #{dictGroupDesc,jdbcType=VARCHAR}, #{systemCode,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR},
+                #{systemId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushDictgrouplistTmp">
+        insert into t_push_dictgrouplist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dictGroupId != null">
+                DICT_GROUP_ID,
+            </if>
+            <if test="dictGroupCode != null">
+                DICT_GROUP_CODE,
+            </if>
+            <if test="dictGroupName != null">
+                DICT_GROUP_NAME,
+            </if>
+            <if test="dictGroupDesc != null">
+                DICT_GROUP_DESC,
+            </if>
+            <if test="systemCode != null">
+                SYSTEM_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dictGroupId != null">
+                #{dictGroupId,jdbcType=VARCHAR},
+            </if>
+            <if test="dictGroupCode != null">
+                #{dictGroupCode,jdbcType=VARCHAR},
+            </if>
+            <if test="dictGroupName != null">
+                #{dictGroupName,jdbcType=VARCHAR},
+            </if>
+            <if test="dictGroupDesc != null">
+                #{dictGroupDesc,jdbcType=VARCHAR},
+            </if>
+            <if test="systemCode != null">
+                #{systemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_dictgrouplist_tmp (DICT_GROUP_ID, DICT_GROUP_CODE, DICT_GROUP_NAME,
+        DICT_GROUP_DESC, SYSTEM_CODE, VERSION_ID,
+        SYSTEM_ID)
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.dictGroupId,jdbcType=VARCHAR},
+            #{item.dictGroupCode,jdbcType=VARCHAR},
+            #{item.dictGroupName,jdbcType=VARCHAR},
+            #{item.dictGroupDesc,jdbcType=VARCHAR},
+            #{item.systemCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_dictgrouplist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DataExportMetaCheckMapper">
+
+    <select id="dsdAndMetaCheck" resultType="java.util.LinkedHashMap">
+        select * from (select DISTINCT DAN.dsdCode, '相同' as checkResult, SHI.shiname as deptGroup, IFNULL(DAN.createname,'') as creatorName,
+        IFNULL(DONE.actorname,'') as manager, '' as result from a_daoshudan DAN
+        left join wf_done DONE on DAN.instanceid = DONE.instanceid left join
+        (select shicode, shiname from a_bas_shiinfo <where>
+        <if test="orgTag=='ZHJG'">and (orgTag is null or orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and orgTag = #{orgTag}</if>
+        </where>) as SHI on DAN.xm_sss = SHI.shicode
+        left join eform_data ef ON DAN.instanceid = ef.instanceid
+        where DONE.nodename='完善导数单(技术经理)' and ef.nodename='完善导数单(技术经理)'
+        <if test="orgTag=='ZHJG'">and (DAN.orgTag is null or DAN.orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and DAN.orgTag = #{orgTag}</if>
+        and ef.content like CONCAT('%','检验通过','%')
+        <if test="startDate!=null and !startDate.isEmpty()">and DAN.createtime >= #{startDate}</if>
+        <if test="endDate!=null and !endDate.isEmpty()">and DAN.createtime <![CDATA[<=]]> #{endDate}</if>
+        <if test="deptTeam!=null and !deptTeam.isEmpty()">and SHI.shicode = #{deptTeam}</if>
+        UNION ALL
+        select DISTINCT DAN.dsdCode, '不同' as checkResult, SHI.shiname as deptGroup, IFNULL(DAN.createname,'') as creatorName,
+        IFNULL(DONE.actorname,'') as manager, RT.attribute1 as result from a_daoshudan DAN
+        left join wf_done DONE on DAN.instanceid = DONE.instanceid
+        left join (select shicode, shiname from a_bas_shiinfo <where>
+        <if test="orgTag=='ZHJG'">and (orgTag is null or orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and orgTag = #{orgTag}</if>
+        </where>) as SHI on DAN.xm_sss=SHI.shicode
+        left join eform_data  ef  ON DAN.instanceid = ef.instanceid left join
+        (select ck.* from hd_dsd_meta_check ck, a_daoshudan_zx zx where zx.excelpath = ck.dsdFilePath and zx.dscode = ck.dsdcode and ck.check_type ='meta') ck
+        on ck.dsdcode = DAN.dsdcode left join hd_dsd_meta_check_result RT on ck.id = RT.dsd_meta_check_id
+        where DONE.nodename='完善导数单(技术经理)' and ef.nodename='完善导数单(技术经理)'
+        <if test="orgTag=='ZHJG'">and (DAN.orgTag is null or DAN.orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and DAN.orgTag = #{orgTag}</if>
+        <if test="startDate!=null and !startDate.isEmpty()">and DAN.createtime >= #{startDate}</if>
+        <if test="endDate!=null and !endDate.isEmpty()">and DAN.createtime <![CDATA[<=]]> #{endDate}</if>
+        <if test="deptTeam!=null and !deptTeam.isEmpty()">and SHI.shicode = #{deptTeam}</if>
+        and ef.content like CONCAT('%','元数据校验不通过理由','%') and RT.attribute1 is not null
+        ) aa
+        <where>
+            <if test="checkResult!=null and !checkResult.isEmpty() and checkResult=='same'">and checkResult = '相同'</if>
+            <if test="checkResult!=null and !checkResult.isEmpty() and checkResult=='diff'">and checkResult = '不同'</if>
+            <if test="dsdType!=null and !dsdType.isEmpty()">and result like CONCAT('%',#{dsdType},'%') </if>
+            <if test="metaType!=null and !metaType.isEmpty()">and result like CONCAT('%',#{metaType},'%') </if>
+        </where> order by dsdCode desc
+    </select>
+
+</mapper>

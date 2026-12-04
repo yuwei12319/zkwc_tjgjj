@@ -1,0 +1,1318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhhr.dao.BaseInfoMapper">
+
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.BaseInfo">
+    <id column="APPLY_ID" jdbcType="VARCHAR" property="applyId" />
+    <result column="APPLY_NO" jdbcType="VARCHAR" property="applyNo" />
+    <result column="APPLY_NAME" jdbcType="VARCHAR" property="applyName" />
+    <result column="APPLY_DATE" jdbcType="VARCHAR" property="applyDate" />
+    <result column="REASON" jdbcType="VARCHAR" property="reason" />
+    <result column="APPLY_USER" jdbcType="VARCHAR" property="applyUser" />
+    <result column="APPLY_TEL" jdbcType="VARCHAR" property="applyTel" />
+    <result column="APPLY_DEPT" jdbcType="VARCHAR" property="applyDept" />
+    <result column="DATA_SYS" jdbcType="VARCHAR" property="dataSys" />
+    <result column="DATA_SYS_USER" jdbcType="VARCHAR" property="dataSysUser" /> 
+    <result column="DATA_SYS_TEL" jdbcType="VARCHAR" property="dataSysTel" />
+    <result column="DATA_SYS_DEPT" jdbcType="VARCHAR" property="dataSysDept" />
+    <result column="DATA_SYS_IP" jdbcType="VARCHAR" property="dataSysIp" />
+    <result column="DB_SID" jdbcType="VARCHAR" property="dbSid" />
+    <result column="DB_VENDOR" jdbcType="VARCHAR" property="dbVendor" />
+    <result column="DB_USER" jdbcType="VARCHAR" property="dbUser" />
+    <result column="DB_PASS" jdbcType="VARCHAR" property="dbPass" />
+    <result column="INSERT_TIME" jdbcType="TIMESTAMP" property="insertTime" />
+    <result column="UPDATE_TIME" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="KB_ID" jdbcType="VARCHAR" property="kbId" />
+    <result column="OPT_USER" jdbcType="VARCHAR" property="optUser" />
+    <result column="APPLY_TYPE" jdbcType="VARCHAR" property="applyType" />
+    <result column="DOWNLOAD_DATE" jdbcType="VARCHAR" property="downloadDate" />
+    <result column="USED_MAN" jdbcType="VARCHAR" property="usedMan" />
+    <result column="USED_TEL" jdbcType="VARCHAR" property="usedTel" />
+    <result column="USED_DEPT" jdbcType="VARCHAR" property="usedDept" />
+    <result column="USED_TIME" jdbcType="VARCHAR" property="usedTime" />
+    <result column="DESTROY_TYPE" jdbcType="VARCHAR" property="destroyType" />
+    <result column="DOWNLOAD_URL" jdbcType="VARCHAR" property="downloadUrl" />
+    <result column="BUILD_CONF" jdbcType="VARCHAR" property="buildConf" />
+    <result column="DB_PORT" jdbcType="VARCHAR" property="dbPort" />
+    <result column="MASK_SECURITY" jdbcType="VARCHAR" property="maskSecurity" />
+    <result column="TARGET_IP" jdbcType="VARCHAR" property="targetIp" />
+    <result column="TARGET_PORT" jdbcType="VARCHAR" property="targetPort" />
+    <result column="SEPARATOR" jdbcType="VARCHAR" property="separator" />
+    <result column="CHARACTER" jdbcType="VARCHAR" property="character" />
+    <result column="SYSTEMNAME" jdbcType="VARCHAR" property="systemname" />
+    <result column="FREQUENCY" jdbcType="VARCHAR" property="frequency" />
+    <result column="SOURCE_URL" jdbcType="VARCHAR" property="sourceUrl" />
+    <result column="APPLY_NO2" jdbcType="VARCHAR" property="applyNo2" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="ABSOLUTEPATH" jdbcType="VARCHAR" property="absolutepath" />
+    <result column="TARGET_USER" jdbcType="VARCHAR" property="targetUser" />
+  </resultMap>
+  <resultMap id="ApplyTableMap" type="com.zhhr.entity.ApplyTable">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="APPLY_ID" jdbcType="VARCHAR" property="applyId" />
+    <result column="SAVE_TIME" jdbcType="VARCHAR" property="saveTime" />
+    <result column="DESTROY_TYPE" jdbcType="VARCHAR" property="destroyType" />
+    <result column="DOWNLOAD_RANGE" jdbcType="VARCHAR" property="downloadRange" />
+    <result column="DOWNLOAD_NUM" jdbcType="VARCHAR" property="downloadNum" />
+    <result column="TABLE_RULES" jdbcType="VARCHAR" property="tableRules" />
+    <result column="COL_TYPE" jdbcType="VARCHAR" property="colType" />
+    <result column="CONFIG_ID" jdbcType="VARCHAR" property="configId" />
+  </resultMap>
+  <resultMap id="ApplyColMap" type="com.zhhr.entity.ApplyCol">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="DB_CODE" jdbcType="VARCHAR" property="dbCode" />
+    <result column="DIS_NAME" jdbcType="VARCHAR" property="disName" />
+    <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+    <result column="IS_MASK" jdbcType="VARCHAR" property="isMask" />
+    <result column="MASK_RULE" jdbcType="VARCHAR" property="maskRule" />
+    <result column="APPLY_ID" jdbcType="VARCHAR" property="applyId" />
+    <result column="DATA_RULE" jdbcType="VARCHAR" property="dataRule" />
+    <result column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+  </resultMap>
+  <resultMap id="QueryMap" type="com.zhhr.entity.MsQuery">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="PARENT_CODE" jdbcType="VARCHAR" property="parentCode" />
+    <result column="DISP_NAME" jdbcType="VARCHAR" property="dispName" />
+    <result column="EXPRESSION" jdbcType="VARCHAR" property="expression" />
+    <result column="DESCPT" jdbcType="VARCHAR" property="descpt" />
+    <result column="ORDERBY" jdbcType="INTEGER" property="orderby" />
+  </resultMap>
+  
+  <resultMap id="SecurityMap" type="com.zhhr.entity.MsSecurity">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="DBUSER" jdbcType="VARCHAR" property="dbuser" />
+    <result column="DBPASS" jdbcType="VARCHAR" property="dbpass" />
+    <result column="APPLY_NO" jdbcType="VARCHAR" property="applyNo" />
+    <result column="APPLY_TYPE" jdbcType="VARCHAR" property="applyType" />
+    <result column="DATA_BASE_USER" jdbcType="VARCHAR" property="dataBaseUser" />
+    <result column="DATA_BASE_PASSWORD" jdbcType="VARCHAR" property="dataBasePassword" />
+    <result column="DATA_BASE_NAME" jdbcType="VARCHAR" property="dataBaseName" />
+    <result column="DATA_BASE" jdbcType="VARCHAR" property="dataBase" />
+    <result column="DB_IP_ADDRESS" jdbcType="VARCHAR" property="dbIpAddress" />
+    <result column="DB_NAME" jdbcType="VARCHAR" property="dbName" />
+    <result column="DB_BASE" jdbcType="VARCHAR" property="dbBase" />
+    <result column="LOAD_PNAME" jdbcType="INTEGER" property="loadPname" />
+    <result column="THREADNUMBER" jdbcType="INTEGER" property="threadnumber" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DATA_BASE_PORT_NUMBER" jdbcType="VARCHAR" property="dataBasePortNumber" />
+  </resultMap>
+	<!-- 脱敏列 -->
+   <resultMap id="MaskColsMap" type="com.zhhr.vo.MaskCol">
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="securityRuleId" />
+    <result column="DATA_LENGTH" jdbcType="INTEGER" property="dataLength" />
+    </resultMap>
+   <!-- 脱敏列 -->
+   <resultMap id="MsTableTaskMap" type="com.zhhr.entity.MsTableTask">
+    <id column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+    <result column="TABLE_NO" jdbcType="VARCHAR" property="tableNo" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="CATEGORY" jdbcType="VARCHAR" property="category" />
+    <result column="SUBCATEGORY" jdbcType="VARCHAR" property="subcategory" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="CREATE_TARGET_TAB" jdbcType="CHAR" property="createTargetTab" />
+    <result column="UNIQUE_KEY" jdbcType="CHAR" property="uniqueKey" />
+    <result column="SOURCE_COUNT" jdbcType="BIGINT" property="sourceCount" />
+    <result column="TARGET_COUNT" jdbcType="BIGINT" property="targetCount" />
+    <result column="STORE_SIZE" jdbcType="BIGINT" property="storeSize" />
+    <result column="SEQ_LEVEL" jdbcType="INTEGER" property="seqLevel" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="DISABLE_STATUS" jdbcType="INTEGER" property="disableStatus" />
+    <result column="MAIN_SUB_KEY" jdbcType="CHAR" property="mainSubKey" />
+    <result column="IDENTITY_INSERT_KEY" jdbcType="CHAR" property="identityInsertKey" />
+    <result column="PARTITION_TABLE" jdbcType="CHAR" property="partitionTable" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="TABLESPACE" jdbcType="VARCHAR" property="tablespace" />
+    <result column="MASK_WAY" jdbcType="VARCHAR" property="maskWay" />
+    <result column="SYN_TAG" jdbcType="CHAR" property="synTag" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="SPLIT_NUMBER" jdbcType="BIGINT" property="splitNumber" />
+    <result column="SUBMIT_NUMBER" jdbcType="BIGINT" property="submitNumber" />
+    <result column="LAST_ANALYZED" jdbcType="TIMESTAMP" property="lastAnalyzed" />
+    <result column="REBUILD_TARGET" jdbcType="CHAR" property="rebuildTarget" />
+    <result column="CHUNK_COUNT" jdbcType="INTEGER" property="chunkCount" />
+    <result column="BUSSINE_TYPE" jdbcType="VARCHAR" property="bussineType" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="IS_RESUME" jdbcType="CHAR" property="isResume" />
+    <result column="SKIP_DIRTY_DATA" jdbcType="CHAR" property="skipDirtyData" />
+    <result column="SKIP_TMPTAB" jdbcType="CHAR" property="skipTmptab" />
+    <result column="IS_SYS_COUNT" jdbcType="CHAR" property="isSysCount" />
+    <result column="TGT_TMP_TABLE_SPACE" jdbcType="VARCHAR" property="tgtTmpTableSpace" />
+    <result column="DROP_TMP" jdbcType="CHAR" property="dropTmp" />
+    <result column="TABLE_HIS_ID" jdbcType="VARCHAR" property="tableHisId" />
+  </resultMap>
+  
+  <sql id="Base_Column_List">
+    APPLY_ID, APPLY_NO, APPLY_NAME, APPLY_DATE, REASON, APPLY_USER, APPLY_TEL,
+	APPLY_DEPT, DATA_SYS, DATA_SYS_USER, DATA_SYS_TEL, DATA_SYS_DEPT, DATA_SYS_IP,
+	DB_SID, DB_VENDOR, DB_USER, DB_PASS, INSERT_TIME, UPDATE_TIME, KB_ID, OPT_USER,
+	APPLY_TYPE, DOWNLOAD_DATE, USED_MAN, USED_TEL, USED_DEPT, USED_TIME,
+	DESTROY_TYPE, DOWNLOAD_URL, BUILD_CONF, DB_PORT, MASK_SECURITY, TARGET_IP,
+	TARGET_PORT, SEPARATOR, CHARACTER, SYSTEMNAME, FREQUENCY, SOURCE_URL, APPLY_NO2,
+	STATUS, ABSOLUTEPATH, TARGET_USER
+  </sql>
+  <sql id="Table_Base_Column_List">
+  	ID,TABLE_NAME,TABLE_OWNER,APPLY_ID,SAVE_TIME,
+	DESTROY_TYPE,DOWNLOAD_RANGE,DOWNLOAD_NUM,TABLE_RULES,COL_TYPE,CONFIG_ID
+  </sql>
+  <sql id="Col_Base_Column_List">
+  	ID,CODE,DIS_NAME,DATA_TYPE,
+	IS_MASK,MASK_RULE,APPLY_ID,DATA_RULE,TABLE_ID
+  </sql>
+  <sql id="Query_Column_List">
+  	ID,CODE,NAME,PARENT_CODE,DISP_NAME,EXPRESSION,DESCPT,ORDERBY
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT 
+    <include refid="Base_Column_List" />
+    FROM MS_BASE_INFO
+    WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    DELETE FROM MS_BASE_INFO
+    WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.BaseInfo">
+    INSERT INTO MS_BASE_INFO (APPLY_ID,
+  		APPLY_NO, APPLY_NAME,APPLY_DATE,REASON,APPLY_USER,
+  		APPLY_TEL,APPLY_DEPT,DATA_SYS,DATA_SYS_USER,DATA_SYS_TEL,
+  		DATA_SYS_DEPT,DATA_SYS_IP,DB_SID,DB_VENDOR,DB_USER,
+		DB_PASS,INSERT_TIME,UPDATE_TIME,KB_ID,OPT_USER,
+  		APPLY_TYPE,DOWNLOAD_DATE,USED_MAN,USED_TEL,USED_DEPT,
+  		USED_TIME,DESTROY_TYPE,DOWNLOAD_URL,BUILD_CONF,DB_PORT,
+  		MASK_SECURITY,TARGET_IP,TARGET_PORT,`SEPARATOR`,`CHARACTER`,
+  		SYSTEMNAME,FREQUENCY,SOURCE_URL,APPLY_NO2,STATUS,
+  		ABSOLUTEPATH,TARGET_USER
+    )
+    VALUES (#{applyId,jdbcType=VARCHAR}, #{applyNo,jdbcType=VARCHAR}, #{applyName,jdbcType=VARCHAR}, 
+      #{applyDate,jdbcType=VARCHAR}, #{reason,jdbcType=VARCHAR}, #{applyUser,jdbcType=VARCHAR}, 
+      #{applyTel,jdbcType=VARCHAR}, #{applyDept,jdbcType=VARCHAR}, #{dataSys,jdbcType=VARCHAR}, 
+      #{dataSysUser,jdbcType=VARCHAR}, #{dataSysTel,jdbcType=VARCHAR}, #{dataSysDept,jdbcType=VARCHAR}, 
+      #{dataSysIp,jdbcType=VARCHAR}, #{dbSid,jdbcType=VARCHAR}, #{dbVendor,jdbcType=VARCHAR}, 
+      #{dbUser,jdbcType=VARCHAR}, #{dbPass,jdbcType=VARCHAR}, #{insertTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{kbId,jdbcType=VARCHAR},#{optUser,jdbcType=VARCHAR},  
+      #{applyType,jdbcType=VARCHAR}, #{downloadDate,jdbcType=VARCHAR},#{usedMan,jdbcType=VARCHAR}, 
+      #{usedTel,jdbcType=VARCHAR}, #{usedDept,jdbcType=VARCHAR}, #{usedTime,jdbcType=VARCHAR}, 
+      #{destroyType,jdbcType=VARCHAR}, #{downloadUrl,jdbcType=VARCHAR}, #{buildConf,jdbcType=VARCHAR},
+      #{dbPort,jdbcType=VARCHAR}, #{maskSecurity,jdbcType=VARCHAR}, #{targetIp,jdbcType=VARCHAR}, 
+      #{targetPort,jdbcType=VARCHAR}, #{separator,jdbcType=VARCHAR}, #{character,jdbcType=VARCHAR}, 
+      #{systemname,jdbcType=VARCHAR}, #{frequency,jdbcType=VARCHAR}, #{sourceUrl,jdbcType=VARCHAR}, 
+      #{applyNo2,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{absolutepath,jdbcType=VARCHAR}, 
+      #{targetUser,jdbcType=VARCHAR}
+    )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.BaseInfo">
+    INSERT INTO MS_BASE_INFO 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="applyId != null">
+        APPLY_ID,
+      </if>
+      <if test="applyNo != null">
+  		APPLY_NO, 
+      </if>
+      <if test="applyName != null">
+        APPLY_NAME,
+      </if>
+      <if test="applyDate != null">
+        APPLY_DATE,
+      </if>
+      <if test="reason != null">
+        REASON,
+      </if>
+      <if test="applyUser != null">
+        APPLY_USER,
+      </if>
+      <if test="applyTel != null">
+        APPLY_TEL,
+      </if>
+      <if test="applyDept != null">
+        APPLY_DEPT,
+      </if>
+      <if test="dataSys != null">
+        DATA_SYS,
+      </if>
+      <if test="dataSysUser != null">
+        DATA_SYS_USER,
+      </if>
+      <if test="dataSysTel != null">
+        DATA_SYS_TEL,
+      </if>
+      <if test="dataSysDept != null">
+  		DATA_SYS_DEPT,
+      </if>
+      <if test="dataSysIp != null">
+        DATA_SYS_IP,
+      </if>
+      <if test="dbSid != null">
+        DB_SID,
+      </if>
+      <if test="dbVendor != null">
+        DB_VENDOR,
+      </if>
+      <if test="dbUser != null">
+        DB_USER,
+      </if>
+      <if test="dbPass != null">
+        DB_PASS,
+      </if>
+      <if test="insertTime != null">
+        INSERT_TIME,
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME,
+      </if>
+      <if test="kbId != null">
+        KB_ID,
+      </if>
+      <if test="optUser != null">
+        OPT_USER,
+      </if>
+      <if test="applyType != null">
+        APPLY_TYPE,
+      </if>
+      <if test="downloadDate != null">
+        DOWNLOAD_DATE,
+      </if>
+      <if test="usedMan != null">
+        USED_MAN,
+      </if>
+      <if test="usedTel != null">
+        USED_TEL,
+      </if>
+      <if test="usedDept != null">
+        USED_DEPT,
+      </if>
+      <if test="usedTime != null">
+        USED_TIME,
+      </if>
+      <if test="destroyType != null">
+        DESTROY_TYPE,
+      </if>
+      <if test="downloadUrl != null">
+        DOWNLOAD_URL,
+      </if>
+      <if test="buildConf != null">
+        BUILD_CONF,
+      </if>
+      <if test="dbPort != null">
+        DB_PORT,
+      </if>
+      <if test="maskSecurity != null">
+        MASK_SECURITY,
+      </if>
+      <if test="targetIp != null">
+        TARGET_IP,
+      </if>
+      <if test="targetPort != null">
+        TARGET_PORT,
+      </if>
+      <if test="separator != null">
+        `SEPARATOR`,
+      </if>
+      <if test="character != null">
+        `CHARACTER`,
+      </if>
+      <if test="systemname != null">
+        SYSTEMNAME,
+      </if>
+      <if test="frequency != null">
+        FREQUENCY,
+      </if>
+      <if test="sourceUrl != null">
+        SOURCE_URL,
+      </if>
+      <if test="applyNo2 != null">
+        APPLY_NO2,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="absolutepath != null">
+  		ABSOLUTEPATH,
+      </if>
+      <if test="targetUser != null">
+        TARGET_USER,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="applyId != null">
+        #{applyId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyNo != null">
+        #{applyNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyName != null">
+        #{applyName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyDate != null">
+        #{applyDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reason != null">
+        #{reason,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyUser != null">
+        #{applyUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyTel != null">
+        #{applyTel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyDept != null">
+        #{applyDept,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataSys != null">
+        #{dataSys,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSysUser != null">
+      	#{dataSysUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataSysTel != null">
+        #{dataSysTel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataSysDept != null">
+        #{dataSysDept,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataSysIp != null">
+        #{dataSysIp,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dbSid != null">
+        #{dbSid,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dbVendor != null">
+        #{dbVendor,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dbUser != null">
+        #{dbUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dbPass != null">
+        #{dbPass,jdbcType=VARCHAR}, 
+      </if>
+      <if test="insertTime != null">
+        #{insertTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="kbId != null">
+        #{kbId,jdbcType=VARCHAR},
+      </if>
+      <if test="optUser != null">
+        #{optUser,jdbcType=VARCHAR},  
+      </if>
+      <if test="applyType != null">
+        #{applyType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="downloadDate != null">
+        #{downloadDate,jdbcType=VARCHAR},
+      </if>
+      <if test="usedMan != null">
+        #{usedMan,jdbcType=VARCHAR}, 
+      </if>
+      <if test="usedTel != null">
+        #{usedTel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="usedDept != null">
+        #{usedDept,jdbcType=VARCHAR}, 
+      </if>
+      <if test="usedTime != null">
+        #{usedTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="destroyType != null">
+        #{destroyType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="downloadUrl != null">
+        #{downloadUrl,jdbcType=VARCHAR}, 
+      </if>
+      <if test="buildConf != null">
+        #{buildConf,jdbcType=VARCHAR},
+      </if>
+      <if test="dbPort != null">
+        #{dbPort,jdbcType=VARCHAR}, 
+      </if>
+      <if test="maskSecurity != null">
+        #{maskSecurity,jdbcType=VARCHAR}, 
+      </if>
+      <if test="targetIp != null">
+        #{targetIp,jdbcType=VARCHAR}, 
+      </if>
+      <if test="targetPort != null">
+        #{targetPort,jdbcType=VARCHAR}, 
+      </if>
+      <if test="separator != null">
+        #{separator,jdbcType=VARCHAR}, 
+      </if>
+      <if test="character != null">
+        #{character,jdbcType=VARCHAR}, 
+      </if>
+      <if test="systemname != null">
+        #{systemname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="frequency != null">
+        #{frequency,jdbcType=VARCHAR}, 
+      </if>
+      <if test="sourceUrl != null">
+        #{sourceUrl,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyNo2 != null">
+        #{applyNo2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER}, 
+      </if>
+      <if test="absolutepath != null">
+        #{absolutepath,jdbcType=VARCHAR}, 
+      </if>
+      <if test="targetUser != null">
+        #{targetUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <insert id="insertSelectiveTable" parameterType="com.zhhr.entity.ApplyTable">
+    INSERT INTO MS_APPLY_TABLE 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="tableName != null">
+  		TABLE_NAME, 
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER,
+      </if>
+      <if test="applyId != null">
+        APPLY_ID,
+      </if>
+      <if test="saveTime != null">
+        SAVE_TIME,
+      </if>
+      <if test="destroyType != null">
+        DESTROY_TYPE,
+      </if>
+      <if test="downloadRange != null">
+        DOWNLOAD_RANGE,
+      </if>
+      <if test="downloadNum != null">
+        DOWNLOAD_NUM,
+      </if>
+      <if test="tableRules != null">
+        TABLE_RULES,
+      </if>
+      <if test="colType != null">
+        COL_TYPE,
+      </if>
+      <if test="configId != null">
+        CONFIG_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tableOwner != null">
+        #{tableOwner,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyId != null">
+        #{applyId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="saveTime != null">
+        #{saveTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="destroyType != null">
+        #{destroyType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="downloadRange != null">
+        #{downloadRange,jdbcType=VARCHAR}, 
+      </if>
+      <if test="downloadNum != null">
+        #{downloadNum,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tableRules != null">
+        #{tableRules,jdbcType=VARCHAR},
+      </if>
+      <if test="colType != null">
+      	#{colType,jdbcType=VARCHAR},
+      </if>
+      <if test="configId != null">
+      	#{configId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+    <insert id="insertMsLog" parameterType="com.zhhr.entity.MsLog">
+    INSERT INTO MS_LOG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="optDate != null">
+  		OPT_DATE, 
+      </if>
+      <if test="optUser != null">
+        OPT_USER,
+      </if>
+      <if test="applyNo != null">
+        APPLY_NO,
+      </if>
+      <if test="applyType != null">
+        APPLY_TYPE,
+      </if>
+      <if test="optFlag != null">
+        OPT_FLAG,
+      </if>
+      <if test="delFlag != null">
+        DEL_FLAG,
+      </if>
+      
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR}, 
+      </if>
+      <if test="optDate != null">
+        #{optDate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="optUser != null">
+        #{optUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyNo != null">
+        #{applyNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyType != null">
+        #{applyType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="optFlag != null">
+        #{optFlag,jdbcType=VARCHAR}, 
+      </if>
+      <if test="delFlag != null">
+        #{delFlag,jdbcType=VARCHAR}, 
+      </if>
+      
+    </trim>
+  </insert>
+  <insert id="insertSelectiveCol" parameterType="com.zhhr.entity.ApplyCol">
+    INSERT INTO MS_APPLY_COL 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="code != null">
+  		CODE, 
+      </if>
+      <if test="dbCode != null">
+  		DB_CODE, 
+      </if>
+      <if test="disName != null">
+        DIS_NAME,
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE,
+      </if>
+      <if test="isMask != null">
+        IS_MASK,
+      </if>
+      <if test="maskRule != null">
+        MASK_RULE,
+      </if>
+      <if test="applyId != null">
+        APPLY_ID,
+      </if>
+      <if test="dataRule != null">
+        DATA_RULE,
+      </if>
+      <if test="tableId != null">
+        TABLE_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR}, 
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dbCode != null">
+        #{dbCode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="disName != null">
+        #{disName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataType != null">
+        #{dataType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="isMask != null">
+        #{isMask,jdbcType=VARCHAR}, 
+      </if>
+      <if test="maskRule != null">
+        #{maskRule,jdbcType=VARCHAR}, 
+      </if>
+      <if test="applyId != null">
+        #{applyId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dataRule != null">
+        #{dataRule,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tableId != null">
+        #{tableId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Task">
+    update hd_task
+    <set>
+      <if test="taskNo != null">
+        TASK_NO = #{taskNo,jdbcType=VARCHAR},
+      </if>
+      <if test="taskName != null">
+        TASK_NAME = #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE = #{taskType,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="templateId != null">
+        TEMPLATE_ID = #{templateId,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="truncatetgtdata != null">
+        TRUNCATETGTDATA = #{truncatetgtdata,jdbcType=INTEGER},
+      </if>
+      <if test="executeType != null">
+        EXECUTE_TYPE = #{executeType,jdbcType=INTEGER},
+      </if>
+      <if test="executeWay != null">
+        EXECUTE_WAY = #{executeWay,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        NEXT_TIME_EXECUTE_DATE = #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="dropTmp != null">
+        DROP_TMP = #{dropTmp,jdbcType=CHAR},
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="rebuildTarget != null">
+        REBUILD_TARGET = #{rebuildTarget,jdbcType=CHAR},
+      </if>
+      <if test="synTag != null">
+        SYN_TAG = #{synTag,jdbcType=CHAR},
+      </if>
+      <if test="splitNumber != null">
+        SPLIT_NUMBER = #{splitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="submitNumber != null">
+        SUBMIT_NUMBER = #{submitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="skipSucceed != null">
+        SKIP_SUCCEED = #{skipSucceed,jdbcType=CHAR},
+      </if>
+      <if test="pretreatmentCount != null">
+        PRETREATMENT_COUNT = #{pretreatmentCount,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="pretreatmentLock != null">
+        PRETREATMENT_LOCK = #{pretreatmentLock,jdbcType=CHAR},
+      </if>
+      <if test="isResume != null">
+        IS_RESUME = #{isResume,jdbcType=CHAR},
+      </if>
+      <if test="skipDirtyData != null">
+        SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=CHAR},
+      </if>
+      <if test="skipTmptab != null">
+        SKIP_TMPTAB = #{skipTmptab,jdbcType=CHAR},
+      </if>
+      <if test="isSysCount != null">
+        IS_SYS_COUNT = #{isSysCount,jdbcType=CHAR},
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        TGT_TMP_TABLE_SPACE = #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="runMode != null">
+        RUN_MODE = #{runMode,jdbcType=VARCHAR},
+      </if>
+      <if test="allTab != null">
+        ALL_TAB = #{allTab,jdbcType=CHAR},
+      </if>
+      <if test="taskHisId != null">
+        TASK_HIS_ID = #{taskHisId,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Task">
+    update hd_task
+    set TASK_NO = #{taskNo,jdbcType=VARCHAR},
+      TASK_NAME = #{taskName,jdbcType=VARCHAR},
+      TASK_TYPE = #{taskType,jdbcType=VARCHAR},
+      SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      TEMPLATE_ID = #{templateId,jdbcType=VARCHAR},
+      THREAD_COUNT = #{threadCount,jdbcType=INTEGER},
+      TRUNCATETGTDATA = #{truncatetgtdata,jdbcType=INTEGER},
+      EXECUTE_TYPE = #{executeType,jdbcType=INTEGER},
+      EXECUTE_WAY = #{executeWay,jdbcType=INTEGER},
+      START_DATE = #{startDate,jdbcType=TIMESTAMP},
+      END_DATE = #{endDate,jdbcType=TIMESTAMP},
+      NEXT_TIME_EXECUTE_DATE = #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      SUM_TOTAL = #{sumTotal,jdbcType=INTEGER},
+      COMPLETE_TOTAL = #{completeTotal,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      DROP_TMP = #{dropTmp,jdbcType=CHAR},
+      EXECUTE_COUNT = #{executeCount,jdbcType=INTEGER},
+      REBUILD_TARGET = #{rebuildTarget,jdbcType=CHAR},
+      SYN_TAG = #{synTag,jdbcType=CHAR},
+      SPLIT_NUMBER = #{splitNumber,jdbcType=BIGINT},
+      SUBMIT_NUMBER = #{submitNumber,jdbcType=BIGINT},
+      EXECUTE_CONDITION = #{executeCondition,jdbcType=VARCHAR},
+      SKIP_SUCCEED = #{skipSucceed,jdbcType=CHAR},
+      PRETREATMENT_COUNT = #{pretreatmentCount,jdbcType=INTEGER},
+      RETMESSAGE = #{retmessage,jdbcType=VARCHAR},
+      PRETREATMENT_LOCK = #{pretreatmentLock,jdbcType=CHAR},
+      IS_RESUME = #{isResume,jdbcType=CHAR},
+      SKIP_DIRTY_DATA = #{skipDirtyData,jdbcType=CHAR},
+      SKIP_TMPTAB = #{skipTmptab,jdbcType=CHAR},
+      IS_SYS_COUNT = #{isSysCount,jdbcType=CHAR},
+      TGT_TMP_TABLE_SPACE = #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      RUN_MODE = #{runMode,jdbcType=VARCHAR},
+      ALL_TAB = #{allTab,jdbcType=CHAR},
+      TASK_HIS_ID = #{taskHisId,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <!-- 分页查询主节点数据 -->
+  
+  <select id="getImportBaseInfoPageSort" parameterType="java.lang.String" resultMap="BaseResultMap">
+      select ms.* from ms_base_info ms     
+      where 1=1 
+      <if test="condition2 !=null and !condition2.isEmpty() ">
+      			and ${condition2} 
+      </if>
+      <if test="sort !=null and !sort.isEmpty() and sort !='SOURCE_ID' and sort !='TARGET_ID'">
+            ORDER BY  ${sort}  ${order}
+       </if>  
+       <if test="sort =='SOURCE_ID' or sort =='TARGET_ID'">
+            ORDER BY  ms.INSERT_TIME  ${order}
+       </if>  
+ <!--      ORDER BY ms.DOWNLOAD_DATE DESC,ms.INSERT_TIME DESC-->
+  </select>
+  <select id="getImportBaseInfoSort" resultMap="BaseResultMap">
+      select ms.* from ms_base_info ms     
+      where 1=1 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and ms.APPLY_NO =#{applyNo,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY ms.DOWNLOAD_DATE DESC,ms.INSERT_TIME DESC
+  </select>
+  <select id="getImportApplyTablePageSort" resultMap="ApplyTableMap">
+      select mt.* from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY mt.TABLE_NAME 
+  </select>
+  <select id="getImportMsTableTaskPageSort" resultMap="MsTableTaskMap">
+      SELECT ms.* FROM ms_table_task ms,hd_table_task hd where 
+	  ms.source_id = hd.source_id and ms.table_owner = hd.table_owner 
+	  and ms.table_name = hd.table_name 
+      <if test="tableId !=null and !tableId.isEmpty() ">
+                and hd.table_id = #{tableId,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY ms.TABLE_NO 
+  </select>
+  <select id="getApplyTableByNo" resultMap="ApplyTableMap">
+      select mt.* from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID and mt.CONFIG_ID > '0'
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>       
+      ORDER BY mt.TABLE_NAME 
+  </select>
+  <select id="getApplyTableNameByNoAndSource0" parameterType="java.lang.String" resultType="java.lang.String">
+      select DISTINCT mt.TABLE_NAME from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID and mt.config_id = '0'
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="tableOwner !=null and !tableOwner.isEmpty() ">
+                and mt.TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} 
+      </if>     
+      ORDER BY mt.TABLE_NAME 
+  </select>
+  <select id="getApplyTableByNoAndSource" resultMap="ApplyTableMap">
+      select mt.* from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="tableOwner !=null and !tableOwner.isEmpty() ">
+                and mt.TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} 
+      </if>     
+      ORDER BY mt.TABLE_NAME 
+  </select>
+  <select id="getApplyTableNameByNoAndSource" parameterType="java.lang.String" resultType="java.lang.String">
+		select mt.TABLE_NAME from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="tableOwner !=null and !tableOwner.isEmpty() ">
+                and mt.TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} 
+      </if>     
+      ORDER BY mt.TABLE_NAME 
+	</select> 
+	<select id="getApplyTableOwnerByNo" parameterType="java.lang.String" resultType="java.lang.String">
+		select distinct(mt.TABLE_OWNER) from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>    
+      ORDER BY mt.TABLE_OWNER 
+	</select> 
+  <select id="getImportApplyTableSort" resultMap="ApplyTableMap">
+      select mt.* from ms_base_info mb,ms_apply_table  mt    
+      where 1=1 and mb.APPLY_ID = mt.APPLY_ID    
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="applyTableId !=null and !applyTableId.isEmpty() ">
+                and mt.ID = #{applyTableId,jdbcType=VARCHAR} 
+      </if>      
+  </select>
+  <select id="getApplyColByTable" resultMap="ApplyColMap">
+      select mc.* from ms_base_info mb,ms_apply_col  mc,ms_apply_table  mt    
+      where 1=1 and mc.APPLY_ID = mb.APPLY_ID and mb.APPLY_ID = mt.APPLY_ID and mt.ID = mc.TABLE_ID  and mt.CONFIG_ID = '0' 
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>  
+      <if test="applyTableName !=null and !applyTableName.isEmpty() ">
+                and mt.TABLE_NAME = #{applyTableName,jdbcType=VARCHAR} 
+      </if>  
+      <if test="applyTableOwner !=null and !applyTableOwner.isEmpty() ">
+                and mt.TABLE_OWNER = #{applyTableOwner,jdbcType=VARCHAR} 
+      </if>    
+      ORDER BY CAST(mc.DATA_RULE as SIGNED)
+  </select>
+  <select id="getImportApplyColAllSort" resultMap="ApplyColMap">
+      select mc.* from ms_base_info mb,ms_apply_col  mc    
+      where 1=1 and mc.APPLY_ID = mb.APPLY_ID 
+      <if test="applyTableId !=null and !applyTableId.isEmpty() ">
+                and mc.TABLE_ID = #{applyTableId,jdbcType=VARCHAR} 
+      </if>
+      <if test="applyNo !=null and !applyNo.isEmpty() ">
+                and mb.APPLY_NO = #{applyNo,jdbcType=VARCHAR} 
+      </if>         
+      ORDER BY CAST(mc.DATA_RULE as SIGNED)
+  </select>
+  <!-- 分页查询主节点数据 -->
+  <!-- 170525 qsf 修改 后台排序  -->
+  <select id="getTaskPageSort" resultMap="BaseResultMap">
+      <if test="onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+      select hd.*,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+      </if>
+        <if test="onSortColumn =='SOURCE_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+       </if>
+        <if test="onSortColumn =='TARGET_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+       </if>
+      
+      <if test="sOrt =='SOURCE_ID' ">
+      		left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+      </if>
+      <if test="sOrt =='TARGET_ID' ">
+      		left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+      </if>      
+      where 1=1
+      <if test="taskName !=null and !taskName.isEmpty() ">
+                and hd.TASK_NAME like CONCAT('%',#{taskName},'%') 
+      </if> 
+      <if test="enforceStartDate !=null and !enforceStartDate.isEmpty() ">
+                and hd.START_DATE &gt; #{enforceStartDate,jdbcType=VARCHAR} 
+      </if>            
+      <if test="enforceEndDate !=null and !enforceEndDate.isEmpty() ">
+                and hd.END_DATE  &lt; #{enforceEndDate,jdbcType=VARCHAR} 
+      </if>  
+      <if test="status !=null and !status.isEmpty() ">
+                and hd.STATUS =#{status,jdbcType=VARCHAR} 
+      </if>
+      <if test="taskType !=null and !taskType.isEmpty() ">
+                and hd.TASK_TYPE =#{taskType,jdbcType=VARCHAR} 
+      </if>      
+      <if test="sourceOrTargetName !=null and !sourceOrTargetName.isEmpty() ">
+                and hst.NAME like CONCAT('%',#{sourceOrTargetName},'%') 
+      </if>          
+            and hd.CREATED_BY =#{userId}  AND hd.TASK_TYPE != 'FILE_IMPORT_DB'
+       <if test="onSortColumn !=null and !onSortColumn.isEmpty() and onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+            ORDER BY  ${onSortColumn}  ${onOrderColumn}
+       </if>  
+       <if test="onSortColumn =='SOURCE_ID' or onSortColumn =='TARGET_ID'">
+            ORDER BY  hst.NAME   ${onOrderColumn}
+       </if>  
+  </select>
+
+  <!-- 删除列级 -->
+  <delete id="delTableColumn" parameterType="java.lang.String">
+      DELETE FROM MS_APPLY_COL WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR} 
+  </delete>  
+  
+  <!-- 删除表级 -->
+  <delete id="delTable" parameterType="java.lang.String">
+     delete from MS_APPLY_TABLE where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>   
+  
+  
+  <!-- 删除任务 -->
+  <delete id="delTask" parameterType="java.lang.String">
+     delete from MS_BASE_INFO where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </delete>     
+  
+  <!-- 用户是否有权限改模板 -->
+  <select id="IsAuthorized" parameterType="java.lang.String" resultType="int">
+  	select count(1) from HD_USERS where CHANGETEMPLATE = 'Y'
+  	and USER_ID =#{userId,jdbcType=VARCHAR}
+  </select>
+  
+  
+  <!-- 校验任务名 -->  
+  <select id="checkTaskName" parameterType="java.lang.String" resultMap="BaseResultMap">
+     select 
+    <include refid="Base_Column_List" />
+    	from hd_task
+    	where ID != #{taskId,jdbcType=VARCHAR}
+    	and TASK_NAME = #{taskName,jdbcType=VARCHAR} and CREATED_BY = #{userId,jdbcType=VARCHAR}
+  </select>
+	
+	<!-- 查询模板算法数量 -->
+	<select id="checkAlgTemplate" parameterType="java.lang.String" resultType="int">
+		select count(1) from HD_TEMPLATE_RELATION where TEMPLATE_ID=#{templateId}
+	</select> 
+	
+	<!-- 根据模板ID查询Task -->
+	<select id="selectByTemplateId" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+    	from hd_task
+    	where TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+	</select> 
+	<!-- 根据ID查询Task -->
+	<select id="getTaskList" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+    	from hd_task
+    	where SOURCE_ID = #{sourceId,jdbcType=VARCHAR} and TARGET_ID = #{targetId,jdbcType=VARCHAR} and SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR} and TEMPLATE_ID = #{templateId,jdbcType=VARCHAR}
+	</select> 
+	
+	<!-- 修改状态 -->
+	<update id="modStatus" parameterType="java.lang.String">
+		update HD_TASK set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
+	</update>
+	
+	<!-- 根据扫描任务id查询是否存在脱敏任务 -->
+	<select id="getTaskByscanTaskId" resultType="java.lang.Integer">
+		select count(1) from hd_task
+    	where SCAN_TASK_ID = #{scanTaskId}
+	</select> 
+	<!-- 查询任务 -->
+	<select id="selectTaskBySourceTargetId" parameterType="java.lang.String" resultMap="BaseResultMap"> 
+				select * from hd_task where 1=1 and
+      <if test="type !=null and type =='SOURCE' ">
+                source_id=#{sourceTargetId}
+      </if>	
+      <if test="type !=null and type =='TARGET' ">
+                target_id=#{sourceTargetId}
+      </if>	      	
+	</select>
+		<!--更新任务任务结束时间为空 -->
+	<update id="updateNullTaskEndDate" parameterType="java.lang.String">
+		update HD_TASK set END_DATE=null where id=#{taskId}
+	</update>
+	
+		<!--更新任务任务开始时间为空 -->
+	<update id="updateNullTaskStartDate" parameterType="java.lang.String">
+		update HD_TASK set START_DATE=null where id=#{taskId}
+	</update>
+	
+	<insert id="addTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">
+	INSERT INTO hd_timed_task 
+	(id, task_id, exec_type, start_time, end_time, exec_time1, exec_time2, cron_expression, extend01, extend02, extend03)
+	VALUES (#{timed_id,jdbcType=VARCHAR}, #{id,jdbcType=VARCHAR}, #{exec_type,jdbcType=INTEGER}, #{start_time,jdbcType=DATE}, 
+	#{end_time,jdbcType=DATE}, #{exec_time1,jdbcType=VARCHAR}, #{exec_time2,jdbcType=VARCHAR}, #{cron_expression,jdbcType=VARCHAR}, 
+	#{extend01,jdbcType=VARCHAR}, #{extend02,jdbcType=VARCHAR}, #{extend03,jdbcType=VARCHAR})
+  </insert>
+  
+  <select id="getTimedTaskByTaskId" parameterType="java.lang.String" resultType="com.zhhr.vo.TimedTaskBean"> 
+  <![CDATA[
+		SELECT id, 
+	task_id, 
+	exec_type, 
+	start_time, 
+	end_time, 
+	exec_time1, 
+	exec_time2, 
+	cron_expression, 
+	extend01, 
+	extend02, 
+	extend03 FROM hd_timed_task 
+		WHERE 
+		task_id = #{id,jdbcType=VARCHAR}
+]]>
+	</select>
+	
+	<!-- 删除列级 -->
+  <delete id="delTimedTask" parameterType="java.lang.String">
+      delete from hd_timed_task where task_id = #{id,jdbcType=VARCHAR}
+  </delete>  
+  
+  <update id="updateTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">
+  	UPDATE hd_timed_task 
+  	SET exec_type = #{exec_type,jdbcType=INTEGER},start_time=#{start_time,jdbcType=VARCHAR},
+  	end_time=#{end_time,jdbcType=VARCHAR},exec_time1=#{exec_time1,jdbcType=VARCHAR},
+  	exec_time2=#{exec_time2,jdbcType=VARCHAR},cron_expression=#{cron_expression,jdbcType=VARCHAR} where task_id = #{id,jdbcType=VARCHAR}
+  </update> 
+  
+  <!-- scanTaskId查询任务 -->
+  <select id="getTaskByScanTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select * from hd_task where scan_task_id=#{scanTaskId}
+  </select>
+  
+  <!-- 查询扫描结果 attribute1 -->
+  <select id="getScanResAttrByTaskId" parameterType="java.lang.String" resultType="java.util.Map">
+  		select ATTRIBUTE1 from hd_scan_results where SCAN_TASK_ID in(
+			select SCAN_TASK_ID from hd_task where ID =#{taskId} )
+  </select>
+  <!-- 查询模板中包含的算法类型 -->
+  <select id="getElementNameFromTemplateRelation" parameterType="java.lang.String" resultType="java.util.Map">
+  	SELECT 
+	(SELECT D.ELEMENT_NAME FROM HD_ELEMENT_SEARCH_DETAILS D WHERE D.ELEMENT_ID=R.ELEMENT_ID) ELEMENT_NAME
+	FROM HD_TEMPLATE_RELATION R WHERE R.TEMPLATE_ID = #{templateId};
+  </select>
+  
+   <!-- 文件任务 -->
+  <select id="fileTask" resultMap="BaseResultMap">
+  		select * from hd_task where task_type='FILE_TO_FILE' and status not in('0','1','2','6','7','10')
+  </select> 
+  
+  <select id="getApplyColTable" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID,
+    C.ID,C.CODE,C.DIS_NAME,C.DATA_TYPE,
+	C.IS_MASK,C.MASK_RULE,C.APPLY_ID,C.DATA_RULE,C.TABLE_ID
+    FROM MS_APPLY_COL C,MS_APPLY_TABLE T
+    WHERE C.APPLY_ID = T.APPLY_ID AND T.ID = C.TABLE_ID AND C.APPLY_ID = #{applyId,jdbcType=VARCHAR} 
+    AND C.TABLE_ID = #{tableId,jdbcType=VARCHAR} 
+  </select>
+  
+  <select id="getApplyTable" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="getApplyTable1" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT 
+    T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
+	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} AND T.CONFIG_ID = '0'
+  </select>
+  
+  <select id="getApplyTableOwner" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	SELECT T.TABLE_OWNER
+    FROM MS_APPLY_TABLE T 
+    WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} ORDER BY T.TABLE_OWNER
+  </select>
+  
+  <select id="getMsLog" parameterType="java.lang.String" resultType="java.lang.Integer">
+  	SELECT count(1)
+    FROM MS_LOG T 
+    WHERE T.APPLY_NO = #{applyNo,jdbcType=VARCHAR} AND T.APPLY_TYPE='2' AND T.OPT_FLAG='0' AND T.DEL_FLAG='1'
+  </select>
+  
+  <select id="getMsSecurity" parameterType="java.lang.String" resultType="java.lang.Integer">
+  	SELECT count(1)
+    FROM MS_SECURITY WHERE IP_ADDRESS=#{ipAddress,jdbcType=VARCHAR}  
+    AND upper(DATA_BASE_NAME)=upper(#{instanceName,jdbcType=VARCHAR}) 
+	AND DATA_BASE_PORT_NUMBER=#{port,jdbcType=VARCHAR}
+	AND upper(DATA_BASE_USER)=upper(#{userName,jdbcType=VARCHAR}) 
+  </select>
+  
+  <!-- 根据父节点code查询子节点数据 -->
+  <select id="getQueryByParentValue" resultMap="QueryMap">
+		select
+		<include refid="Query_Column_List" />
+		from ms_query where parent_code = 
+		(select code from ms_query where code=#{code} and parent_code='0')
+		
+  	</select>
+  	<!-- 获取父节点所有code -->
+	<select id="getParentQuerys" resultMap="QueryMap">
+		select 
+		<include refid="Query_Column_List" />  
+		from ms_query where parent_code ='0'
+	</select>
+  	<!-- 获取父节点所有code -->
+	<select id="getParentCodes" resultType="java.lang.String">
+		select code from ms_query where parent_code ='0'
+	</select>
+	<!-- 获取节点所有code -->
+	<select id="getAllQuerys" resultMap="QueryMap">
+		select 
+		<include refid="Query_Column_List" />
+		from ms_query order by id
+	</select>
+  	<update id="updateAtMsLogDate" parameterType="java.sql.Date">
+		UPDATE MS_LOG SET DEL_FLAG = '0' WHERE OPT_DATE <![CDATA[ <= ]]> #{date,jdbcType=TIMESTAMP} AND OPT_FLAG = '0' AND DEL_FLAG = '1'
+  	</update>
+  	<!-- 通过表任务id获取脱敏列,MS脱敏方式使用 -->
+  	<select id="getMaskColsMs" resultMap="MaskColsMap">
+  	select a.COLUMN_NAME,a.ELEMENT_ID,a.SECURITY_RULE_ID ,a.TABLE_NAME,
+	a.TARGET_TABLE_NAME,a.TABLE_OWNER,a.TARGET_TABLE_OWNER,d.template_id from (
+		select c.CODE AS COLUMN_NAME,
+		(SELECT ELEMENT_ID FROM hd_element_search_details WHERE ELEMENT_NAME = c.MASK_RULE) AS ELEMENT_ID,
+		g.SECURITY_RULE_ID,g.TEMPLATE_ID,c.IS_MASK,e.CONFIG_ID,
+		b.TABLE_NAME,b.TARGET_TABLE_NAME,b.TABLE_OWNER,b.TARGET_TABLE_OWNER ,b.task_id ,b.TABLE_ID
+		from ms_apply_col c left join ms_apply_table e on c.TABLE_ID=e.ID 
+		left join hd_table_task b on (b.TABLE_NAME = e.TABLE_NAME and b.TABLE_OWNER = e.TABLE_OWNER and 
+		(select APPLY_NO from ms_base_info where APPLY_ID = e.APPLY_ID) = 
+		(select TASK_NAME from hd_task where ID = b.TASK_ID) ) 
+		left join hd_element_search_details f on f.ELEMENT_NAME = c.MASK_RULE 
+		left join hd_template_relation g on g.ELEMENT_ID = f.ELEMENT_ID 
+		order by c.DATA_RULE
+	) a LEFT JOIN hd_task d on  a.task_id=d.ID where 
+	a.IS_MASK='1' and a.TEMPLATE_ID = d.TEMPLATE_ID AND a.TABLE_ID=#{table_id} AND a.CONFIG_ID=#{config_id} 
+    
+   </select> 
+</mapper>

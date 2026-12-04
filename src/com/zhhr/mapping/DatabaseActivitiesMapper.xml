@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DatabaseActivitiesMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.DatabaseActivities">
+    <id column="DATA_BASE" jdbcType="VARCHAR" property="dataBase" />
+    <id column="ACTIVITY" jdbcType="VARCHAR" property="activity" />
+    <result column="SQL_STATEMENT" jdbcType="VARCHAR" property="sqlStatement" />
+    <result column="SEQUENCE_NUMBER" jdbcType="INTEGER" property="sequenceNumber" />
+    <result column="SQL_STATEMENT_TYPE" jdbcType="VARCHAR" property="sqlStatementType" />
+    <result column="OBJECT_TYPE" jdbcType="VARCHAR" property="objectType" />
+    <result column="ALTERNATIVE_SQL_STATEMENT" jdbcType="VARCHAR" property="alternativeSqlStatement" />
+    <result column="EXECUTION" jdbcType="VARCHAR" property="execution" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="ACTIVITY_ID" jdbcType="INTEGER" property="activityId" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    DATA_BASE, ACTIVITY, SQL_STATEMENT, SEQUENCE_NUMBER, SQL_STATEMENT_TYPE, OBJECT_TYPE, 
+    ALTERNATIVE_SQL_STATEMENT, EXECUTION, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+    LAST_UPDATE_DATE, ACTIVITY_ID, DESCRIPTION
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="com.zhhr.entity.DatabaseActivitiesKey" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_database_activities
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR}
+      and ACTIVITY = #{activity,jdbcType=VARCHAR}
+  </select>
+
+  <select id="getActivitiesByDatabase" parameterType="com.zhhr.entity.DatabaseActivitiesKey" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from hd_database_activities
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR} order by ACTIVITY
+  </select>
+
+   <select id="selectByActivitie" parameterType="com.zhhr.entity.DatabaseActivities" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_database_activities
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR}
+      and ACTIVITY = #{activity,jdbcType=VARCHAR}
+      and SQL_STATEMENT_TYPE = #{alternativeSqlStatement,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="com.zhhr.entity.DatabaseActivitiesKey">
+    delete from hd_database_activities
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR}
+      and ACTIVITY = #{activity,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.DatabaseActivities">
+    insert into hd_database_activities (DATA_BASE, ACTIVITY, SQL_STATEMENT, 
+      SEQUENCE_NUMBER, SQL_STATEMENT_TYPE, OBJECT_TYPE, 
+      ALTERNATIVE_SQL_STATEMENT, EXECUTION, CREATED_BY, 
+      CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, 
+      ACTIVITY_ID, DESCRIPTION)
+    values (#{dataBase,jdbcType=VARCHAR}, #{activity,jdbcType=VARCHAR}, #{sqlStatement,jdbcType=VARCHAR}, 
+      #{sequenceNumber,jdbcType=INTEGER}, #{sqlStatementType,jdbcType=VARCHAR}, #{objectType,jdbcType=VARCHAR}, 
+      #{alternativeSqlStatement,jdbcType=VARCHAR}, #{execution,jdbcType=VARCHAR}, #{createdBy,jdbcType=VARCHAR}, 
+      #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, 
+      #{activityId,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.DatabaseActivities">
+    insert into hd_database_activities
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="dataBase != null">
+        DATA_BASE,
+      </if>
+      <if test="activity != null">
+        ACTIVITY,
+      </if>
+      <if test="sqlStatement != null">
+        SQL_STATEMENT,
+      </if>
+      <if test="sequenceNumber != null">
+        SEQUENCE_NUMBER,
+      </if>
+      <if test="sqlStatementType != null">
+        SQL_STATEMENT_TYPE,
+      </if>
+      <if test="objectType != null">
+        OBJECT_TYPE,
+      </if>
+      <if test="alternativeSqlStatement != null">
+        ALTERNATIVE_SQL_STATEMENT,
+      </if>
+      <if test="execution != null">
+        EXECUTION,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="activityId != null">
+        ACTIVITY_ID,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="dataBase != null">
+        #{dataBase,jdbcType=VARCHAR},
+      </if>
+      <if test="activity != null">
+        #{activity,jdbcType=VARCHAR},
+      </if>
+      <if test="sqlStatement != null">
+        #{sqlStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNumber != null">
+        #{sequenceNumber,jdbcType=INTEGER},
+      </if>
+      <if test="sqlStatementType != null">
+        #{sqlStatementType,jdbcType=VARCHAR},
+      </if>
+      <if test="objectType != null">
+        #{objectType,jdbcType=VARCHAR},
+      </if>
+      <if test="alternativeSqlStatement != null">
+        #{alternativeSqlStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="execution != null">
+        #{execution,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="activityId != null">
+        #{activityId,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.DatabaseActivities">
+    update hd_database_activities
+    <set>
+      <if test="sqlStatement != null">
+        SQL_STATEMENT = #{sqlStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNumber != null">
+        SEQUENCE_NUMBER = #{sequenceNumber,jdbcType=INTEGER},
+      </if>
+      <if test="sqlStatementType != null">
+        SQL_STATEMENT_TYPE = #{sqlStatementType,jdbcType=VARCHAR},
+      </if>
+      <if test="objectType != null">
+        OBJECT_TYPE = #{objectType,jdbcType=VARCHAR},
+      </if>
+      <if test="alternativeSqlStatement != null">
+        ALTERNATIVE_SQL_STATEMENT = #{alternativeSqlStatement,jdbcType=VARCHAR},
+      </if>
+      <if test="execution != null">
+        EXECUTION = #{execution,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="activityId != null">
+        ACTIVITY_ID = #{activityId,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR}
+      and ACTIVITY = #{activity,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.DatabaseActivities">
+    update hd_database_activities
+    set SQL_STATEMENT = #{sqlStatement,jdbcType=VARCHAR},
+      SEQUENCE_NUMBER = #{sequenceNumber,jdbcType=INTEGER},
+      SQL_STATEMENT_TYPE = #{sqlStatementType,jdbcType=VARCHAR},
+      OBJECT_TYPE = #{objectType,jdbcType=VARCHAR},
+      ALTERNATIVE_SQL_STATEMENT = #{alternativeSqlStatement,jdbcType=VARCHAR},
+      EXECUTION = #{execution,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      ACTIVITY_ID = #{activityId,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR}
+    where DATA_BASE = #{dataBase,jdbcType=VARCHAR}
+      and ACTIVITY = #{activity,jdbcType=VARCHAR}
+  </update>
+</mapper>

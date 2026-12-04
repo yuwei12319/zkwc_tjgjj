@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TaskDetailReportsMapper">
+  <select id="getTaskDetailPage" resultType="java.util.HashMap">
+	select a.ID id,a.TASK_NAME taskName,a.SOURCE_ID sourceId,a.TARGET_ID targetId,
+	a.START_DATE startDate,a.END_DATE endDate,a.`STATUS` status,a.TASK_TYPE taskType,
+	TIMESTAMPDIFF(SECOND,a.start_date,a.end_date) timeDiffent, b.USER_LOGIN userLogin,
+	a.execute_Condition executeCondition 
+	 from hd_task a LEFT JOIN hd_users b on a.CREATED_BY = b.USER_ID where 
+	 a.TASK_TYPE  <![CDATA[!=]]>'FILE_IMPORT_DB'
+	<if test="startDate!=null and !startDate.isEmpty()">
+		and a.START_DATE &gt; #{startDate}
+	</if>
+	<if test="endDate!=null and !endDate.isEmpty()">
+		and a.END_DATE &lt; #{endDate}
+	</if>
+	
+  </select>
+  
+  <select id="getTaskDetailByIds" parameterType="java.lang.String" resultType="java.util.HashMap">
+	select a.ID id,a.TASK_NAME taskName,a.SOURCE_ID sourceId,a.TARGET_ID targetId,
+	a.START_DATE startDate,a.END_DATE endDate,a.`STATUS` status,a.TASK_TYPE taskType,
+	TIMESTAMPDIFF(SECOND,a.start_date,a.end_date) timeDiffent, b.USER_LOGIN userLogin 
+	 from hd_task a LEFT JOIN hd_users b on a.CREATED_BY = b.USER_ID where 
+	 a.TASK_TYPE  <![CDATA[!=]]>'FILE_IMPORT_DB' and a.ID in 
+	<foreach collection="array" item="id" open="(" separator="," close=")">
+		#{id}
+	</foreach>
+	
+  </select>
+  
+  <select id="getTablesBytaskId" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	select table_id tableId,TABLE_NAME tableName,TABLE_OWNER tableOwner,TARGET_TABLE_OWNER targetTableOwner,
+	SOURCE_COUNT sourceCount,TARGET_COUNT targetCount,BUSSINE_TYPE bussineType,MASK_WAY maskWay,
+	START_DATE startDate,END_DATE endDate,TIMESTAMPDIFF(SECOND,START_DATE,END_DATE) timeDiffent,
+	`STATUS` status,EXECUTE_CONDITION executeCondition from hd_table_task 
+	where TASK_ID=#{id}
+  </select>
+  
+  <select id="getColumnsByTableId" parameterType="java.lang.String" resultType="java.util.HashMap">
+  	select htct.COLUMN_ID columnID,htct.COLUMN_NAME columnName,htct.SEQ seq,
+  	htct.DATA_TYPE dataType,
+  	case when htct.BUSSINE_TYPE='MOVE' THEN '迁移' else '脱敏' end bussineType,
+  	htct.PK_FLAG pkFlag, hsr.SECURITY_RULE_NAME securityRuleName,
+  	case when htct.DISABLE_STATUS=1 then '禁用' else '启用' end disableStatus from hd_table_columns_task htct 
+  	left join hd_security_rules hsr on htct.SECURITY_RULE_ID = hsr.SECURITY_RULE_ID
+	where TABLE_ID = #{tableid} 
+  </select>
+</mapper>

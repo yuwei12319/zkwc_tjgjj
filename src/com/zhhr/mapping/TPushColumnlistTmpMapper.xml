@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushColumnlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushColumnlistTmp">
+        <result column="COLUMN_ID" jdbcType="VARCHAR" property="columnId"/>
+        <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName"/>
+        <result column="COLUMN_CODE" jdbcType="VARCHAR" property="columnCode"/>
+        <result column="CLASSFIER_ID" jdbcType="VARCHAR" property="classfierId"/>
+        <result column="DATAMEAN" jdbcType="VARCHAR" property="datamean"/>
+        <result column="IS_KEY" jdbcType="VARCHAR" property="isKey"/>
+        <result column="IS_FOREIGN" jdbcType="VARCHAR" property="isForeign"/>
+        <result column="IS_NULL" jdbcType="VARCHAR" property="isNull"/>
+        <result column="INITIAL_VALUE" jdbcType="VARCHAR" property="initialValue"/>
+        <result column="IS_UNIQUE" jdbcType="VARCHAR" property="isUnique"/>
+        <result column="IS_INCREMENT" jdbcType="VARCHAR" property="isIncrement"/>
+        <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType"/>
+        <result column="LENGTH" jdbcType="VARCHAR" property="length"/>
+        <result column="DICIMAL_PLACE" jdbcType="VARCHAR" property="dicimalPlace"/>
+        <result column="DICT_GROUP_ID" jdbcType="VARCHAR" property="dictGroupId"/>
+        <result column="DESEN_TYPE" jdbcType="VARCHAR" property="desenType"/>
+        <result column="DESEN_CERTI_TYPE" jdbcType="VARCHAR" property="desenCertiType"/>
+        <result column="COLUMN_ORDER" jdbcType="VARCHAR" property="columnOrder"/>
+        <result column="ANNOTATION" jdbcType="VARCHAR" property="annotation"/>
+        <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableViewCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="TABLE_VIEW_ID" jdbcType="VARCHAR" property="tableViewId"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.zhhr.entity.TPushColumnlistTmp">
+        insert into t_push_columnlist_tmp (COLUMN_ID, COLUMN_NAME, COLUMN_CODE,
+                                           CLASSFIER_ID, DATAMEAN, IS_KEY,
+                                           IS_FOREIGN, IS_NULL, INITIAL_VALUE,
+                                           IS_UNIQUE, IS_INCREMENT, DATA_TYPE,
+                                           LENGTH, DICIMAL_PLACE, DICT_GROUP_ID,
+                                           DESEN_TYPE, DESEN_CERTI_TYPE, COLUMN_ORDER,
+                                           ANNOTATION, TABLE_VIEW_CODE, VERSION_ID,
+                                           TABLE_VIEW_ID)
+        values (#{columnId,jdbcType=VARCHAR}, #{columnName,jdbcType=VARCHAR}, #{columnCode,jdbcType=VARCHAR},
+                #{classfierId,jdbcType=VARCHAR}, #{datamean,jdbcType=VARCHAR}, #{isKey,jdbcType=VARCHAR},
+                #{isForeign,jdbcType=VARCHAR}, #{isNull,jdbcType=VARCHAR}, #{initialValue,jdbcType=VARCHAR},
+                #{isUnique,jdbcType=VARCHAR}, #{isIncrement,jdbcType=VARCHAR}, #{dataType,jdbcType=VARCHAR},
+                #{length,jdbcType=VARCHAR}, #{dicimalPlace,jdbcType=VARCHAR}, #{dictGroupId,jdbcType=VARCHAR},
+                #{desenType,jdbcType=VARCHAR}, #{desenCertiType,jdbcType=VARCHAR}, #{columnOrder,jdbcType=VARCHAR},
+                #{annotation,jdbcType=VARCHAR}, #{tableViewCode,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR},
+                #{tableViewId,jdbcType=VARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushColumnlistTmp">
+        insert into t_push_columnlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="columnId != null">
+                COLUMN_ID,
+            </if>
+            <if test="columnName != null">
+                COLUMN_NAME,
+            </if>
+            <if test="columnCode != null">
+                COLUMN_CODE,
+            </if>
+            <if test="classfierId != null">
+                CLASSFIER_ID,
+            </if>
+            <if test="datamean != null">
+                DATAMEAN,
+            </if>
+            <if test="isKey != null">
+                IS_KEY,
+            </if>
+            <if test="isForeign != null">
+                IS_FOREIGN,
+            </if>
+            <if test="isNull != null">
+                IS_NULL,
+            </if>
+            <if test="initialValue != null">
+                INITIAL_VALUE,
+            </if>
+            <if test="isUnique != null">
+                IS_UNIQUE,
+            </if>
+            <if test="isIncrement != null">
+                IS_INCREMENT,
+            </if>
+            <if test="dataType != null">
+                DATA_TYPE,
+            </if>
+            <if test="length != null">
+                LENGTH,
+            </if>
+            <if test="dicimalPlace != null">
+                DICIMAL_PLACE,
+            </if>
+            <if test="dictGroupId != null">
+                DICT_GROUP_ID,
+            </if>
+            <if test="desenType != null">
+                DESEN_TYPE,
+            </if>
+            <if test="desenCertiType != null">
+                DESEN_CERTI_TYPE,
+            </if>
+            <if test="columnOrder != null">
+                COLUMN_ORDER,
+            </if>
+            <if test="annotation != null">
+                ANNOTATION,
+            </if>
+            <if test="tableViewCode != null">
+                TABLE_VIEW_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="tableViewId != null">
+                TABLE_VIEW_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="columnId != null">
+                #{columnId,jdbcType=VARCHAR},
+            </if>
+            <if test="columnName != null">
+                #{columnName,jdbcType=VARCHAR},
+            </if>
+            <if test="columnCode != null">
+                #{columnCode,jdbcType=VARCHAR},
+            </if>
+            <if test="classfierId != null">
+                #{classfierId,jdbcType=VARCHAR},
+            </if>
+            <if test="datamean != null">
+                #{datamean,jdbcType=VARCHAR},
+            </if>
+            <if test="isKey != null">
+                #{isKey,jdbcType=VARCHAR},
+            </if>
+            <if test="isForeign != null">
+                #{isForeign,jdbcType=VARCHAR},
+            </if>
+            <if test="isNull != null">
+                #{isNull,jdbcType=VARCHAR},
+            </if>
+            <if test="initialValue != null">
+                #{initialValue,jdbcType=VARCHAR},
+            </if>
+            <if test="isUnique != null">
+                #{isUnique,jdbcType=VARCHAR},
+            </if>
+            <if test="isIncrement != null">
+                #{isIncrement,jdbcType=VARCHAR},
+            </if>
+            <if test="dataType != null">
+                #{dataType,jdbcType=VARCHAR},
+            </if>
+            <if test="length != null">
+                #{length,jdbcType=VARCHAR},
+            </if>
+            <if test="dicimalPlace != null">
+                #{dicimalPlace,jdbcType=VARCHAR},
+            </if>
+            <if test="dictGroupId != null">
+                #{dictGroupId,jdbcType=VARCHAR},
+            </if>
+            <if test="desenType != null">
+                #{desenType,jdbcType=VARCHAR},
+            </if>
+            <if test="desenCertiType != null">
+                #{desenCertiType,jdbcType=VARCHAR},
+            </if>
+            <if test="columnOrder != null">
+                #{columnOrder,jdbcType=VARCHAR},
+            </if>
+            <if test="annotation != null">
+                #{annotation,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewCode != null">
+                #{tableViewCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewId != null">
+                #{tableViewId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_columnlist_tmp (
+            COLUMN_ID,
+            COLUMN_NAME,
+            COLUMN_CODE,
+            IS_KEY,
+            DATA_TYPE,
+            LENGTH,
+            DESEN_TYPE,
+            COLUMN_ORDER,
+            ANNOTATION,
+            TABLE_VIEW_CODE,
+            VERSION_ID,
+            TABLE_VIEW_ID,
+            CREATE_TIME
+            )
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (#{item.columnId,jdbcType=VARCHAR},
+            #{item.columnName,jdbcType=VARCHAR},
+            #{item.columnCode,jdbcType=VARCHAR},
+            #{item.isKey,jdbcType=VARCHAR},
+            #{item.dataType,jdbcType=VARCHAR},
+            #{item.length,jdbcType=VARCHAR},
+            #{item.desenType,jdbcType=VARCHAR},
+            #{item.columnOrder,jdbcType=VARCHAR},
+            #{item.annotation,jdbcType=VARCHAR},
+            #{item.tableViewCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.tableViewId,jdbcType=VARCHAR},
+            #{item.createTime,jdbcType=VARCHAR})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete
+        from t_push_columnlist_tmp
+        where VERSION_ID = #{versionId}
+    </delete>
+    <delete id="deleteByTableViewId" parameterType="java.lang.String">
+        delete
+        from t_push_columnlist_tmp
+        where TABLE_VIEW_ID = #{TableViewId}
+    </delete>
+
+    <select id="selectByTableViewId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            *
+        from t_push_columnlist_tmp
+        where TABLE_VIEW_ID = #{tableViewId,jdbcType=VARCHAR}
+    </select>
+
+
+</mapper>

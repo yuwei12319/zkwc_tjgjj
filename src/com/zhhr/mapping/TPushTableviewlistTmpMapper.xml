@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushTableviewlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushTableviewlistTmp">
+        <result column="TABLE_VIEW_ID" jdbcType="VARCHAR" property="tableViewId"/>
+        <result column="TABLE_VIEW_NAME" jdbcType="VARCHAR" property="tableViewName"/>
+        <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableViewCode"/>
+        <result column="CLASSIFIER_ID" jdbcType="VARCHAR" property="classifierId"/>
+        <result column="TABLE_VIEW_DATA_MEAN" jdbcType="VARCHAR" property="tableViewDataMean"/>
+        <result column="TABLE_VIEW_ANNOTATION" jdbcType="VARCHAR" property="tableViewAnnotation"/>
+        <result column="TABLE_DESC" jdbcType="VARCHAR" property="tableDesc"/>
+        <result column="VIEW_SQL" jdbcType="VARCHAR" property="viewSql"/>
+        <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="DATABASE_ID" jdbcType="VARCHAR" property="databaseId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushTableviewlistTmp">
+        insert into t_push_tableviewlist_tmp (TABLE_VIEW_ID, TABLE_VIEW_NAME, TABLE_VIEW_CODE,
+                                              CLASSIFIER_ID, TABLE_VIEW_DATA_MEAN, TABLE_VIEW_ANNOTATION,
+                                              TABLE_DESC, VIEW_SQL, DATABASE_CODE,
+                                              VERSION_ID, DATABASE_ID)
+        values (#{tableViewId,jdbcType=VARCHAR}, #{tableViewName,jdbcType=VARCHAR}, #{tableViewCode,jdbcType=VARCHAR},
+                #{classifierId,jdbcType=VARCHAR}, #{tableViewDataMean,jdbcType=VARCHAR},
+                #{tableViewAnnotation,jdbcType=VARCHAR},
+                #{tableDesc,jdbcType=VARCHAR}, #{viewSql,jdbcType=VARCHAR}, #{databaseCode,jdbcType=VARCHAR},
+                #{versionId,jdbcType=VARCHAR}, #{databaseId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushTableviewlistTmp">
+        insert into t_push_tableviewlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tableViewId != null">
+                TABLE_VIEW_ID,
+            </if>
+            <if test="tableViewName != null">
+                TABLE_VIEW_NAME,
+            </if>
+            <if test="tableViewCode != null">
+                TABLE_VIEW_CODE,
+            </if>
+            <if test="classifierId != null">
+                CLASSIFIER_ID,
+            </if>
+            <if test="tableViewDataMean != null">
+                TABLE_VIEW_DATA_MEAN,
+            </if>
+            <if test="tableViewAnnotation != null">
+                TABLE_VIEW_ANNOTATION,
+            </if>
+            <if test="tableDesc != null">
+                TABLE_DESC,
+            </if>
+            <if test="viewSql != null">
+                VIEW_SQL,
+            </if>
+            <if test="databaseCode != null">
+                DATABASE_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="databaseId != null">
+                DATABASE_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tableViewId != null">
+                #{tableViewId,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewName != null">
+                #{tableViewName,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewCode != null">
+                #{tableViewCode,jdbcType=VARCHAR},
+            </if>
+            <if test="classifierId != null">
+                #{classifierId,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewDataMean != null">
+                #{tableViewDataMean,jdbcType=VARCHAR},
+            </if>
+            <if test="tableViewAnnotation != null">
+                #{tableViewAnnotation,jdbcType=VARCHAR},
+            </if>
+            <if test="tableDesc != null">
+                #{tableDesc,jdbcType=VARCHAR},
+            </if>
+            <if test="viewSql != null">
+                #{viewSql,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseCode != null">
+                #{databaseCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseId != null">
+                #{databaseId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_tableviewlist_tmp (TABLE_VIEW_ID, TABLE_VIEW_NAME, TABLE_VIEW_CODE,
+        CLASSIFIER_ID, TABLE_VIEW_DATA_MEAN, TABLE_VIEW_ANNOTATION,
+        TABLE_DESC, VIEW_SQL, DATABASE_CODE,
+        VERSION_ID, DATABASE_ID)
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.tableViewId,jdbcType=VARCHAR},
+            #{item.tableViewName,jdbcType=VARCHAR},
+            #{item.tableViewCode,jdbcType=VARCHAR},
+            #{item.classifierId,jdbcType=VARCHAR},
+            #{item.tableViewDataMean,jdbcType=VARCHAR},
+            #{item.tableViewAnnotation,jdbcType=VARCHAR},
+            #{item.tableDesc,jdbcType=VARCHAR},
+            #{item.viewSql,jdbcType=VARCHAR},
+            #{item.databaseCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.databaseId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_tableviewlist_tmp where VERSION_ID = #{versionId}
+    </delete>
+
+    <select id="selectByTableViewId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            TABLE_VIEW_ID, TABLE_VIEW_NAME, TABLE_VIEW_CODE,
+            CLASSIFIER_ID, TABLE_VIEW_DATA_MEAN, TABLE_VIEW_ANNOTATION,
+            TABLE_DESC, VIEW_SQL, DATABASE_CODE,
+            VERSION_ID, DATABASE_ID
+        from t_push_tableviewlist_tmp
+        where TABLE_VIEW_ID = #{tableViewId,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByDataBaseId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            TABLE_VIEW_ID, TABLE_VIEW_NAME, TABLE_VIEW_CODE,
+            CLASSIFIER_ID, TABLE_VIEW_DATA_MEAN, TABLE_VIEW_ANNOTATION,
+            TABLE_DESC, VIEW_SQL, DATABASE_CODE,
+            VERSION_ID, DATABASE_ID
+        from t_push_tableviewlist_tmp
+        where DATABASE_ID = #{dataBaseId,jdbcType=VARCHAR}
+    </select>
+</mapper>

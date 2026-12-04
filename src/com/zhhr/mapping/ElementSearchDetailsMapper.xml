@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ElementSearchDetailsMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ElementSearchDetails">
+    <id column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="ELEMENT_NAME" jdbcType="VARCHAR" property="elementName" />
+    <result column="DATA_SEARCH_PATTERN_VALUE" jdbcType="VARCHAR" property="dataSearchPatternValue" />
+    <result column="ELEMENT_TYPE" jdbcType="CHAR" property="elementType" />
+    <result column="SEARCH_TYPE" jdbcType="VARCHAR" property="searchType" />
+    <result column="SEARCH_STRING" jdbcType="VARCHAR" property="searchString" />
+    <result column="DATA_SEARCH_PATTERN" jdbcType="VARCHAR" property="dataSearchPattern" />
+    <result column="VALUE_DATA_TYPE" jdbcType="VARCHAR" property="valueDataType" />
+    <result column="SEARCH_SEQUENCE" jdbcType="INTEGER" property="searchSequence" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="MATCH_CRITERIA" jdbcType="VARCHAR" property="matchCriteria" />
+    <result column="DATA_SEARCH_STRING" jdbcType="VARCHAR" property="dataSearchString" />
+    <result column="SEARCH_JAVA_CLASS" jdbcType="LONGVARBINARY" property="searchJavaClass" />
+    <result column="SEARCH_RULE_CLASS_NAME" jdbcType="VARCHAR" property="searchRuleClassName" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <resultMap id="BaseResultMapRelation" type="com.zhhr.vo.SecurityRegexRelationBean">
+    <id column="ELEMENT_ID" jdbcType="VARCHAR" property="id" />
+    <result column="ELEMENT_NAME" jdbcType="VARCHAR" property="element_name" />
+    <result column="security_rule_name" jdbcType="VARCHAR" property="security_rule_name" />
+    <result column="description" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="LAST_UPDATE_DATE" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+	
+  <resultMap id="ScanElementVoResultMap" type="com.zhhr.vo.ScanElementVo">
+    <result column="eleName" jdbcType="VARCHAR" property="eleName" />
+    <result column="ruleName" jdbcType="VARCHAR" property="ruleName" />
+    <result column="ruleId" jdbcType="VARCHAR" property="ruleId" />
+    <result column="elementId" jdbcType="VARCHAR" property="elementId" />
+    <result column="templateName" jdbcType="VARCHAR" property="templateName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ELEMENT_ID, ELEMENT_NAME, DATA_SEARCH_PATTERN_VALUE, ELEMENT_TYPE, SEARCH_TYPE, SEARCH_STRING, 
+    DATA_SEARCH_PATTERN, VALUE_DATA_TYPE, SEARCH_SEQUENCE, DESCRIPTION, CREATED_BY, CREATION_DATE, 
+    LAST_UPDATED_BY, LAST_UPDATE_DATE, MATCH_CRITERIA, DATA_SEARCH_STRING,SEARCH_JAVA_CLASS,SEARCH_RULE_CLASS_NAME, ATTRIBUTE1, 
+    ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+    ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_element_search_details
+    where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_element_search_details
+    where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.ElementSearchDetails">
+    insert into hd_element_search_details (ELEMENT_ID, ELEMENT_NAME, DATA_SEARCH_PATTERN_VALUE, 
+      ELEMENT_TYPE, SEARCH_TYPE, SEARCH_STRING, 
+      DATA_SEARCH_PATTERN, VALUE_DATA_TYPE, SEARCH_SEQUENCE, 
+      DESCRIPTION, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATE_DATE, MATCH_CRITERIA, 
+      DATA_SEARCH_STRING, SEARCH_RULE_CLASS_NAME,SEARCH_JAVA_CLASS,ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      ATTRIBUTE9, ATTRIBUTE10)
+    values (#{elementId,jdbcType=VARCHAR}, #{elementName,jdbcType=VARCHAR}, #{dataSearchPatternValue,jdbcType=VARCHAR}, 
+      #{elementType,jdbcType=CHAR}, #{searchType,jdbcType=VARCHAR}, #{searchString,jdbcType=VARCHAR}, 
+      #{dataSearchPattern,jdbcType=VARCHAR}, #{valueDataType,jdbcType=VARCHAR}, #{searchSequence,jdbcType=INTEGER}, 
+      #{description,jdbcType=VARCHAR}, #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{matchCriteria,jdbcType=VARCHAR}, 
+      #{dataSearchString,jdbcType=VARCHAR}, #{searchRuleClassName,jdbcType=VARCHAR},#{searchJavaClass,jdbcType=LONGVARBINARY},#{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ElementSearchDetails">
+    insert into hd_element_search_details
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="elementId != null">
+        ELEMENT_ID,
+      </if>
+      <if test="elementName != null">
+        ELEMENT_NAME,
+      </if>
+      <if test="dataSearchPatternValue != null">
+        DATA_SEARCH_PATTERN_VALUE,
+      </if>
+      <if test="elementType != null">
+        ELEMENT_TYPE,
+      </if>
+      <if test="searchType != null">
+        SEARCH_TYPE,
+      </if>
+      <if test="searchString != null">
+        SEARCH_STRING,
+      </if>
+      <if test="dataSearchPattern != null">
+        DATA_SEARCH_PATTERN,
+      </if>
+      <if test="valueDataType != null">
+        VALUE_DATA_TYPE,
+      </if>
+      <if test="searchSequence != null">
+        SEARCH_SEQUENCE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="matchCriteria != null">
+        MATCH_CRITERIA,
+      </if>
+      <if test="dataSearchString != null">
+        DATA_SEARCH_STRING,
+      </if>
+       <if test="searchRuleClassName != null">
+        SEARCH_RULE_CLASS_NAME,
+      </if>
+       <if test="searchJavaClass != null">
+        SEARCH_JAVA_CLASS,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="elementId != null">
+        #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="elementName != null">
+        #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPatternValue != null">
+        #{dataSearchPatternValue,jdbcType=VARCHAR},
+      </if>
+      <if test="elementType != null">
+        #{elementType,jdbcType=CHAR},
+      </if>
+      <if test="searchType != null">
+        #{searchType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchString != null">
+        #{searchString,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPattern != null">
+        #{dataSearchPattern,jdbcType=VARCHAR},
+      </if>
+      <if test="valueDataType != null">
+        #{valueDataType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchSequence != null">
+        #{searchSequence,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="matchCriteria != null">
+        #{matchCriteria,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchString != null">
+        #{dataSearchString,jdbcType=VARCHAR},
+      </if>
+        <if test="searchRuleClassName != null">
+        #{searchRuleClassName,jdbcType=VARCHAR},
+      </if>
+        <if test="searchJavaClass != null">
+        #{searchJavaClass,jdbcType=LONGVARBINARY},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.ElementSearchDetails">
+    update hd_element_search_details
+    <set>
+      <if test="elementName != null">
+        ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPatternValue != null">
+        DATA_SEARCH_PATTERN_VALUE = #{dataSearchPatternValue,jdbcType=VARCHAR},
+      </if>
+      <if test="elementType != null">
+        ELEMENT_TYPE = #{elementType,jdbcType=CHAR},
+      </if>
+      <if test="searchType != null">
+        SEARCH_TYPE = #{searchType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchString != null">
+        SEARCH_STRING = #{searchString,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPattern != null">
+        DATA_SEARCH_PATTERN = #{dataSearchPattern,jdbcType=VARCHAR},
+      </if>
+      <if test="valueDataType != null">
+        VALUE_DATA_TYPE = #{valueDataType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchSequence != null">
+        SEARCH_SEQUENCE = #{searchSequence,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="matchCriteria != null">
+        MATCH_CRITERIA = #{matchCriteria,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchString != null">
+        DATA_SEARCH_STRING = #{dataSearchString,jdbcType=VARCHAR},
+      </if>
+        <if test="searchRuleClassName != null">
+       SEARCH_RULE_CLASS_NAME = #{searchRuleClassName,jdbcType=VARCHAR},
+      </if>
+       <if test="searchJavaClass != null">
+        SEARCH_JAVA_CLASS =#{searchJavaClass,jdbcType=LONGVARBINARY},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.ElementSearchDetails">
+    update hd_element_search_details
+    set ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      DATA_SEARCH_PATTERN_VALUE = #{dataSearchPatternValue,jdbcType=VARCHAR},
+      ELEMENT_TYPE = #{elementType,jdbcType=CHAR},
+      SEARCH_TYPE = #{searchType,jdbcType=VARCHAR},
+      SEARCH_STRING = #{searchString,jdbcType=VARCHAR},
+      DATA_SEARCH_PATTERN = #{dataSearchPattern,jdbcType=VARCHAR},
+      VALUE_DATA_TYPE = #{valueDataType,jdbcType=VARCHAR},
+      SEARCH_SEQUENCE = #{searchSequence,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      MATCH_CRITERIA = #{matchCriteria,jdbcType=VARCHAR},
+      DATA_SEARCH_STRING = #{dataSearchString,jdbcType=VARCHAR},
+      SEARCH_RULE_CLASS_NAME = #{searchRuleClassName,jdbcType=VARCHAR},
+      SEARCH_JAVA_CLASS = #{searchJavaClass,jdbcType=LONGVARBINARY},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+  	select ELEMENT_ID,ELEMENT_NAME from HD_ELEMENT_SEARCH_DETAILS
+  </select>
+  
+   <select id="selectContent" resultMap="BaseResultMap">
+  	select  
+  	<include refid="Base_Column_List" />
+  	 from HD_ELEMENT_SEARCH_DETAILS
+  </select>
+  
+  <!-- 根据模板id查询敏感匹配项名称和id -->
+  <select id="queryElementIdAndName" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select a.element_id,b.ELEMENT_NAME from hd_template_relation a left join hd_element_search_details b on a.ELEMENT_ID=b.ELEMENT_ID where a.TEMPLATE_ID=#{templateId}  ;
+  </select>
+  
+  
+    <select id="queryElementNameByScanTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	  select distinct  a.ELEMENT_ID,b.ELEMENT_NAME from 
+hd_scan_results a,hd_element_search_details b,hd_scan_task d where 
+a.element_id=b.element_id  and a.SCAN_TASK_ID = d.SCAN_TASK_ID and 
+ a.SCAN_TASK_ID=#{scanTaskId}
+  </select>
+
+  <!-- 根据敏感信息名称获取敏感信息ID -->
+  <select id="getElementIdByName" resultType="java.lang.String">
+  	SELECT ELEMENT_ID FROM hd_element_search_details WHERE ELEMENT_NAME = #{elementName,jdbcType=VARCHAR}
+  </select>
+  
+  <delete id="deleteByDescription">
+    delete from hd_element_search_details
+    where DESCRIPTION = 'OLD'
+  </delete>
+  <!--//elementSearchDetails  CRUD   QSF 170609  -->
+   <select id="getRegexparaPage" resultMap="BaseResultMap">
+  	 select 
+    <include refid="Base_Column_List" />
+    from hd_element_search_details
+    where 1=1 
+	      <if test="search !=null and !search.isEmpty() ">
+				and  (ELEMENT_NAME like CONCAT('%',#{search},'%') or DATA_SEARCH_PATTERN_VALUE like
+				CONCAT('%',#{search},'%') or 
+				<!-- LAST_UPDATE_DATE like to_date('%'+#{search}+'%','yyyy-MM-dd hh24:mi:ss') or -->
+				description like CONCAT('%',#{search},'%'))
+	      </if>
+<!--  LAST_UPDATE_DATE like CONCAT('%',#{search},'%') or -->
+    <if test="sort!=null and order!=null ">
+	     order by  ${sort}    ${order}
+	</if>
+  </select>
+  <!-- 根据参数名查询是否存在 -->
+  <select id="selectCountByElementName" resultType="java.lang.Integer">
+      select count(1) from hd_element_search_details where ELEMENT_NAME=#{elementName}
+  </select>
+  <!-- saveRegexParameter -->
+ <insert id="saveRegexParameter" parameterType="com.zhhr.entity.ElementSearchDetails">
+    insert into hd_element_search_details
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="elementId != null">
+        ELEMENT_ID,
+      </if>
+      <if test="elementName != null">
+        ELEMENT_NAME,
+      </if>
+      <if test="dataSearchPatternValue != null">
+        DATA_SEARCH_PATTERN_VALUE,
+      </if>
+      <if test="elementType != null">
+        ELEMENT_TYPE,
+      </if>
+      <if test="searchType != null">
+        SEARCH_TYPE,
+      </if>
+      <if test="searchString != null">
+        SEARCH_STRING,
+      </if>
+      <if test="dataSearchPattern != null">
+        DATA_SEARCH_PATTERN,
+      </if>
+      <if test="valueDataType != null">
+        VALUE_DATA_TYPE,
+      </if>
+      <if test="searchSequence != null">
+        SEARCH_SEQUENCE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="matchCriteria != null">
+        MATCH_CRITERIA,
+      </if>
+      <if test="dataSearchString != null">
+        DATA_SEARCH_STRING,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+        <if test="searchRuleClassName != null">
+        SEARCH_RULE_CLASS_NAME,
+      </if>
+      <if test="searchJavaClass != null">
+        SEARCH_JAVA_CLASS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="elementId != null">
+        #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="elementName != null">
+        #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPatternValue != null">
+        #{dataSearchPatternValue,jdbcType=VARCHAR},
+      </if>
+      <if test="elementType != null">
+        #{elementType,jdbcType=CHAR},
+      </if>
+      <if test="searchType != null">
+        #{searchType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchString != null">
+        #{searchString,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPattern != null">
+        #{dataSearchPattern,jdbcType=VARCHAR},
+      </if>
+      <if test="valueDataType != null">
+        #{valueDataType,jdbcType=VARCHAR},
+      </if>
+      <if test="searchSequence != null">
+        #{searchSequence,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="matchCriteria != null">
+        #{matchCriteria,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchString != null">
+        #{dataSearchString,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+       <if test="searchRuleClassName != null">
+      #{searchRuleClassName,jdbcType=VARCHAR},
+      </if>
+       <if test="searchJavaClass != null">
+       #{searchJavaClass,jdbcType=LONGVARBINARY},
+      </if>
+    </trim>
+  </insert>
+    <!--删除和批量删除 -->
+  <delete id="delRegexParameters"  parameterType="java.lang.String">
+    delete from hd_element_search_details where element_id in
+    <foreach collection="array" item="id" open="(" separator="," close=")">
+    	#{id}
+    </foreach>
+  </delete>
+  <!-- updateByElementId -->
+    <update id="updateByElementId" parameterType="com.zhhr.entity.ElementSearchDetails">
+    update hd_element_search_details
+    <set>
+      <if test="elementName != null">
+        ELEMENT_NAME = #{elementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPatternValue != null">
+        DATA_SEARCH_PATTERN_VALUE = #{dataSearchPatternValue,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSearchPattern != null">
+        DATA_SEARCH_PATTERN = #{dataSearchPattern,jdbcType=VARCHAR},
+      </if>
+    
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
+  </update>
+  <!-- getRegexSecurityRelationPage -->
+  <!--  
+  select err.id,sr.security_rule_name,esd.element_name from 
+hd_element_rules_relation err, 正则(敏感信息表)算法关系表  这个表的增删改
+hd_security_rules sr, 算法表
+hd_element_search_details 正则表(敏感信息表)
+ esd where err.security_rule_id=sr.security_rule_id and esd.element_id = err.element_id 
+  -->
+<!--      <select id="getRegexSecurityRelationPage" resultMap="BaseResultMapRelation" >
+  	 select err.id,sr.security_rule_name,esd.element_name ,err.LAST_UPDATE_DATE,err.description  from 
+   hd_element_rules_relation err, hd_security_rules sr,hd_element_search_details esd
+   where err.security_rule_id=sr.security_rule_id and esd.element_id = err.element_id 
+	      <if test="search !=null and !search.isEmpty() ">
+				and  (esd.ELEMENT_NAME like CONCAT('%',#{search},'%') or sr.security_rule_name like
+				CONCAT('%',#{search},'%') or 
+				err.description like CONCAT('%',#{search},'%'))
+	      </if>
+         <if test="sort!=null and order!=null ">
+	          order by  ${sort}    ${order}
+	     </if>
+  </select> -->
+     <select id="getRegexSecurityRelationPage" resultMap="BaseResultMapRelation" >
+  	 select DISTINCT esd.ELEMENT_ID,esd.element_name ,err.description, err.LAST_UPDATE_DATE  from 
+   hd_element_rules_relation err, hd_security_rules sr,hd_element_search_details esd
+   where err.security_rule_id=sr.security_rule_id and esd.element_id = err.element_id 
+	      <if test="search !=null and !search.isEmpty() ">
+				and  (esd.ELEMENT_NAME like CONCAT('%',#{search},'%') or 
+				esd.description like CONCAT('%',#{search},'%'))
+	      </if>
+         <if test="sort!=null and order!=null ">
+	          order by  ${sort}    ${order}
+	     </if>
+  </select>
+    <resultMap id="BaseResultMapERR" type="com.zhhr.vo.ElementRulesRelationBean">
+    <id column="ID" jdbcType="VARCHAR" property="ID" />
+    <result column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="SECURITYRULEID" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="ELEMENTID" />
+    <result column="STATUS" jdbcType="INTEGER" property="STATUS" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="CREATED_BY" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="CREATION_DATE" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="LAST_UPDATED_BY" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="LAST_UPDATE_DATE" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="DESCRIPTION" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="ATTRIBUTE1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="ATTRIBUTE2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="ATTRIBUTE3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="ATTRIBUTE4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="ATTRIBUTE5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="ATTRIBUTE6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="ATTRIBUTE7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="ATTRIBUTE8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="ATTRIBUTE9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="ATTRIBUTE10" />
+  </resultMap>
+  <select id="getRegexSecurityRelationByPrimaryKey" resultMap="BaseResultMapERR">
+    select * from  hd_element_rules_relation   where ID = #{id}
+  </select>
+  <select id="getERRByElementid" resultMap="BaseResultMapERR">
+    select * from  hd_element_rules_relation   where ELEMENT_ID = #{id}
+  </select>
+       <resultMap id="BaseResultMapVo" type="com.zhhr.vo.ElementRulesRelationVo">
+    <id column="ID" jdbcType="VARCHAR" property="ID" />
+    <result column="security_rule_name" jdbcType="VARCHAR" property="securityrulename" />
+    <result column="element_name" jdbcType="VARCHAR" property="elementname" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />  
+    <result column="element_id" jdbcType="VARCHAR" property="elementid" />  
+    <result column="security_rule_id" jdbcType="VARCHAR" property="securityruleid" />  
+  </resultMap>
+  <select id="getRelationByPrimaryKey" resultMap="BaseResultMapVo">
+   select err.id,sr.security_rule_name,esd.element_id,sr.security_rule_id,esd.element_name ,err.LAST_UPDATE_DATE,err.description  from 
+   hd_element_rules_relation err, hd_security_rules sr,hd_element_search_details esd
+   where err.security_rule_id=sr.security_rule_id and esd.element_id = err.element_id 
+     <!--  and err.ID = #{id} -->
+      and esd.ELEMENT_ID = #{id}
+  </select>
+  <!-- getRelationByPrimaryKey -->
+ 
+  <select id="selectCountByElementidAndSecurityruleid" resultMap="BaseResultMapERR">
+    select ID from  hd_element_rules_relation   where element_ID = #{elementId} and security_rule_id=#{securityRuleId}
+  </select>
+      <!--删除 -->
+  <delete id="delRelationParameters"  parameterType="java.lang.String">
+    delete from hd_element_rules_relation  where ID =#{id}
+<!--     <foreach collection="list" item="id" open="(" separator="," close=")">
+    	#{id}
+    </foreach> -->
+  </delete>
+  <delete id="deleteRelationByPrimaryKey"  parameterType="java.lang.String">
+    delete from hd_element_rules_relation  where ID in
+    <foreach collection="list" item="id" open="(" separator="," close=")">
+    	#{id}
+    </foreach>
+  </delete>
+  
+  <insert id="insertERR" parameterType="com.zhhr.vo.ElementRulesRelationBean">
+    insert into hd_element_rules_relation (ID,ELEMENT_ID,SECURITY_RULE_ID, STATUS, 
+      DESCRIPTION, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATE_DATE, 
+      ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      ATTRIBUTE9, ATTRIBUTE10)
+    values (#{ID,jdbcType=VARCHAR}, #{ELEMENTID,jdbcType=VARCHAR}, #{SECURITYRULEID,jdbcType=VARCHAR}, 
+      #{STATUS,jdbcType=INTEGER},
+      #{DESCRIPTION,jdbcType=VARCHAR}, #{CREATED_BY,jdbcType=VARCHAR}, #{CREATION_DATE,jdbcType=TIMESTAMP}, 
+      #{LAST_UPDATED_BY,jdbcType=VARCHAR}, #{LAST_UPDATE_DATE,jdbcType=TIMESTAMP}
+      , #{ATTRIBUTE1,jdbcType=VARCHAR}, #{ATTRIBUTE2,jdbcType=VARCHAR}, 
+      #{ATTRIBUTE3,jdbcType=VARCHAR}, #{ATTRIBUTE4,jdbcType=VARCHAR}, #{ATTRIBUTE5,jdbcType=VARCHAR}, 
+      #{ATTRIBUTE6,jdbcType=VARCHAR}, #{ATTRIBUTE7,jdbcType=VARCHAR}, #{ATTRIBUTE8,jdbcType=VARCHAR}, 
+      #{ATTRIBUTE9,jdbcType=VARCHAR}, #{ATTRIBUTE10,jdbcType=VARCHAR})
+  </insert>
+   <select id="getERRByElementidAndSecurityruleid" resultMap="BaseResultMapERR">
+    select * from  hd_element_rules_relation   where element_ID = #{elementId} and security_rules_id=#{securityRuleId}
+  </select>
+   <select id="getElementidByElementname" resultMap="BaseResultMapERR">
+    select element_id from  hd_element_search_details   where element_name = #{elementname} 
+  </select>
+   <select id="getSecurityidBySecurity" resultMap="BaseResultMapERR">
+    select security_rule_id from  hd_security_rules   where security_rule_name = #{securityrulename} 
+  </select>
+  
+  <!-- updateElementRuleRelationById -->
+      <update id="updateElementRuleRelationById" parameterType="com.zhhr.vo.ElementRulesRelationBean">
+    update hd_element_rules_relation
+    <set>
+      <if test="ELEMENTID != null">
+       ELEMENT_ID = #{ELEMENTID,jdbcType=VARCHAR},
+      </if>
+      <if test="SECURITYRULEID != null">
+       SECURITY_RULE_ID = #{SECURITYRULEID,jdbcType=VARCHAR},
+      </if>
+     
+    
+      <if test="DESCRIPTION != null">
+        DESCRIPTION = #{DESCRIPTION,jdbcType=VARCHAR},
+      </if>
+
+      <if test="LAST_UPDATED_BY != null">
+        LAST_UPDATED_BY = #{LAST_UPDATED_BY,jdbcType=VARCHAR},
+      </if>
+      <if test="LAST_UPDATE_DATE != null">
+        LAST_UPDATE_DATE = #{LAST_UPDATE_DATE,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+     where  ID = #{ID,jdbcType=VARCHAR}
+  </update>
+  <select id="unConfigList" resultMap="BaseResultMap">
+  	select ELEMENT_ID,ELEMENT_NAME from HD_ELEMENT_SEARCH_DETAILS
+  where ELEMENT_NAME not in (
+ select esd.element_name  from 
+   hd_element_rules_relation err, hd_security_rules sr,hd_element_search_details esd
+   where err.security_rule_id=sr.security_rule_id and esd.element_id = err.element_id )
+  </select>
+  
+    <select id="getSelectById" resultMap="BaseResultMap">
+  	SELECT DISTINCT hsd.ELEMENT_ID,hsd.ELEMENT_NAME from  hd_element_search_details hsd,hd_element_rules_relation hrr 
+where hsd.ELEMENT_ID=hrr.ELEMENT_ID 
+and hsd.ELEMENT_ID=#{id}
+<!-- and hrr.ID=#{id} -->
+  </select>
+  
+  <select id="selectElementNameByTemplateId" resultType="java.lang.String">
+  		SELECT ELEMENT_NAME from hd_element_search_details 
+  		where ELEMENT_ID in(select ELEMENT_ID from 
+  		hd_template_relation where TEMPLATE_ID=#{templateId})
+  </select>
+  
+  <!--敏感组 已经配置的 -->
+  <select id="configGroupList" resultMap="BaseResultMap">
+  select  ELEMENT_ID, ELEMENT_NAME from (
+select  esd.ELEMENT_ID, esd.ELEMENT_NAME,egr.ELEMENT_GROUP_ID from hd_element_search_details esd left join hd_element_group_relation egr
+ on  esd.ELEMENT_ID =   egr.ELEMENT_ID
+) aa 
+ where  
+ aa.ELEMENT_GROUP_ID = #{elementGroupId}
+    </select>
+<!-- 敏感组 未配置的   -->
+ <select id="unConfigGroupList" resultMap="BaseResultMap">
+ select ELEMENT_ID, ELEMENT_NAME from hd_element_search_details esd where 
+esd.ELEMENT_ID not in(
+select   ELEMENT_ID from   hd_element_group_relation 
+ where  ELEMENT_GROUP_ID = #{elementGroupId}
+)
+    </select>
+    
+    
+     <select id="getElementIds"  resultType="java.lang.String">
+select distinct element_id from hd_element_group_relation where element_group_id in 
+
+  <foreach collection="array" item="elementGroupId" open="(" separator="," close=")">
+    	#{elementGroupId,jdbcType=VARCHAR}
+    </foreach>
+    
+    </select>
+    
+    
+     <select id="getScanElementVoList"  resultMap="ScanElementVoResultMap">
+     select dst.TEMPLATE_NAME templateName ,sr.SECURITY_RULE_ID ruleId,esd.element_id elementId,
+esd.element_name eleName,sr.SECURITY_RULE_NAME ruleName
+ from hd_template_relation tr,
+hd_db_scan_template dst,
+hd_element_search_details esd,
+hd_security_rules sr  
+where tr.template_id=dst.TEMPLATE_ID
+and tr.element_id = esd.element_id
+and tr.security_rule_id = sr.SECURITY_RULE_ID
+and dst.TEMPLATE_NAME= #{TEMPLATE_NAME}
+     </select>
+    
+    
+
+
+    
+  
+</mapper>

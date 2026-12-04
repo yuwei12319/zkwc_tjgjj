@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.UserbehaviorConfigMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.UserbehaviorConfig">
+    <id column="PAGE_URL" jdbcType="VARCHAR" property="pageUrl" />
+    <result column="PAGE_NAME" jdbcType="VARCHAR" property="pageName" />
+    <result column="PAGE_PARENTNAME" jdbcType="VARCHAR" property="pageParentname" />
+    <result column="OPERATION" jdbcType="VARCHAR" property="operation" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    PAGE_URL, PAGE_NAME, PAGE_PARENTNAME, OPERATION
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_userbehavior_config
+    where PAGE_URL = #{pageUrl,jdbcType=VARCHAR}
+  </select>
+</mapper>

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SecurityRulesParameterMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SecurityRulesParameter">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="securityRuleId" />
+    <result column="PARAMETER_NAME" jdbcType="VARCHAR" property="parameterName" />
+    <result column="PARAMETER_VALUE" jdbcType="VARCHAR" property="parameterValue" />
+    <result column="TYPE" jdbcType="CHAR" property="type" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, SECURITY_RULE_ID, PARAMETER_NAME, PARAMETER_VALUE, TYPE, DESCRIPTION, LAST_UPDATE_DATE, 
+    LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, 
+    ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_security_rules_parameter
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from HD_SECURITY_RULES_PARAMETER where ID in
+    <foreach collection="array" item="id" open="(" separator="," close=")">
+    	 #{id,jdbcType=VARCHAR}
+    </foreach> 
+  </delete>
+  <!-- 根据SecurityRuleId删除算法参数 -->
+  <delete id="deleteBySecurityRuleId" parameterType="java.lang.String">
+    delete from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID in
+    <foreach collection="array" item="securityRuleId" open="(" separator="," close=")">
+    	 #{securityRuleId,jdbcType=VARCHAR}
+    </foreach> 
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.SecurityRulesParameter">
+    insert into hd_security_rules_parameter (ID, SECURITY_RULE_ID, PARAMETER_NAME, 
+      PARAMETER_VALUE, TYPE, DESCRIPTION, 
+      LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, 
+      CREATED_BY, ATTRIBUTE8, ATTRIBUTE7, 
+      ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, 
+      ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, 
+      ATTRIBUTE9, ATTRIBUTE10)
+    values (#{id,jdbcType=VARCHAR}, #{securityRuleId,jdbcType=VARCHAR}, #{parameterName,jdbcType=VARCHAR}, 
+      #{parameterValue,jdbcType=VARCHAR}, #{type,jdbcType=CHAR}, #{description,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{createdBy,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.SecurityRulesParameter">
+    insert into hd_security_rules_parameter
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="securityRuleId != null">
+        SECURITY_RULE_ID,
+      </if>
+      <if test="parameterName != null">
+        PARAMETER_NAME,
+      </if>
+      <if test="parameterValue != null">
+        PARAMETER_VALUE,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="securityRuleId != null">
+        #{securityRuleId,jdbcType=VARCHAR},
+      </if>
+      <if test="parameterName != null">
+        #{parameterName,jdbcType=VARCHAR},
+      </if>
+      <if test="parameterValue != null">
+        #{parameterValue,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=CHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.SecurityRulesParameter">
+    update hd_security_rules_parameter
+    <set>
+      <if test="securityRuleId != null">
+        SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR},
+      </if>
+      <if test="parameterName != null">
+        PARAMETER_NAME = #{parameterName,jdbcType=VARCHAR},
+      </if>
+      <if test="parameterValue != null">
+        PARAMETER_VALUE = #{parameterValue,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=CHAR},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.SecurityRulesParameter">
+    update hd_security_rules_parameter
+    set SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR},
+      PARAMETER_NAME = #{parameterName,jdbcType=VARCHAR},
+      PARAMETER_VALUE = #{parameterValue,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=CHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <select id="getParameterBySRId" resultMap="BaseResultMap">
+  	select <include refid="Base_Column_List" /> from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId} order by attribute1 asc
+  </select>
+  
+  <select id="selectBySridAndName" resultMap="BaseResultMap">
+  	select <include refid="Base_Column_List" /> from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId} and PARAMETER_NAME = #{name}
+  </select>
+  
+  <update id="UpdateParameterValueByName" parameterType="com.zhhr.entity.SecurityRulesParameter">
+  	UPDATE hd_security_rules_parameter
+  	SET PARAMETER_VALUE = #{parameterValue,jdbcType=VARCHAR}   
+  	WHERE SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR} AND PARAMETER_NAME = #{parameterName,jdbcType=VARCHAR}
+  </update>
+  
+  <delete id="deleteBySecurityRuleIds" parameterType="java.lang.String">
+    delete from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+  </delete>  
+  
+   <!-- 180913 qsf获取设置参数 -->
+  <select id="getPrameterValue" parameterType="java.lang.String" resultType="java.util.Map">
+      SELECT  <include refid="Base_Column_List" /> FROM `hd_security_rules_parameter`  
+      where SECURITY_RULE_ID=#{securityRuleId,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="getPrameterMap" parameterType="java.lang.String" resultType="java.util.Map">
+  select parameter_name,parameter_value from HD_SECURITY_RULES_PARAMETER where parameter_value in ('Y','N')
+  </select>
+</mapper>

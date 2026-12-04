@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SftpPackageFileMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SftpPackageFile">
+    <id column="FILE_ID" jdbcType="VARCHAR" property="fileId" />
+    <result column="FILE_PARENT_ID" jdbcType="VARCHAR" property="fileParentId" />
+    <result column="FILE_TYPE" jdbcType="VARCHAR" property="fileType" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="MASKING_TASK_ID" jdbcType="VARCHAR" property="maskingTaskId" />
+    <result column="FILE_FULL_NAME" jdbcType="VARCHAR" property="fileFullName" />
+    <result column="FILE_MARK" jdbcType="VARCHAR" property="fileMark" />
+    <result column="FILE_SUFFIX" jdbcType="VARCHAR" property="fileSuffix" />
+    <result column="COMPRESS_COMMAND" jdbcType="VARCHAR" property="compressCommand" />
+    <result column="UNCOMPRESS_COMMAND" jdbcType="VARCHAR" property="uncompressCommand" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    FILE_ID, FILE_PARENT_ID, FILE_TYPE, SOURCE_ID, TARGET_ID, SCAN_TASK_ID, MASKING_TASK_ID, 
+    FILE_FULL_NAME, FILE_MARK, FILE_SUFFIX, COMPRESS_COMMAND, UNCOMPRESS_COMMAND, CREATED_BY, 
+    CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE10, ATTRIBUTE1, 
+    ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_sftp_package_file
+    where FILE_ID = #{fileId,jdbcType=VARCHAR}
+  </select>
+  
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_sftp_package_file
+    where FILE_ID = #{fileId,jdbcType=VARCHAR}
+  </delete>
+  
+  <insert id="insert" parameterType="com.zhhr.entity.SftpPackageFile">
+    insert into hd_sftp_package_file (FILE_ID, FILE_PARENT_ID, FILE_TYPE, 
+      SOURCE_ID, TARGET_ID, SCAN_TASK_ID, 
+      MASKING_TASK_ID, FILE_FULL_NAME, FILE_MARK, 
+      FILE_SUFFIX, COMPRESS_COMMAND, UNCOMPRESS_COMMAND, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE10, 
+      ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+      ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+      ATTRIBUTE7, ATTRIBUTE8)
+    values (#{fileId,jdbcType=VARCHAR}, #{fileParentId,jdbcType=VARCHAR}, #{fileType,jdbcType=VARCHAR}, 
+      #{sourceId,jdbcType=VARCHAR}, #{targetId,jdbcType=VARCHAR}, #{scanTaskId,jdbcType=VARCHAR}, 
+      #{maskingTaskId,jdbcType=VARCHAR}, #{fileFullName,jdbcType=VARCHAR}, #{fileMark,jdbcType=VARCHAR}, 
+      #{fileSuffix,jdbcType=VARCHAR}, #{compressCommand,jdbcType=VARCHAR}, #{uncompressCommand,jdbcType=VARCHAR}, 
+      #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.SftpPackageFile">
+    insert into hd_sftp_package_file
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="fileId != null">
+        FILE_ID,
+      </if>
+      <if test="fileParentId != null">
+        FILE_PARENT_ID,
+      </if>
+      <if test="fileType != null">
+        FILE_TYPE,
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID,
+      </if>
+      <if test="targetId != null">
+        TARGET_ID,
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID,
+      </if>
+      <if test="maskingTaskId != null">
+        MASKING_TASK_ID,
+      </if>
+      <if test="fileFullName != null">
+        FILE_FULL_NAME,
+      </if>
+      <if test="fileMark != null">
+        FILE_MARK,
+      </if>
+      <if test="fileSuffix != null">
+        FILE_SUFFIX,
+      </if>
+      <if test="compressCommand != null">
+        COMPRESS_COMMAND,
+      </if>
+      <if test="uncompressCommand != null">
+        UNCOMPRESS_COMMAND,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="fileId != null">
+        #{fileId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileParentId != null">
+        #{fileParentId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null">
+        #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="maskingTaskId != null">
+        #{maskingTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileFullName != null">
+        #{fileFullName,jdbcType=VARCHAR},
+      </if>
+      <if test="fileMark != null">
+        #{fileMark,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSuffix != null">
+        #{fileSuffix,jdbcType=VARCHAR},
+      </if>
+      <if test="compressCommand != null">
+        #{compressCommand,jdbcType=VARCHAR},
+      </if>
+      <if test="uncompressCommand != null">
+        #{uncompressCommand,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.SftpPackageFile">
+    update hd_sftp_package_file
+    <set>
+      <if test="fileParentId != null">
+        FILE_PARENT_ID = #{fileParentId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null">
+        FILE_TYPE = #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="maskingTaskId != null">
+        MASKING_TASK_ID = #{maskingTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileFullName != null">
+        FILE_FULL_NAME = #{fileFullName,jdbcType=VARCHAR},
+      </if>
+      <if test="fileMark != null">
+        FILE_MARK = #{fileMark,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSuffix != null">
+        FILE_SUFFIX = #{fileSuffix,jdbcType=VARCHAR},
+      </if>
+      <if test="compressCommand != null">
+        COMPRESS_COMMAND = #{compressCommand,jdbcType=VARCHAR},
+      </if>
+      <if test="uncompressCommand != null">
+        UNCOMPRESS_COMMAND = #{uncompressCommand,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where FILE_ID = #{fileId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.SftpPackageFile">
+    update hd_sftp_package_file
+    set FILE_PARENT_ID = #{fileParentId,jdbcType=VARCHAR},
+      FILE_TYPE = #{fileType,jdbcType=VARCHAR},
+      SOURCE_ID = #{sourceId,jdbcType=VARCHAR},
+      TARGET_ID = #{targetId,jdbcType=VARCHAR},
+      SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR},
+      MASKING_TASK_ID = #{maskingTaskId,jdbcType=VARCHAR},
+      FILE_FULL_NAME = #{fileFullName,jdbcType=VARCHAR},
+      FILE_MARK = #{fileMark,jdbcType=VARCHAR},
+      FILE_SUFFIX = #{fileSuffix,jdbcType=VARCHAR},
+      COMPRESS_COMMAND = #{compressCommand,jdbcType=VARCHAR},
+      UNCOMPRESS_COMMAND = #{uncompressCommand,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+    where FILE_ID = #{fileId,jdbcType=VARCHAR}
+  </update>
+  
+  
+   <select id="selectByscanTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_sftp_package_file
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </select>
+  
+  <select id="selectBysftpPackageFile" parameterType="com.zhhr.entity.SftpPackageFile" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_sftp_package_file where 1=1 
+    
+    <if test="fileId != null">
+      and  FILE_ID = #{fileId,jdbcType=VARCHAR}
+      </if>
+    <if test="fileParentId != null">
+      and  FILE_PARENT_ID = #{fileParentId,jdbcType=VARCHAR}
+      </if>
+      <if test="fileType != null">
+     and   FILE_TYPE = #{fileType,jdbcType=VARCHAR}
+      </if>
+      <if test="scanTaskId != null">
+     and   SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+      </if>
+      <if test="maskingTaskId != null">
+      and  MASKING_TASK_ID = #{maskingTaskId,jdbcType=VARCHAR}
+      </if>
+      <if test="fileFullName != null">
+      and  FILE_FULL_NAME = #{fileFullName,jdbcType=VARCHAR}
+      </if>
+      <if test="fileMark != null">
+     and   FILE_MARK = #{fileMark,jdbcType=VARCHAR}
+      </if>
+      <if test="fileSuffix != null">
+     and   FILE_SUFFIX = #{fileSuffix,jdbcType=VARCHAR}
+      </if>
+      <if test="compressCommand != null">
+     and   COMPRESS_COMMAND = #{compressCommand,jdbcType=VARCHAR}
+      </if>
+      <if test="uncompressCommand != null">
+     and   UNCOMPRESS_COMMAND = #{uncompressCommand,jdbcType=VARCHAR}
+      </if>
+      <if test="createdBy != null">
+     and   CREATED_BY = #{createdBy,jdbcType=VARCHAR}
+      </if>
+      <if test="creationDate != null">
+      and  CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="lastUpdatedBy != null">
+     and   LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR}
+      </if>
+      <if test="lastUpdateDate != null">
+     and   LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP}
+      </if>
+      <if test="description != null">
+     and   DESCRIPTION = #{description,jdbcType=VARCHAR}
+      </if>
+       <if test="sourceId != null">
+      and  SOURCE_ID = #{sourceId,jdbcType=VARCHAR}
+      </if>
+      <if test="targetId != null">
+      and TARGET_ID = #{targetId,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute10 != null">
+      and    ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute1 != null">
+      and    ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute2 != null">
+       and   ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute3 != null">
+       and   ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute4 != null">
+       and   ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute5 != null">
+        and  ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute6 != null">
+        and  ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute7 != null">
+        and  ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR}
+      </if>
+      <if test="attribute8 != null">
+        and  ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+      </if>
+  </select>
+  
+   <select id="selectBymaskingTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_sftp_package_file
+    where MASKING_TASK_ID = #{maskingTaskId,jdbcType=VARCHAR}
+  </select>
+  
+   <delete id="deleteByscanTaskId" parameterType="java.lang.String">
+    delete from hd_sftp_package_file
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
+  </delete>
+  
+  <delete id="deleteBymaskingTaskId" parameterType="java.lang.String">
+    delete from hd_sftp_package_file
+    where MASKING_TASK_ID = #{maskingTaskId,jdbcType=VARCHAR}
+  </delete>
+  
+    <delete id="deleteBySourceId" parameterType="java.lang.String">
+    delete from hd_sftp_package_file
+    where SOURCE_ID = #{sourceId,jdbcType=VARCHAR}
+  </delete>
+</mapper>

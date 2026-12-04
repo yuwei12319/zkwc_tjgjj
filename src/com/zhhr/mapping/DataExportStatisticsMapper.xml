@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DataExportStatisticsMapper">
+
+
+   <select id="dataExportStatistics" resultType="java.util.LinkedHashMap">
+       select distinct d.dsdcode as 'dsdCode',
+       REPLACE(IFNULL(d.sjyt,''), ',',  '，') as 'usage',
+       IFNULL(d.xm_xz, '') as 'projectNo',
+       IFNULL(x.xmname, '') as 'projectName',
+       IFNULL(x.end_date, '') as 'projectFinishDate',
+       IFNULL(d.createname,'') as 'creatorName',
+       IFNULL(bb.jsjl, '') as 'manager',
+       IFNULL(bb.shiname, '') as 'team',
+       IFNULL(w.nodename, '') as 'nodeName',
+       IFNULL(d.del_date, '') as 'dataDeleteDate',
+       IFNULL(bb.zztime, '') as 'tmExecuteTime',
+       IFNULL(bb.jstime, '') as 'dataReceiveTime',
+       IFNULL(bb.deltime, '') as 'dataDeleteTime'
+       from a_daoshudan d, a_bas_proinfo x, wf_instance w, (
+		select user_login, instanceid, actor, jsjl, jsr, delr, zztime, fhtime, jstime, deltime, shicode, shiname, jsjlcode from (
+		select user_login, instanceid, actor, jsjl, jsr, delr, zztime, fhtime, jstime, deltime, org_name, MP.shicode, MP.shiname, jsjlcode from (
+			select user_login, customer_name, instanceid, actor, jsjl, jsr, delr, zztime, fhtime, jstime, deltime, ORG.org_name, jsjlcode from (
+			select u.user_login, u.customer_name, bb.instanceid, bb.actor, bb.jsjl, bb.jsr, bb.delr, bb.zztime, bb.fhtime, bb.jstime, bb.deltime, bb.jsjlcode from (
+			select instanceid,max(actor) actor, max(jsjl) jsjl,max(jsr) jsr,max(delr) delr,max(zztime) zztime,max(fhtime) fhtime,max(jstime) jstime,max(sctime) deltime, max(jsjlcode) jsjlcode from (
+			        select instanceid,nodename,actor, actorname jsjl,null jsr,null delr,null jstime,null sctime,null zztime,null fhtime, actor as jsjlcode from wf_done
+			        where nodename in ('完善导数单(技术经理)') union all
+					select instanceid,nodename,actor, null jsjl,actorname jsr,null delr,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') jstime,null sctime,null zztime,null fhtime, null jsjlcode from wf_done
+					where nodename in ('数据接收(技术经理)') union all
+					select instanceid,nodename,actor, null jsjl,null jsr,actorname delr,null jstime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') sctime,null zztime,null fhtime, null jsjlcode from wf_done
+					where nodename in ('数据删除') union all
+					select instanceid,nodename,actor, null jsjl,null jsr,null delr,null jstime,null sctime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') zztime,null fhtime, null jsjlcode from wf_done
+					where nodename in ('执行脱敏程序') union all
+					select instanceid,nodename,actor, null jsjl,null jsr,null delr,null jstime,null sctime,null zztime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') fhtime, null jsjlcode from wf_done
+					where nodename in ('脱敏复核人复核')
+				) AS aa group by instanceid
+			) as bb left join hd_users u on bb.jsjlcode = u.user_login ) as cc left join hd_organization ORG on ORG.org_id = cc.customer_name
+		) as USR left join hd_shiinfo_mapping MP on USR.org_name = MP.FULLNAME ) as FG 
+		) as bb where d.instanceid = w.instanceid and w.instanceid = bb.instanceid and d.xm_xz = x.xmcode and d.instanceid = bb.instanceid
+       <if test="orgTag=='ZHJG'">and (d.orgTag is null or d.orgTag = #{orgTag})</if>
+       <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and d.orgTag = #{orgTag}</if>
+       <if test="orgTag=='ZHJG'">and (x.orgTag is null or x.orgTag = #{orgTag})</if>
+       <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and x.orgTag = #{orgTag}</if>
+       <if test="startDate!=null and !startDate.isEmpty()">and bb.zztime >= #{startDate}</if>
+       <if test="endDate!=null and !endDate.isEmpty()">and bb.zztime <![CDATA[<=]]> #{endDate}</if>
+       and w.nodename in ('数据接收(技术经理)','数据删除','脱敏复核人复核') and bb.deltime is null and w.state not in ('C', 'M') and x.statusid in ('487', '485')
+       <if test="deptTeam!=null and !deptTeam.isEmpty()">and bb.shicode = #{deptTeam}</if>
+       <if test="statusName!=null and !statusName.isEmpty()">and w.nodename = #{statusName}</if>
+       <if test="dsdCode!=null and !dsdCode.isEmpty()">and d.dsdcode like CONCAT('%',#{dsdCode},'%')</if>
+       order by dsdCode desc
+   </select>
+
+    <!--
+    a_bas_proinfo statusid: 487-结项；485-暂停2182-取消；2469-终止 and x.statusid in ('487', '485')
+    -->
+</mapper>

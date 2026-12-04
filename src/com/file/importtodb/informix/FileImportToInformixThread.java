@@ -1,0 +1,436 @@
+package com.file.importtodb.informix;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.LineNumberReader;
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Time;
+import java.sql.Timestamp;
+import java.sql.Types;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.log4j.Logger;
+
+import com.core.mask.TableTaskManager;
+import com.core.utils.ConnectionBroker;
+import com.core.utils.StringUtils;
+import com.core.utils.TypeChange;
+import com.file.importtodb.FileImportToDbThread;
+import com.zhhr.entity.SourceTargetDef;
+import com.zhhr.entity.TableTask;
+import com.zhhr.entity.Task;
+import com.zhhr.util.ParamUtil;
+import com.zhhr.util.TaskStatusContants;
+import com.zhhr.vo.FileImportBean;
+/**
+ * executeTherad  file import informix database
+ * @author zhangxiaoshan
+ *
+ */
+public class FileImportToInformixThread extends FileImportToDbThread implements Runnable{
+	
+	Logger logger= Logger.getLogger(FileImportToInformixThread.class);
+	
+	private String fileSeparator;//分隔符
+	private String fileHeader;//有无头文件
+	private String strFileCharacter;//字符集
+	private String tableName;//表名
+	private SourceTargetDef targetDef;//目标实体
+	private File tableFile;//文件
+	private FileImportBean fileImportBean;
+	private String fileSuffix;//文件后缀
+	private Task task;
+	private TableTask table;
+	
+	public FileImportToInformixThread(String fileSeparator, String strFileCharacter,String tableName,
+			SourceTargetDef targetDef, String fileHeader,FileImportBean fileImportBean,File tableFile,String fileSuffix) {
+		this.fileSeparator = fileSeparator;
+		this.fileHeader = fileHeader;
+		this.strFileCharacter = strFileCharacter;
+		this.tableName = tableName.toLowerCase();
+		this.targetDef = targetDef;
+		this.tableFile = tableFile;
+		this.fileImportBean = fileImportBean;
+		this.fileSuffix=fileSuffix;
+	}
+	
+	public FileImportToInformixThread(String fileSeparator, String strFileCharacter,String tableName,
+			SourceTargetDef targetDef, String fileHeader,Task task,File tableFile,String fileSuffix,TableTask table) {
+		this.fileSeparator = fileSeparator;
+		this.fileHeader = fileHeader;
+		this.strFileCharacter = strFileCharacter;
+		this.tableName = tableName.toLowerCase();
+		this.targetDef = targetDef;
+		this.tableFile = tableFile;
+		this.task = task;
+		this.fileSuffix=fileSuffix;
+		this.table = table;
+	}
+
+	public Connection getDbConnection(String sourceTargetId) {
+		ConnectionBroker cb = new ConnectionBroker();
+		Connection conn = null;
+		try {
+			conn = cb.makeInformixConnection(sourceTargetId);
+		} catch (Exception e) {
+			logger.info("与 INFORMIX 数据库连接异常");
+			e.printStackTrace();
+		}
+		return conn;
+	}
+	
+	@Override
+	public void run() {
+		
+		//1.获取连接,定义变量,提取本次执行的前提条件
+		Connection targetConn = getDbConnection(targetDef.getSourceTargetId());
+		PreparedStatement target_pst = null;
+		InputStreamReader is =null;
+		FileInputStream fi=null;
+	    LineNumberReader bufReader =null;
+	    String column="";
+		String dataType="";
+		String data="";
+		Map<String,String> colsMap = null;
+		table.setStartDate(null);
+		//2.获取目标表的所有列名及类型
+		try {
+			colsMap = super.getColsNewMap(targetConn,this.task.getAttribute4(),"INFORMIX",tableName);
+		} catch (SQLException e) {
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage("获取目标列名错误! "+e.getMessage());
+			TableTaskManager.updateTableTaskByTableTask(table);
+			logger.error("获取目标列名错误! "+e.getMessage());
+			e.printStackTrace();
+			return;
+		}
+		
+		if(null==colsMap || colsMap.size()==0){
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage("目标表"+tableName+"不存在");
+			TableTaskManager.updateTableTaskByTableTask(table);
+			logger.error(tableName+"目标表不存在!");
+			return;
+		}
+		
+		//获取文件的所有列名
+		List<String> cols=super.getColStr(tableFile,fileHeader,fileSeparator,strFileCharacter,fileSuffix);
+		
+		if(cols.size()!=colsMap.size()){
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage("表"+tableName+"的列数量和头文件的列数量不一致");
+			TableTaskManager.updateTableTaskByTableTask(table);
+			logger.error("表"+tableName+"的列数量和头文件的列数量不一致");
+			return;
+		}
+		//针对无头文件无列名处理
+		List<String> no_header_column_cols = null;
+		String pretreatSql = null;
+		List<String> cols_1 = null;//去除自增列的列
+		try {
+			no_header_column_cols=super.getTargetColStr(targetConn,this.task.getAttribute4(),"INFORMIX",tableName);
+		} catch (SQLException e) {
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage("获取目标表"+tableName+"列名错误");
+			TableTaskManager.updateTableTaskByTableTask(table);
+			logger.error(tableName+"获取目标表列名错误!"+e.getMessage());
+			return;
+		}
+		
+		//获取预处理sql
+		String pre_sql="insert into " + this.task.getAttribute4() + "." + tableName +" ";
+		StringBuffer target_insert_coulumn = new StringBuffer();
+		StringBuffer target_insert_value= new StringBuffer();
+		if("T".equalsIgnoreCase(fileHeader)){//T无头文件无列名
+			for (Iterator it = no_header_column_cols.iterator(); it.hasNext();) {
+				String columnName = (String) it.next();
+				target_insert_coulumn.append(columnName+ ",");
+				target_insert_value.append("?,");
+			}
+		}else{
+			for (Iterator it = cols.iterator(); it.hasNext();) {
+				String columnName = (String) it.next();
+				target_insert_coulumn.append(columnName+ ",");
+				target_insert_value.append("?,");
+			}
+		}
+		pre_sql += "("+target_insert_coulumn.toString()+")";
+		pre_sql += " values("+target_insert_value.toString()+")";
+		pre_sql = pre_sql.replace(",)", ")");
+		pretreatSql = pre_sql;
+		logger.info("文件到库的预处理sql :"+pretreatSql);
+		
+		try {
+			target_pst= targetConn.prepareStatement(pretreatSql);
+			//targetConn.setAutoCommit(false);
+		} catch (SQLException e2) {
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage(tableName+"预处理sql出现错误"+e2.getMessage());
+			TableTaskManager.updateTableTaskByTableTask(table);
+			logger.error(tableName+"预处理sql出现错误"+e2.getMessage());
+			return;
+		}
+		
+		long submit_num = Long.parseLong(ParamUtil.getParamValue("DB2_DEFAULT_SUBMIT_NUM")); // 批量提交数
+		long submit_batch = 1; // 提交批次
+		long commitCount = 0;//用于判断的数量
+		long totalCount = 0;//记录总数量
+		try {
+			fi = new FileInputStream(tableFile);
+			is = new InputStreamReader(fi,strFileCharacter);
+			bufReader = new LineNumberReader(is);
+			String tempString = null;
+			boolean flag = true;
+			while((tempString = bufReader.readLine()) != null){
+				if(flag){
+					if("N".equalsIgnoreCase(fileHeader)){//N无头文件有列名
+						flag =false;
+						continue;
+					}
+				}
+				++totalCount;
+				++commitCount;
+				String[] fields = tempString.split(fileSeparator,-1);
+				
+				
+				if(fields.length!=colsMap.size()){
+					logger.error(tableName+"文件内容长度:"+fields.length+"数据库列长:"+colsMap.size()+"文件内容为:"+tempString);
+					continue;
+				}
+				
+				int colSetNum = 0;
+				for (int i = 0; i <fields.length ; i++) {//遍历每列
+					column=cols.get(i);//当前列名
+					colSetNum++;
+					if("T".equalsIgnoreCase(fileHeader)){//无头文件无列名
+						dataType=colsMap.get(no_header_column_cols.get(i));//数据类型
+					}else{
+						dataType=colsMap.get(column);//数据类型
+					}
+					if(null == dataType){
+						logger.error(tableName+"文件列信息与数据库列信息不匹配!");
+						return;
+					}
+					if(fields.length != colsMap.size()){
+						logger.error(tableName+"文件内容与数据库列信息不匹配!");
+						return;
+					}
+					dataType = dataType.toUpperCase();
+					data=fields[i];
+					
+					 if(null!=data && !"".equals(data)){
+						 data = StringUtils.subFristAndEndChar(data, "\"");
+						  if("VARCHAR2".equals(dataType)||"CHAR".equals(dataType)||"NCHAR".equals(dataType)||
+								  "NVARCHAR2".equals(dataType)||"CHARACTER".equals(dataType)
+								  || "VARGRAPHIC".equals(dataType) || "VARCHAR".equals(dataType)
+								  || "LONG VARCHAR".equals(dataType) || "XML".equals(dataType)
+								  || "GRAPHIC".equals(dataType) || "LONG VARGRAPHIC".equals(dataType) 
+								  || "LVARCHAR".equalsIgnoreCase(dataType) ||"NVARCHAR".equalsIgnoreCase(dataType)){
+							  String strValue = TypeChange.tranStr(data);
+							  target_pst.setString(colSetNum, strValue);
+						  }else if("INT".equals(dataType)||"INTEGER".equals(dataType)||"SMALLINT".equals(dataType)
+								   || "FLOAT".equals(dataType) || "DECFLOAT".equals(dataType) || "REAL".equals(dataType)
+								   ||dataType.contains("INT")){
+							   BigDecimal lValue = TypeChange.stringToBigDecimal(data);
+							   target_pst.setBigDecimal(colSetNum,lValue);
+						  }else if("DOUBLE".equals(dataType)){
+							   BigDecimal lValue = TypeChange.stringToBigDecimal(data);
+							   target_pst.setBigDecimal(colSetNum,lValue);
+						  }else if("BIGDECIMAL".equals(dataType) || "DECIMAL".equals(dataType) || "NUMBER".equals(dataType)){
+							   BigDecimal lValue = TypeChange.stringToBigDecimal(data);
+							   target_pst.setBigDecimal(colSetNum,lValue);
+						  }else if("LONG".equals(dataType)||"BIGINT".equals(dataType)){
+							   Long lValue = Long.valueOf(data);
+ 							   target_pst.setLong(colSetNum, lValue);
+						  }else if("TIME".equals(dataType)){
+							  SimpleDateFormat sdf = new SimpleDateFormat("hh:mm:ss"); 
+							  Time btime=new Time(sdf.parse(data).getTime());   
+							  target_pst.setTime(colSetNum, btime);
+						  }else if("DATE".equals(dataType)){
+						  	 if(data.length()>=10){
+						  		  SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");                
+								  Date date = sdf.parse(data);     
+								  java.sql.Date sqlDate = new java.sql.Date(date.getTime());
+								  target_pst.setDate(colSetNum,sqlDate);
+						  	 }else{
+						  		  target_pst.setDate(colSetNum,null);
+						  	 }
+						  }else if("CLOB".equals(dataType) || "DBCLOB".equals(dataType)){
+							  target_pst.setString(colSetNum, TypeChange.tranStr(data));
+						  }else if("BLOB".equals(dataType)){
+							  ByteArrayInputStream bais1= new ByteArrayInputStream(TypeChange.tranStr(data).getBytes(this.targetDef.getFileCharset()));
+						  	  target_pst.setBinaryStream(colSetNum,bais1,TypeChange.tranStr(data).getBytes(this.targetDef.getFileCharset()).length);
+						  }else if(dataType != null &&dataType.indexOf("TIMESTAMP")>=0){
+							  Timestamp tValue = TypeChange.stringToTimestamp(data);
+							  target_pst.setObject(colSetNum, tValue);
+						  }else if("LONG RAW".equals(dataType)){
+						  	  ByteArrayInputStream bais1 = new ByteArrayInputStream(TypeChange.tranStr(data).getBytes());
+						  	  target_pst.setBinaryStream(colSetNum,bais1,TypeChange.tranStr(data).getBytes().length);
+						  }else if("CHAR FOR BIT DATA".equals(dataType) || "VARCHAR FOR BIT DATA".equals(dataType) || "LONG VARCHAR FOR BIT DATA".equals(dataType)){
+						  	  target_pst.setBytes(colSetNum, TypeChange.tranStr(data).getBytes());
+						  }else if(dataType.indexOf("INTERVAL")>=0){
+							  String strValue = TypeChange.tranStr(data);
+							  target_pst.setString(colSetNum, strValue);
+						  }else{
+							 logger.info("此字段类型["+dataType+"]暂不支持");
+							 continue;
+						  }
+					  }else{
+						  if("BIGDECIMAL".equals(dataType) || "DECIMAL".equals(dataType)||"NUMBER".equals(dataType)){
+						  	  target_pst.setNull(colSetNum, Types.DECIMAL);
+						  }else if("INTEGER".equals(dataType)||"INT".equals(dataType)||"LONG".equals(dataType)||"BIGINT".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.INTEGER);
+						  }else if("NUMERIC".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.NUMERIC);
+						  }else if("VARCHAR2".equals(dataType)||
+								  "NVARCHAR2".equals(dataType)||
+								  "VARGRAPHIC".equals(dataType) || "VARCHAR".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.VARCHAR);
+						  }else if("GRAPHIC".equals(dataType)||"CHARACTER".equals(dataType)||"CHAR".equals(dataType)||"NCHAR".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.CHAR);
+						  }else if("N/A".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.BIT);
+						  }else if("BLOB".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.BLOB);
+						  }else if("BIGINT".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.BIGINT);
+						  }else if("FLOAT".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.FLOAT);
+						  }else if("DOUBLE".equals(dataType)){
+						  	  target_pst.setNull(colSetNum, Types.DOUBLE);
+						  }else if("LONG VARCHAR".equals(dataType)|| "LONG VARGRAPHIC".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.LONGVARCHAR);
+						  }else if("CLOB".equals(dataType)|| "DBCLOB".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.CLOB);
+						  }else if("DATE".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.DATE);
+						  }else if("JAVA_OBJECT".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.JAVA_OBJECT);
+						  }else if("OTHER".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.OTHER);
+						  }else if("REAL".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.REAL);
+						  }else if("SMALLINT".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.SMALLINT);
+						  }else if("TIME".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.TIME);
+						  }else if("TIMESTAMP".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.TIMESTAMP);
+						  }else if("SMALLINT".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.SMALLINT);
+						  }else if("VARCHAR FOR BIT DATA".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.VARBINARY);
+						  }else if("LONG VARCHAR FOR BIT DATA".equals(dataType)){
+							  target_pst.setNull(colSetNum, Types.LONGVARBINARY);
+						  }else if("CHAR FOR BIT DATA".equals(dataType)){
+							  target_pst.setNull(colSetNum,Types.BINARY);
+						  }else{
+							  target_pst.setNull(colSetNum,Types.VARCHAR);
+						  }
+						
+					  }
+				  }
+				
+					try{
+						target_pst.addBatch();	
+					}catch(SQLException e){
+						throw new RuntimeException("添加数据异常:"+e.getMessage());
+					}
+						
+					try {
+						if (commitCount == (submit_num * submit_batch)) {
+							submit_batch++;
+							target_pst.executeBatch();
+							//targetConn.commit();
+							logger.info(tableName+"提交"+submit_num+"成功!");
+						}
+					} catch (SQLException e) {
+						totalCount=totalCount-submit_num;
+						e.getNextException().printStackTrace();
+						table.setEndDate(new Date());
+						table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+						table.setRetmessage(tableName+"提交异常:"+e.getMessage());
+						TableTaskManager.updateTableTaskByTableTask(table);
+						logger.error(tableName+"提交异常:"+e.getMessage());
+						return;
+					}
+				}
+			
+				//将剩余数量提交
+			 	try {
+					target_pst.executeBatch();
+					//targetConn.commit();
+					logger.info(tableName+"提交"+(commitCount%submit_num)+"成功!");
+				} catch (SQLException e) {
+					totalCount = totalCount-(commitCount%submit_num);
+					e.printStackTrace();
+					table.setEndDate(new Date());
+					table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+					table.setRetmessage(tableName+"提交异常:"+e.getMessage());
+					TableTaskManager.updateTableTaskByTableTask(table);
+					logger.error(tableName+"异常:"+e.getMessage());
+					
+					return;
+				}
+				
+				super.writeSuccessFlag(tableFile);
+				table.setEndDate(new Date());
+				table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_SUCCEED);
+				TableTaskManager.updateTableTaskByTableTask(table);
+		}catch (SQLException e) {
+			e.printStackTrace();
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage(tableName+"线程异常:"+e.getMessage());
+			TableTaskManager.updateTableTaskByTableTask(table);
+			return;
+		}catch (Exception e) {
+			logger.error(tableName+"线程异常:"+e.getMessage());
+			e.printStackTrace();
+			table.setEndDate(new Date());
+			table.setStatus(TaskStatusContants.TABLE_TASK_STATUS_FAILURE);
+			table.setRetmessage(tableName+"线程异常:"+e.getMessage());
+			TableTaskManager.updateTableTaskByTableTask(table);
+			return;
+		}finally{
+			TableTaskManager.updateTableTargetCount(table.getTableId(),totalCount);
+			try {
+				if(null != targetConn && !targetConn.isClosed()){
+					//targetConn.setAutoCommit(true);
+					targetConn.close();
+				}
+				if(null != target_pst){
+					target_pst.close();
+				}
+				if(null!=is){
+					is.close();
+				}
+				if(null!=fi){
+					fi.close();
+				}
+				if(null != bufReader){
+					bufReader.close();
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+}

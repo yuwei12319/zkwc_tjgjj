@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DesensReportsMapper">
+  
+  <!-- 表任务脱敏占比 -->
+  <select id="getDesensTableProp" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	select tmp.code,tmp.name,tmp.value from (
+  	SELECT 
+		t4.CODE as code,
+		t4.name AS name,
+		ifnull(SUM(t5.cnt),0) AS value 
+	FROM(	
+		SELECT 
+			t3.* 
+		FROM hd_dictionary t3
+		WHERE 
+			t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')	
+	) t4
+	LEFT JOIN (
+		SELECT 
+			t2.TASK_TYPE,
+			COUNT(t1.TASK_ID) AS cnt
+		FROM 
+			hd_table_task t1 
+		LEFT JOIN hd_task t2 ON t1.TASK_ID = t2.id
+		WHERE  t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		GROUP BY t1.TASK_ID
+	) t5 ON t4.CODE = t5.TASK_TYPE
+	GROUP BY t5.TASK_TYPE,t4.CODE,t4.name
+	) tmp where tmp.value>0
+	]]>
+  </select>
+  
+  <!-- 表详细脱敏统计 -->
+  <select id="getSuccessAndFailureDesensTable" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT * FROM (
+  	SELECT t1.CODE,t1.name AS name,ifnull(tt1.cnt,0)  AS successCnt,ifnull(tt2.cnt,0) AS errorCnt FROM hd_dictionary t1
+LEFT JOIN (
+	SELECT COUNT(1) cnt,TASK_TYPE  FROM (
+	SELECT t1.task_id,t2.task_type FROM hd_table_task t1
+	LEFT JOIN hd_task t2 ON t1.task_id=t2.id
+	 WHERE   t1.STATUS = 4
+			AND t1.CREATION_DATE >=
+			    DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+			AND t1.CREATION_DATE <=
+			     DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	 ) t3 GROUP BY t3.task_type
+) tt1 ON t1.code=tt1.TASK_TYPE
+
+LEFT JOIN (
+	SELECT COUNT(1) cnt,TASK_TYPE FROM (
+	SELECT t1.task_id,t2.task_type FROM hd_table_task t1
+	LEFT JOIN hd_task t2 ON t1.task_id=t2.id
+	 WHERE   t1.STATUS = 5
+			AND t1.CREATION_DATE >=
+			    DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+			AND t1.CREATION_DATE <=
+			     DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	 ) t3 GROUP BY t3.task_type
+) tt2 ON t1.code=tt2.TASK_TYPE
+
+WHERE t1.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+  	) tmp where (tmp.successCnt+tmp.errorCnt)>0
+	]]>
+  </select>
+  
+  <!-- 表任务执行详细情况 -->
+  <select id="getTableTaskDetailByUserId" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT 
+  		t5.ID,
+		t5.TASK_NAME,
+		(CASE t5.TASK_TYPE
+		WHEN 'DB_TO_DB' THEN '库到库'
+		WHEN 'DB_TO_FILE' THEN '库到文件' 
+		WHEN 'FILE_TO_DB' THEN '文件到库'
+		WHEN 'FILE_TO_FILE' THEN '文件到文件'
+		WHEN 'LOCALDB' THEN '本地库'
+		WHEN 'HDFS_TO_HDFS' THEN 'HDFS到HDFS'
+		END) AS TASK_TYPE,
+		t5.TABLE_OWNER,
+		t5.TABLE_NAME,
+		t5.START_DATE,
+		t5.END_DATE,
+		t5.STATUS,
+		t5.CONSUMING,
+		t5._parentId
+  	FROM (
+	  	SELECT * FROM (
+			SELECT 
+				t2.ID AS ID,
+				t2.TASK_NAME,
+				t2.TASK_TYPE,
+				NULL AS TABLE_OWNER,
+				NULL AS TABLE_NAME,
+				NULL AS START_DATE,
+				NULL AS END_DATE,
+				NULL AS STATUS,
+				NULL AS CONSUMING,		
+				NULL AS _parentId
+			FROM hd_task t2
+			WHERE 
+				 t2.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				AND t2.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		) t3 
+		UNION ALL
+		SELECT 
+			t1.TABLE_ID AS ID,
+			t.TASK_NAME,
+			t.TASK_TYPE,
+			t1.TABLE_OWNER,
+			t1.TABLE_NAME,
+			t1.START_DATE,
+			t1.END_DATE,
+			(CASE t1.STATUS
+			WHEN 2 THEN '预处理完成'
+			WHEN 3 THEN '执行中'
+			WHEN 4 THEN '成功'
+			WHEN 5 THEN '失败'
+			WHEN 6 THEN '暂停'
+			WHEN 7 THEN '停止'
+			WHEN 8 THEN '等待'
+			END) AS STATUS,
+			(TIMESTAMPDIFF(SECOND,DATE_FORMAT(t1.START_DATE,'%Y-%m-%d %H:%i:%s'),DATE_FORMAT(t1.END_DATE,'%Y-%m-%d %H:%i:%s'))) AS CONSUMING,
+			t.ID AS _parentId
+		FROM hd_task t
+		LEFT JOIN hd_table_task t1 ON t.ID = t1.TASK_ID
+		WHERE 
+			 t.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+			AND t.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	) t5
+	ORDER BY t5.TASK_NAME,t5._parentId
+	]]>
+  </select>
+  
+</mapper>

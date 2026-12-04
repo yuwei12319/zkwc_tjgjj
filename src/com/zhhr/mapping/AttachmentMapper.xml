@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.AttachmentMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Attachment">
+    <id column="SNO" jdbcType="INTEGER" property="sno" />
+    <result column="ID" jdbcType="INTEGER" property="id" />
+    <result column="SAVEFILE" jdbcType="VARCHAR" property="savefile" />
+    <result column="FILENAME" jdbcType="VARCHAR" property="filename" />
+    <result column="FILESIZE" jdbcType="INTEGER" property="filesize" />
+    <result column="EXTENDNAME" jdbcType="VARCHAR" property="extendname" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SNO, ID, SAVEFILE, FILENAME, FILESIZE, EXTENDNAME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from im_attachment
+    where SNO = #{sno,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_attachment
+    where SNO = #{sno,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.Attachment">
+    insert into im_attachment (SNO, ID, SAVEFILE, 
+      FILENAME, FILESIZE, EXTENDNAME
+      )
+    values (#{sno,jdbcType=INTEGER}, #{id,jdbcType=INTEGER}, #{savefile,jdbcType=VARCHAR}, 
+      #{filename,jdbcType=VARCHAR}, #{filesize,jdbcType=INTEGER}, #{extendname,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.Attachment">
+    insert into im_attachment
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sno != null">
+        SNO,
+      </if>
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="savefile != null">
+        SAVEFILE,
+      </if>
+      <if test="filename != null">
+        FILENAME,
+      </if>
+      <if test="filesize != null">
+        FILESIZE,
+      </if>
+      <if test="extendname != null">
+        EXTENDNAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sno != null">
+        #{sno,jdbcType=INTEGER},
+      </if>
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="savefile != null">
+        #{savefile,jdbcType=VARCHAR},
+      </if>
+      <if test="filename != null">
+        #{filename,jdbcType=VARCHAR},
+      </if>
+      <if test="filesize != null">
+        #{filesize,jdbcType=INTEGER},
+      </if>
+      <if test="extendname != null">
+        #{extendname,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Attachment">
+    update im_attachment
+    <set>
+      <if test="id != null">
+        ID = #{id,jdbcType=INTEGER},
+      </if>
+      <if test="savefile != null">
+        SAVEFILE = #{savefile,jdbcType=VARCHAR},
+      </if>
+      <if test="filename != null">
+        FILENAME = #{filename,jdbcType=VARCHAR},
+      </if>
+      <if test="filesize != null">
+        FILESIZE = #{filesize,jdbcType=INTEGER},
+      </if>
+      <if test="extendname != null">
+        EXTENDNAME = #{extendname,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where SNO = #{sno,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Attachment">
+    update im_attachment
+    set ID = #{id,jdbcType=INTEGER},
+      SAVEFILE = #{savefile,jdbcType=VARCHAR},
+      FILENAME = #{filename,jdbcType=VARCHAR},
+      FILESIZE = #{filesize,jdbcType=INTEGER},
+      EXTENDNAME = #{extendname,jdbcType=VARCHAR}
+    where SNO = #{sno,jdbcType=INTEGER}
+  </update>
+  
+  <select id="selectByNotifyId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from im_attachment
+    where ID = #{id,jdbcType=INTEGER} limit 1
+  </select>
+  
+</mapper>

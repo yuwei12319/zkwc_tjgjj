@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushDependencylistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushDependencylistTmp">
+        <result column="FROM_INSTANCE_ID" jdbcType="VARCHAR" property="fromInstanceId"/>
+        <result column="FROM_SYSTEM_CODE" jdbcType="VARCHAR" property="fromSystemCode"/>
+        <result column="FROM_SYSTEM_NAME" jdbcType="VARCHAR" property="fromSystemName"/>
+        <result column="TO_INSTANCE_ID" jdbcType="VARCHAR" property="toInstanceId"/>
+        <result column="TO_SYSTEM_CODE" jdbcType="VARCHAR" property="toSystemCode"/>
+        <result column="TO_SYSTEM_NAME" jdbcType="VARCHAR" property="toSystemName"/>
+        <result column="RELATIONSHIP_TYPE" jdbcType="VARCHAR" property="relationshipType"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushDependencylistTmp">
+        insert into t_push_dependencylist_tmp (FROM_INSTANCE_ID, FROM_SYSTEM_CODE, FROM_SYSTEM_NAME,
+                                               TO_INSTANCE_ID, TO_SYSTEM_CODE, TO_SYSTEM_NAME,
+                                               RELATIONSHIP_TYPE, VERSION_ID, SYSTEM_ID)
+        values (#{fromInstanceId,jdbcType=VARCHAR}, #{fromSystemCode,jdbcType=VARCHAR},
+                #{fromSystemName,jdbcType=VARCHAR},
+                #{toInstanceId,jdbcType=VARCHAR}, #{toSystemCode,jdbcType=VARCHAR}, #{toSystemName,jdbcType=VARCHAR},
+                #{relationshipType,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR}, #{systemId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushDependencylistTmp">
+        insert into t_push_dependencylist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fromInstanceId != null">
+                FROM_INSTANCE_ID,
+            </if>
+            <if test="fromSystemCode != null">
+                FROM_SYSTEM_CODE,
+            </if>
+            <if test="fromSystemName != null">
+                FROM_SYSTEM_NAME,
+            </if>
+            <if test="toInstanceId != null">
+                TO_INSTANCE_ID,
+            </if>
+            <if test="toSystemCode != null">
+                TO_SYSTEM_CODE,
+            </if>
+            <if test="toSystemName != null">
+                TO_SYSTEM_NAME,
+            </if>
+            <if test="relationshipType != null">
+                RELATIONSHIP_TYPE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fromInstanceId != null">
+                #{fromInstanceId,jdbcType=VARCHAR},
+            </if>
+            <if test="fromSystemCode != null">
+                #{fromSystemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="fromSystemName != null">
+                #{fromSystemName,jdbcType=VARCHAR},
+            </if>
+            <if test="toInstanceId != null">
+                #{toInstanceId,jdbcType=VARCHAR},
+            </if>
+            <if test="toSystemCode != null">
+                #{toSystemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="toSystemName != null">
+                #{toSystemName,jdbcType=VARCHAR},
+            </if>
+            <if test="relationshipType != null">
+                #{relationshipType,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_dependencylist_tmp (FROM_INSTANCE_ID, FROM_SYSTEM_CODE, FROM_SYSTEM_NAME,
+        TO_INSTANCE_ID, TO_SYSTEM_CODE, TO_SYSTEM_NAME,
+        RELATIONSHIP_TYPE, VERSION_ID, SYSTEM_ID
+        )
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.fromInstanceId,jdbcType=VARCHAR},
+            #{item.fromSystemCode,jdbcType=VARCHAR},
+            #{item.fromSystemName,jdbcType=VARCHAR},
+            #{item.toInstanceId,jdbcType=VARCHAR},
+            #{item.toSystemCode,jdbcType=VARCHAR},
+            #{item.toSystemName,jdbcType=VARCHAR},
+            #{item.relationshipType,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_dependencylist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

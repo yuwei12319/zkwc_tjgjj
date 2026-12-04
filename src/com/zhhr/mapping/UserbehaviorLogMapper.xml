@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.UserbehaviorLogMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.UserbehaviorLog">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="IP_ADDR" jdbcType="VARCHAR" property="ipAddr" />
+    <result column="LOGIN_USER" jdbcType="VARCHAR" property="loginUser" />
+    <result column="SESSION_ID" jdbcType="VARCHAR" property="sessionId" />
+    <result column="UBCONFIG_ID" jdbcType="VARCHAR" property="ubconfigId" />
+    <result column="OPERATION_DETAIL" jdbcType="VARCHAR" property="operationDetail" />
+    <result column="URL_PARAMETERS" jdbcType="VARCHAR" property="urlParameters" />
+    <result column="OPERATION_TIME" jdbcType="TIMESTAMP" property="operationTime" />
+    <result column="OPERATION_RESULT" jdbcType="VARCHAR" property="operationResult" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" /> 
+    <result column="PAGE_NAME" jdbcType="VARCHAR" property="pageName" />
+    <result column="PAGE_PARENTNAME" jdbcType="VARCHAR" property="pageParentname" />
+    <result column="OPERATION" jdbcType="VARCHAR" property="operation" />
+  </resultMap>
+  <insert id="insert" parameterType="com.zhhr.entity.UserbehaviorLog">
+    insert into hd_userbehavior_log (ID, IP_ADDR,LOGIN_USER, SESSION_ID, 
+      UBCONFIG_ID, OPERATION_DETAIL,URL_PARAMETERS, OPERATION_TIME, 
+      OPERATION_RESULT, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATE_DATE, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5)
+    values (#{id,jdbcType=VARCHAR},#{ipAddr,jdbcType=VARCHAR}, #{loginUser,jdbcType=VARCHAR}, #{sessionId,jdbcType=VARCHAR}, 
+      #{ubconfigId,jdbcType=VARCHAR},  #{operationDetail,jdbcType=VARCHAR},#{urlParameters,jdbcType=VARCHAR}, #{operationTime,jdbcType=VARCHAR}, 
+      #{operationResult,jdbcType=VARCHAR}, #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR})
+  </insert>
+  <select id="selectByPage" resultMap="BaseResultMap">
+      select 
+      log.LOGIN_USER,log.IP_ADDR,log.OPERATION_TIME,con.PAGE_PARENTNAME,con.PAGE_NAME,con.OPERATION,log.OPERATION_RESULT,log.ATTRIBUTE1,log.ATTRIBUTE2
+      from hd_userbehavior_log  as log left join hd_userbehavior_config as con
+      on log.UBCONFIG_ID=con.PAGE_URL
+      <where>
+	log.LOGIN_USER =#{loginUser,jdbcType=VARCHAR} AND log.OPERATION_TIME &gt; #{startOperationTime,jdbcType=VARCHAR}  AND  log.OPERATION_TIME &lt; #{endOperationTime,jdbcType=VARCHAR}
+	  <if test="pageParentname !=null and !pageParentname.isEmpty() ">
+                AND con.PAGE_PARENTNAME =#{pageParentname,jdbcType=VARCHAR} 
+      </if>  
+         <if test="pageName !=null and !pageName.isEmpty() ">
+                AND con.PAGE_NAME =#{pageName,jdbcType=VARCHAR} 
+      </if>  
+         <if test="operation !=null and !operation.isEmpty() ">
+                AND con.OPERATION =#{operation,jdbcType=VARCHAR} 
+      </if>  
+    	<if test="ipAddr !=null and !ipAddr.isEmpty() ">
+                AND log.IP_ADDR =#{ipAddr,jdbcType=VARCHAR} 
+      </if> 
+      AND  con.PAGE_PARENTNAME  is not null
+      </where>
+      ORDER BY log.OPERATION_TIME DESC
+  </select>
+</mapper>

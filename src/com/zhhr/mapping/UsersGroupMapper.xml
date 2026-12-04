@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.UsersGroupMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.UsersGroup">
+    <id column="USER_GROUP_ID" jdbcType="VARCHAR" property="userGroupId" />
+    <result column="USER_GROUP_NAME" jdbcType="VARCHAR" property="userGroupName" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="AUTHORIZE_STATUS" jdbcType="INTEGER" property="authorizeStatus" />
+    <result column="AUTHORIZE_DATE" jdbcType="TIMESTAMP" property="authorizeDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="DESCRIPTION1" jdbcType="VARCHAR" property="description1" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    USER_GROUP_ID, USER_GROUP_NAME, STATUS, AUTHORIZE_STATUS, AUTHORIZE_DATE, CREATED_BY, 
+    CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE1, ATTRIBUTE2, 
+    ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, 
+    ATTRIBUTE10, DESCRIPTION1
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_user_group
+    where USER_GROUP_ID = #{userGroupId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_user_group
+    where USER_GROUP_ID = #{userGroupId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.UsersGroup">
+    insert into hd_user_group (USER_GROUP_ID, USER_GROUP_NAME, STATUS, 
+      AUTHORIZE_STATUS, AUTHORIZE_DATE, CREATED_BY, 
+      CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, 
+      DESCRIPTION, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8, 
+      ATTRIBUTE9, ATTRIBUTE10, DESCRIPTION1
+      )
+    values (#{userGroupId,jdbcType=VARCHAR}, #{userGroupName,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{authorizeStatus,jdbcType=INTEGER}, #{authorizeDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, 
+      #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, 
+      #{description,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, #{description1,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.UsersGroup">
+    insert into hd_user_group
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userGroupId != null">
+        USER_GROUP_ID,
+      </if>
+      <if test="userGroupName != null">
+        USER_GROUP_NAME,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="authorizeStatus != null">
+        AUTHORIZE_STATUS,
+      </if>
+      <if test="authorizeDate != null">
+        AUTHORIZE_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="description1 != null">
+        DESCRIPTION1,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userGroupId != null">
+        #{userGroupId,jdbcType=VARCHAR},
+      </if>
+      <if test="userGroupName != null">
+        #{userGroupName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="authorizeStatus != null">
+        #{authorizeStatus,jdbcType=INTEGER},
+      </if>
+      <if test="authorizeDate != null">
+        #{authorizeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="description1 != null">
+        #{description1,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.UsersGroup">
+    update hd_user_group
+    <set>
+      <if test="userGroupName != null">
+        USER_GROUP_NAME = #{userGroupName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="authorizeStatus != null">
+        AUTHORIZE_STATUS = #{authorizeStatus,jdbcType=INTEGER},
+      </if>
+      <if test="authorizeDate != null">
+        AUTHORIZE_DATE = #{authorizeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="description1 != null">
+        DESCRIPTION1 = #{description1,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where USER_GROUP_ID = #{userGroupId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.UsersGroup">
+    update hd_user_group
+    set USER_GROUP_NAME = #{userGroupName,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=INTEGER},
+      AUTHORIZE_STATUS = #{authorizeStatus,jdbcType=INTEGER},
+      AUTHORIZE_DATE = #{authorizeDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      DESCRIPTION1 = #{description1,jdbcType=VARCHAR}
+    where USER_GROUP_ID = #{userGroupId,jdbcType=VARCHAR}
+  </update>
+
+  <select id="queryAllUserGroup" resultMap="BaseResultMap">
+  	select 
+  	 <include refid="Base_Column_List" />
+  	 from hd_user_group order by CREATION_DATE DESC
+  
+  </select>
+  <!-- according to ids[] batchDelete -->
+  <delete id="batchDelete" parameterType="java.lang.String">
+  	delete from hd_user_group where USER_GROUP_ID in
+  	<foreach collection="array" item="userGroupId" open="(" separator="," close=")">
+  		#{userGroupId,jdbcType=VARCHAR}
+  	</foreach>
+  </delete>
+  
+  <!-- like query -->
+  <select id="queryByLike" resultMap="BaseResultMap">
+  	select * from hd_user_group 
+  		<where>
+  	  <if test="keyword !=null and !keyword.isEmpty() ">
+  	  	(USER_GROUP_NAME like CONCAT('%',#{keyword},'%') 
+  	  	<!-- 	or AUTHORIZE_DATE like CONCAT('%',#{keyword},'%')-->
+  	  	 ) 
+  	  	<!-- 
+  	  	AUTHORIZE_DATE
+  	  	or STATUS like CONCAT('%',#{keyword},'%')
+  	  	or DESCRIPTION like CONCAT('%',#{keyword},'%')
+  	    or LAST_UPDATED_BY like CONCAT('%',#{keyword},'%')
+  	    or CREATED_BY like CONCAT('%',#{keyword},'%'))
+  	     -->
+  	  </if>
+  	
+  	</where>
+  order by CREATION_DATE DESC
+  </select>
+  <select id="queryByLikeOne" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+  	select * from hd_user_group where AUTHORIZE_STATUS =#{status,jdbcType=INTEGER} order by CREATION_DATE DESC
+  </select>
+  <select id="queryGroupNameByGroupId" parameterType="java.lang.String" resultType="java.lang.String">
+  	select DESCRIPTION from hd_user_group where USER_GROUP_ID = #{userGroupId,jdbcType=VARCHAR}
+  </select>
+  <update id="updateDes1cByGroupId" parameterType="java.lang.String">
+  		update hd_user_group set description1 = #{description1,jdbcType=VARCHAR} where user_group_id=#{userGroupId}
+  </update>
+  
+  
+  
+  
+  
+  <select id="getUserGroupByUsersId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	select * from hd_user_group where USER_GROUP_ID =(select USER_GROUP_ID from hd_user_group_relational where user_id = #{userId ,jdbcType=VARCHAR})
+  </select>
+    <select id="selectByUserGroupName" parameterType="java.lang.String" resultType="java.lang.String">
+  	select USER_GROUP_ID from hd_user_group where USER_GROUP_NAME = #{name,jdbcType=VARCHAR}
+  </select>
+</mapper>

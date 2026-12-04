@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ABasShiInfoMapper">
+	<resultMap id="BaseResultMap" type="com.zhhr.entity.ABasShiInfo">
+		<id column="ID" jdbcType="INTEGER" property="id" />
+		<result column="SHICODE" jdbcType="VARCHAR" property="shiCode" />
+		<result column="SHINAME" jdbcType="VARCHAR" property="shiName" />
+		<result column="CREATENAME" jdbcType="VARCHAR" property="createName" />
+		<result column="CREATETIME" jdbcType="VARCHAR" property="createTime" />
+		<result column="SHIJINGLI" jdbcType="VARCHAR" property="shijingli" />
+		<result column="SHIJINGLICODE" jdbcType="VARCHAR" property="shijingliCode" />
+
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID, SHICODE, SHINAME, CREATENAME, CREATETIME, SHIJINGLI, SHIJINGLICODE
+	</sql>
+
+	<!--查询所有-->
+	<select id="selectAbasShiInfoAll"  resultMap="BaseResultMap">
+		select
+			*
+		from a_bas_shiinfo
+	</select>
+
+
+</mapper>

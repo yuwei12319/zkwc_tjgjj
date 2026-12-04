@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TimingFileInDatabaseRecordMapper">
+	<resultMap id="BaseResultMap" type="com.zhhr.entity.TimingFileInDatabaseRecord">
+		<id column="ID" jdbcType="VARCHAR" property="id" />
+		<result column="EXECUTE_DATE" jdbcType="VARCHAR" property="executeDate" />
+		<result column="FILE_DOWNLOAD_TASK_ID" jdbcType="VARCHAR" property="fileDownloadTaskId" />
+		<result column="FILE_DOWNLOAD_START_TIME" jdbcType="VARCHAR" property="fileDownloadStartTime" />
+		<result column="FILE_DOWNLOAD_END_TIME" jdbcType="VARCHAR" property="fileDownloadEndTime" />
+		<result column="FILE_DOWNLOAD_STATUS" jdbcType="VARCHAR" property="fileDownloadStatus" />
+		<result column="FILE_DOWNLOAD_INFO" jdbcType="VARCHAR" property="fileDownloadInfo" />
+		<result column="DESENSITIZATION_PRE_TASK_ID" jdbcType="VARCHAR" property="desensitizationPreTaskId" />
+		<result column="DESENSITIZATION_PRE_START_TIME" jdbcType="VARCHAR" property="desensitizationPreStartTime" />
+		<result column="DESENSITIZATION_PRE_END_TIME" jdbcType="VARCHAR" property="desensitizationPreEndTime" />
+		<result column="DESENSITIZATION_PRE_STATUS" jdbcType="VARCHAR" property="desensitizationPreStatus" />
+		<result column="DESENSITIZATION_PRE_INFO" jdbcType="VARCHAR" property="desensitizationPreInfo" />
+		<result column="DESENSITIZATION_TASK_ID" jdbcType="VARCHAR" property="desensitizationTaskId" />
+		<result column="DESENSITIZATION_START_TIME" jdbcType="VARCHAR" property="desensitizationStartTime" />
+		<result column="DESENSITIZATION_END_TIME" jdbcType="VARCHAR" property="desensitizationEndTime" />
+		<result column="DESENSITIZATION_STATUS" jdbcType="VARCHAR" property="desensitizationStatus" />
+		<result column="DESENSITIZATION_INFO" jdbcType="VARCHAR" property="desensitizationInfo" />
+		<result column="IN_DATABASE_PRE_TASK_ID" jdbcType="VARCHAR" property="inDatabasePreTaskId" />
+		<result column="IN_DATABASE_PRE_START_TIME" jdbcType="VARCHAR" property="inDatabasePreStartTime" />
+		<result column="IN_DATABASE_PRE_END_TIME" jdbcType="VARCHAR" property="inDatabasePreEndTime" />
+		<result column="IN_DATABASE_PRE_STATUS" jdbcType="VARCHAR" property="inDatabasePreStatus" />
+		<result column="IN_DATABASE_PRE_INFO" jdbcType="VARCHAR" property="inDatabasePreInfo" />
+		<result column="IN_DATABASE_TASK_ID" jdbcType="VARCHAR" property="inDatabaseTaskId" />
+		<result column="IN_DATABASE_START_TIME" jdbcType="VARCHAR" property="inDatabaseStartTime" />
+		<result column="IN_DATABASE_END_TIME" jdbcType="VARCHAR" property="inDatabaseEndTime" />
+		<result column="IN_DATABASE_STATUS" jdbcType="VARCHAR" property="inDatabaseStatus" />
+		<result column="IN_DATABASE_INFO" jdbcType="VARCHAR" property="inDatabaseInfo" />
+		<result column="STEP" jdbcType="INTEGER" property="step" />
+		<result column="NUMBER" jdbcType="INTEGER" property="number" />
+		<result column="EXECUTE_STATUS" jdbcType="VARCHAR" property="executeStatus" />
+		<result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+		<result column="CREATE_BY" jdbcType="VARCHAR" property="createdBy" />
+		<result column="MODIFY_DATE" jdbcType="TIMESTAMP" property="modifyDate" />
+		<result column="MODIFY_BY" jdbcType="VARCHAR" property="modifyBy" />
+		<result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+		<result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+		<result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+		<result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+		<result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+		<result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+		<result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+		<result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+		<result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+		<result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+
+	</resultMap>
+	<sql id="Base_Column_List">
+		ID,EXECUTE_DATE,FILE_DOWNLOAD_TASK_ID,FILE_DOWNLOAD_START_TIME,FILE_DOWNLOAD_END_TIME,FILE_DOWNLOAD_STATUS,
+		FILE_DOWNLOAD_INFO,DESENSITIZATION_PRE_TASK_ID,DESENSITIZATION_PRE_START_TIME,DESENSITIZATION_PRE_END_TIME,DESENSITIZATION_PRE_STATUS,
+		DESENSITIZATION_PRE_INFO,DESENSITIZATION_TASK_ID,DESENSITIZATION_START_TIME,DESENSITIZATION_END_TIME,DESENSITIZATION_STATUS,
+		DESENSITIZATION_INFO,IN_DATABASE_PRE_TASK_ID,IN_DATABASE_PRE_START_TIME,IN_DATABASE_PRE_END_TIME,IN_DATABASE_PRE_STATUS,IN_DATABASE_PRE_INFO,
+		IN_DATABASE_TASK_ID,IN_DATABASE_START_TIME,IN_DATABASE_END_TIME,IN_DATABASE_STATUS,IN_DATABASE_INFO,
+		CREATE_DATE,CREATE_BY,MODIFY_DATE,STEP,NUMBER,EXECUTE_STATUS,MODIFY_BY,ATTRIBUTE1,ATTRIBUTE2,ATTRIBUTE3,ATTRIBUTE4,ATTRIBUTE5,
+		ATTRIBUTE6,ATTRIBUTE7,ATTRIBUTE8,ATTRIBUTE9,ATTRIBUTE10
+	</sql>
+	<select id="selectByPrimaryKey" parameterType="java.lang.String"
+		resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_timing_file_in_database_record
+		where ID = #{id,jdbcType=VARCHAR}
+	</select>
+	<select id="selectExecuteTask" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_timing_file_in_database_record where step in('0','1','2','3','4') and NUMBER &lt;=#{number,jdbcType=VARCHAR}  and EXECUTE_STATUS=0
+	</select>
+
+	<select id="selectByExecuteDate" parameterType="java.lang.String" resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from hd_timing_file_in_database_record
+		where  attribute1 = #{executeDate,jdbcType=VARCHAR}
+	</select>
+
+
+	<insert id="insert" parameterType="com.zhhr.entity.TimingFileInDatabaseRecord">
+		insert into hd_timing_file_in_database_record (ID,EXECUTE_DATE,CREATE_DATE,MODIFY_DATE,STEP,NUMBER,EXECUTE_STATUS,ATTRIBUTE1)
+		values (
+		        #{id,jdbcType=VARCHAR}, #{executeDate,jdbcType=VARCHAR},
+				#{createDate,jdbcType=TIMESTAMP}, #{modifyDate,jdbcType=TIMESTAMP},#{step,jdbcType=INTEGER},
+		        #{number,jdbcType=INTEGER},#{executeStatus,jdbcType=VARCHAR},#{attribute1,jdbcType=VARCHAR}
+				)
+	</insert>
+
+	<update id="updateByPrimaryKey" parameterType="com.zhhr.entity.TimingFileInDatabaseRecord">
+		update hd_timing_file_in_database_record
+		<set>
+			<if test="executeDate != null">
+				EXECUTE_DATE = #{executeDate},
+			</if>
+			<if test="fileDownloadTaskId != null">
+				FILE_DOWNLOAD_TASK_ID = #{fileDownloadTaskId},
+			</if>
+			<if test="fileDownloadStartTime != null">
+				FILE_DOWNLOAD_START_TIME = #{fileDownloadStartTime},
+			</if>
+			<if test="fileDownloadEndTime != null">
+				FILE_DOWNLOAD_END_TIME = #{fileDownloadEndTime},
+			</if>
+			<if test="fileDownloadStatus != null">
+				FILE_DOWNLOAD_STATUS = #{fileDownloadStatus},
+			</if>
+			<if test="fileDownloadInfo != null">
+				FILE_DOWNLOAD_INFO = #{fileDownloadInfo},
+			</if>
+			<if test="desensitizationPreTaskId != null">
+				DESENSITIZATION_PRE_TASK_ID = #{desensitizationPreTaskId},
+			</if>
+			<if test="desensitizationPreStartTime != null">
+				DESENSITIZATION_PRE_START_TIME = #{desensitizationPreStartTime},
+			</if>
+			<if test="desensitizationPreEndTime != null">
+				DESENSITIZATION_PRE_END_TIME = #{desensitizationPreEndTime},
+			</if>
+			<if test="desensitizationPreStatus != null">
+				DESENSITIZATION_PRE_STATUS = #{desensitizationPreStatus},
+			</if>
+			<if test="desensitizationPreInfo != null">
+				DESENSITIZATION_PRE_INFO = #{desensitizationPreInfo},
+			</if>
+			<if test="desensitizationTaskId != null">
+				DESENSITIZATION_TASK_ID = #{desensitizationTaskId},
+			</if>
+			<if test="desensitizationStartTime != null">
+				DESENSITIZATION_START_TIME = #{desensitizationStartTime},
+			</if>
+			<if test="desensitizationEndTime != null">
+				DESENSITIZATION_END_TIME = #{desensitizationEndTime},
+			</if>
+			<if test="desensitizationStatus != null">
+				DESENSITIZATION_STATUS = #{desensitizationStatus},
+			</if>
+			<if test="desensitizationInfo != null">
+				DESENSITIZATION_INFO = #{desensitizationInfo},
+			</if>
+			<if test="inDatabasePreTaskId != null">
+				IN_DATABASE_PRE_TASK_ID = #{inDatabasePreTaskId},
+			</if>
+			<if test="inDatabasePreStartTime != null">
+				IN_DATABASE_PRE_START_TIME = #{inDatabasePreStartTime},
+			</if>
+			<if test="inDatabasePreEndTime != null">
+				IN_DATABASE_PRE_END_TIME = #{inDatabasePreEndTime},
+			</if>
+			<if test="inDatabasePreStatus != null">
+				IN_DATABASE_PRE_STATUS = #{inDatabasePreStatus},
+			</if>
+			<if test="inDatabasePreInfo != null">
+				IN_DATABASE_PRE_INFO = #{inDatabasePreInfo},
+			</if>
+			<if test="inDatabaseTaskId != null">
+				IN_DATABASE_TASK_ID = #{inDatabaseTaskId},
+			</if>
+			<if test="inDatabaseStartTime != null">
+				IN_DATABASE_START_TIME = #{inDatabaseStartTime},
+			</if>
+			<if test="inDatabaseEndTime != null">
+				IN_DATABASE_END_TIME = #{inDatabaseEndTime},
+			</if>
+			<if test="inDatabaseStatus != null">
+				IN_DATABASE_STATUS = #{inDatabaseStatus},
+			</if>
+			<if test="inDatabaseInfo != null">
+				IN_DATABASE_INFO = #{inDatabaseInfo},
+			</if>
+			<if test="number != null">
+				NUMBER = #{number,jdbcType=INTEGER},
+			</if>
+			<if test="step != null">
+				STEP =#{step,jdbcType=INTEGER},
+			</if>
+			<if test="createDate != null">
+				CREATE_DATE =#{createDate,jdbcType=TIMESTAMP},
+			</if>
+			<if test="createdBy != null">
+				CREATE_BY =#{createdBy,jdbcType=VARCHAR},
+			</if>
+			<if test="modifyDate != null">
+				MODIFY_DATE =#{modifyDate,jdbcType=TIMESTAMP},
+			</if>
+			<if test="modifyBy != null">
+				MODIFY_BY =#{modifyBy},
+			</if>
+			<if test="attribute1 != null">
+				ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute2 != null">
+				ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute3 != null">
+				ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute4 != null">
+				ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute5 != null">
+				ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute6 != null">
+				ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute7 != null">
+				ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute8 != null">
+				ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute9 != null">
+				ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+			</if>
+			<if test="attribute10 != null">
+				ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=VARCHAR}
+	</update>
+
+</mapper>
