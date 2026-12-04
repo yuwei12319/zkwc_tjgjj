@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DsdMetaCheckResultMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.DsdMetaCheckResult">
+    <id column="id" jdbcType="VARCHAR" property="id" />
+    <result column="dsd_meta_check_id" jdbcType="VARCHAR" property="dsdMetaCheckId" />
+    <result column="compareResult" jdbcType="VARCHAR" property="compareresult" />
+    <result column="teamname" jdbcType="VARCHAR" property="teamname" />
+    <result column="tqr" jdbcType="VARCHAR" property="tqr" />
+    <result column="jsjl" jdbcType="VARCHAR" property="jsjl" />
+    <result column="syscode" jdbcType="VARCHAR" property="syscode" />
+    <result column="schemaName" jdbcType="VARCHAR" property="schemaname" />
+    <result column="tableName" jdbcType="VARCHAR" property="tablename" />
+    <result column="dsdColName" jdbcType="VARCHAR" property="dsdcolname" />
+    <result column="metaColName" jdbcType="VARCHAR" property="metacolname" />
+    <result column="metaMinGan" jdbcType="VARCHAR" property="metamingan" />
+    <result column="dsdMinGan" jdbcType="VARCHAR" property="dsdmingan" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, dsd_meta_check_id, compareResult, teamname, tqr, jsjl, syscode, schemaName, tableName, 
+    dsdColName, metaColName, metaMinGan, dsdMinGan, CREATION_DATE, CREATED_BY, ATTRIBUTE10, 
+    ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+    ATTRIBUTE7, ATTRIBUTE8
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_dsd_meta_check_result
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_dsd_meta_check_result
+    where id = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.DsdMetaCheckResult">
+    insert into hd_dsd_meta_check_result (id, dsd_meta_check_id, compareResult, 
+      teamname, tqr, jsjl, 
+      syscode, schemaName, tableName, 
+      dsdColName, metaColName, metaMinGan, 
+      dsdMinGan, CREATION_DATE, CREATED_BY, 
+      ATTRIBUTE10, ATTRIBUTE9, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, 
+      ATTRIBUTE8)
+    values (#{id,jdbcType=VARCHAR}, #{dsdMetaCheckId,jdbcType=VARCHAR}, #{compareresult,jdbcType=VARCHAR}, 
+      #{teamname,jdbcType=VARCHAR}, #{tqr,jdbcType=VARCHAR}, #{jsjl,jdbcType=VARCHAR}, 
+      #{syscode,jdbcType=VARCHAR}, #{schemaname,jdbcType=VARCHAR}, #{tablename,jdbcType=VARCHAR}, 
+      #{dsdcolname,jdbcType=VARCHAR}, #{metacolname,jdbcType=VARCHAR}, #{metamingan,jdbcType=VARCHAR}, 
+      #{dsdmingan,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, 
+      #{attribute8,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.DsdMetaCheckResult">
+    insert into hd_dsd_meta_check_result
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="dsdMetaCheckId != null">
+        dsd_meta_check_id,
+      </if>
+      <if test="compareresult != null">
+        compareResult,
+      </if>
+      <if test="teamname != null">
+        teamname,
+      </if>
+      <if test="tqr != null">
+        tqr,
+      </if>
+      <if test="jsjl != null">
+        jsjl,
+      </if>
+      <if test="syscode != null">
+        syscode,
+      </if>
+      <if test="schemaname != null">
+        schemaName,
+      </if>
+      <if test="tablename != null">
+        tableName,
+      </if>
+      <if test="dsdcolname != null">
+        dsdColName,
+      </if>
+      <if test="metacolname != null">
+        metaColName,
+      </if>
+      <if test="metamingan != null">
+        metaMinGan,
+      </if>
+      <if test="dsdmingan != null">
+        dsdMinGan,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdMetaCheckId != null">
+        #{dsdMetaCheckId,jdbcType=VARCHAR},
+      </if>
+      <if test="compareresult != null">
+        #{compareresult,jdbcType=VARCHAR},
+      </if>
+      <if test="teamname != null">
+        #{teamname,jdbcType=VARCHAR},
+      </if>
+      <if test="tqr != null">
+        #{tqr,jdbcType=VARCHAR},
+      </if>
+      <if test="jsjl != null">
+        #{jsjl,jdbcType=VARCHAR},
+      </if>
+      <if test="syscode != null">
+        #{syscode,jdbcType=VARCHAR},
+      </if>
+      <if test="schemaname != null">
+        #{schemaname,jdbcType=VARCHAR},
+      </if>
+      <if test="tablename != null">
+        #{tablename,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdcolname != null">
+        #{dsdcolname,jdbcType=VARCHAR},
+      </if>
+      <if test="metacolname != null">
+        #{metacolname,jdbcType=VARCHAR},
+      </if>
+      <if test="metamingan != null">
+        #{metamingan,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdmingan != null">
+        #{dsdmingan,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.DsdMetaCheckResult">
+    update hd_dsd_meta_check_result
+    <set>
+      <if test="dsdMetaCheckId != null">
+        dsd_meta_check_id = #{dsdMetaCheckId,jdbcType=VARCHAR},
+      </if>
+      <if test="compareresult != null">
+        compareResult = #{compareresult,jdbcType=VARCHAR},
+      </if>
+      <if test="teamname != null">
+        teamname = #{teamname,jdbcType=VARCHAR},
+      </if>
+      <if test="tqr != null">
+        tqr = #{tqr,jdbcType=VARCHAR},
+      </if>
+      <if test="jsjl != null">
+        jsjl = #{jsjl,jdbcType=VARCHAR},
+      </if>
+      <if test="syscode != null">
+        syscode = #{syscode,jdbcType=VARCHAR},
+      </if>
+      <if test="schemaname != null">
+        schemaName = #{schemaname,jdbcType=VARCHAR},
+      </if>
+      <if test="tablename != null">
+        tableName = #{tablename,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdcolname != null">
+        dsdColName = #{dsdcolname,jdbcType=VARCHAR},
+      </if>
+      <if test="metacolname != null">
+        metaColName = #{metacolname,jdbcType=VARCHAR},
+      </if>
+      <if test="metamingan != null">
+        metaMinGan = #{metamingan,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdmingan != null">
+        dsdMinGan = #{dsdmingan,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.DsdMetaCheckResult">
+    update hd_dsd_meta_check_result
+    set dsd_meta_check_id = #{dsdMetaCheckId,jdbcType=VARCHAR},
+      compareResult = #{compareresult,jdbcType=VARCHAR},
+      teamname = #{teamname,jdbcType=VARCHAR},
+      tqr = #{tqr,jdbcType=VARCHAR},
+      jsjl = #{jsjl,jdbcType=VARCHAR},
+      syscode = #{syscode,jdbcType=VARCHAR},
+      schemaName = #{schemaname,jdbcType=VARCHAR},
+      tableName = #{tablename,jdbcType=VARCHAR},
+      dsdColName = #{dsdcolname,jdbcType=VARCHAR},
+      metaColName = #{metacolname,jdbcType=VARCHAR},
+      metaMinGan = #{metamingan,jdbcType=VARCHAR},
+      dsdMinGan = #{dsdmingan,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

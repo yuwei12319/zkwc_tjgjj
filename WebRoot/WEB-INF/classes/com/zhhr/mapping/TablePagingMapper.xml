@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TablePagingMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.TablePaging">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+    <result column="PAGING_TYPE" jdbcType="INTEGER" property="pagingType" />
+    <result column="SEQ" jdbcType="INTEGER" property="seq" />
+    <result column="querysql" jdbcType="VARCHAR" property="querysql" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="retMessage" jdbcType="VARCHAR" property="retmessage" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="UPLOAD_STATE" jdbcType="VARCHAR" property="uploadState" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, TABLE_ID, PAGING_TYPE, SEQ, querysql, STATUS, retMessage, LAST_UPDATE_DATE, LAST_UPDATED_BY, 
+    CREATION_DATE, CREATED_BY, ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, ATTRIBUTE4, 
+    ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10, TASK_ID,UPLOAD_STATE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_table_paging
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_table_paging
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.TablePaging">
+    insert into hd_table_paging (ID, TABLE_ID, PAGING_TYPE, 
+      SEQ, querysql, STATUS, 
+      retMessage, LAST_UPDATE_DATE, LAST_UPDATED_BY, 
+      CREATION_DATE, CREATED_BY, ATTRIBUTE8, 
+      ATTRIBUTE7, ATTRIBUTE6, ATTRIBUTE5, 
+      ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, 
+      ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10, 
+      TASK_ID,UPLOAD_STATE)
+    values (#{id,jdbcType=VARCHAR}, #{tableId,jdbcType=VARCHAR}, #{pagingType,jdbcType=INTEGER}, 
+      #{seq,jdbcType=INTEGER}, #{querysql,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{retmessage,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{creationDate,jdbcType=TIMESTAMP}, #{createdBy,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, 
+      #{taskId,jdbcType=VARCHAR},#{uploadState,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.TablePaging">
+    insert into hd_table_paging
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="tableId != null">
+        TABLE_ID,
+      </if>
+      <if test="pagingType != null">
+        PAGING_TYPE,
+      </if>
+      <if test="seq != null">
+        SEQ,
+      </if>
+      <if test="querysql != null">
+        querysql,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="retmessage != null">
+        retMessage,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="uploadState != null">
+        UPLOAD_STATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="tableId != null">
+        #{tableId,jdbcType=VARCHAR},
+      </if>
+      <if test="pagingType != null">
+        #{pagingType,jdbcType=INTEGER},
+      </if>
+      <if test="seq != null">
+        #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="querysql != null">
+        #{querysql,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadState != null">
+        #{uploadState,jdbcType=VARCHAR},
+      </if>
+      
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.TablePaging">
+    update hd_table_paging
+    <set>
+      <if test="tableId != null">
+        TABLE_ID = #{tableId,jdbcType=VARCHAR},
+      </if>
+      <if test="pagingType != null">
+        PAGING_TYPE = #{pagingType,jdbcType=INTEGER},
+      </if>
+      <if test="seq != null">
+        SEQ = #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="querysql != null">
+        querysql = #{querysql,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        retMessage = #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadState != null">
+        UPLOAD_STATE = #{uploadState,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.TablePaging">
+    update hd_table_paging
+    set TABLE_ID = #{tableId,jdbcType=VARCHAR},
+      PAGING_TYPE = #{pagingType,jdbcType=INTEGER},
+      SEQ = #{seq,jdbcType=INTEGER},
+      querysql = #{querysql,jdbcType=VARCHAR},
+      STATUS = #{status,jdbcType=INTEGER},
+      retMessage = #{retmessage,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      TASK_ID = #{taskId,jdbcType=VARCHAR},
+      UPLOAD_STATE = #{uploadState,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  
+  <!-- 根据表id查询状态为执行中或失败的数量 -->
+  <select id="getCountByTableIdAndStatus" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId} and PAGING_TYPE=1 and `STATUS` !=2;
+  </select>
+  
+  <!-- 根据表id查询本地脱敏成功的数量 -->
+  <select id="getCountByTableId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId} and PAGING_TYPE=2 and `STATUS` = 2 ;
+  </select>
+  
+  <!-- 根据表id查询本地脱敏成功的数量 -->
+  <select id="getRuningCountByTableId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId} and PAGING_TYPE=2 and `STATUS` = 1 ;
+  </select>
+
+  <!-- 按tableId删除分页记录 -->
+   <delete id="deleteByTableId" parameterType="java.lang.String">
+    delete from hd_table_paging
+    where TABLE_ID = #{tableId,jdbcType=VARCHAR}
+  </delete>
+  
+    <!-- 按taskId删除分页记录 -->
+   <delete id="deleteByTaskId" parameterType="java.lang.String">
+    delete from hd_table_paging
+    where TASK_ID = #{taskId,jdbcType=VARCHAR}
+  </delete>
+  
+   <!-- 按tableId得到未执行完的表分页线程数 -->
+  <select id="getExecutedCountByTableId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId} and `STATUS` in (2,3)
+  </select>
+  
+  <!-- 按tableId得到未执行完的表分页线程数 -->
+  <select id="getExecutedCountByTaskId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and `STATUS` in (2,3)
+  </select>
+  
+    <!-- 得到具体状态的表分页线程数 -->
+  <select id="getCountByStatus" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId} and `STATUS` in (#{status})
+  </select>
+
+    <!-- 得到表分页线程数总数 -->
+  <select id="getAllByTableId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TABLE_ID=#{tableId}
+  </select>
+  
+      <!-- 得到任务分页线程数总数 -->
+  <select id="getAllByTaskId" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId}
+  </select>
+  
+  <!-- 更新表分页执行状态(本地脱敏) -->
+  <update id="updateByTableIdAndTaskId">
+  	update hd_table_paging set STATUS=#{status} where TASK_ID=#{taskId} and 
+  	TABLE_ID=#{tableId} and PAGING_TYPE=2 and SEQ=#{seq}
+  </update>
+  <!--  判断脱敏任务是否全部成功(本地脱敏) -->
+  <select id="getMaskStatus" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and  
+  	TABLE_ID=#{tableId} and PAGING_TYPE=2 and `STATUS` in (1,3);
+  </select>
+  
+  
+  
+  <select id="getTablePagingListByTableIdAndPagingType"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_table_paging
+    where TABLE_ID = #{tableId}
+    and PAGING_TYPE= #{pagingType}
+    order by seq asc
+  </select>
+  
+  <!-- 更新脱敏状态为执行中(本地脱敏) -->
+  <update id="updateStatusbyTableId">
+  	update hd_table_paging set STATUS=#{status} where  
+  	TABLE_ID=#{tableId} and PAGING_TYPE=2 
+  </update>
+  
+  <select id="getTablePagingListByTableIdAndPagingTypes"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_table_paging
+    where TABLE_ID = #{tableId}
+    and PAGING_TYPE in 
+    <foreach collection="pagingType" item="pagingType" open="(" close=")" separator=",">
+   			#{pagingType}
+   		</foreach>
+    order by seq asc
+  </select>
+  
+   <!-- Hive GP用于查询文件是否上传成功 -->
+  <select id="getUploadState" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and  TABLE_ID=#{tableId} and UPLOAD_STATE IS NULL ;
+  </select>
+    <!-- Hive GP用于查询文件是否上传成功 -->
+  <select id="getPartitionUploadState" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and  TABLE_ID=#{tableId} and ATTRIBUTE3=#{path} and UPLOAD_STATE IS NULL ;
+  </select>
+   <!-- Hive GP用于查询文件上传状态 -->
+    <select id="getUploadStateByuploadSate" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and  TABLE_ID=#{tableId} and (UPLOAD_STATE = #{uploadState} or status='3') ;
+  </select>
+  
+    <!-- Hive 用于上传文件成功后更新状态，成功Y 不成功为N,默认为空， -->
+  <update id="updateUploadStatebyId">
+  	update hd_table_paging set UPLOAD_STATE=#{uploadState} where  ID=#{id} ;
+  </update>
+  <!-- 该方法用于gp,hive 获取落线文件地址信息 -->
+   <select id="getTablePagingListById"  resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_table_paging
+    where TASK_ID = #{taskId}
+    and TABLE_ID = #{tableId}
+    and ATTRIBUTE1 = #{attribute1}
+    and PAGING_TYPE= #{pagingType}
+    order by seq asc
+  </select>
+    <!-- Hive GP用于查询文件是否上传成功 -->
+  <select id="getRemainingMaskFilesNum" resultType="java.lang.Integer">
+  	select count(1) from hd_table_paging where TASK_ID=#{taskId} and  TABLE_ID=#{tableId} and  paging_type=2 and ATTRIBUTE1 =#{childTableName} and status =0 ;
+  </select>
+    <update id="updateUploadStatebyTableId">
+  	update hd_table_paging set UPLOAD_STATE=#{uploadState} where  TASK_ID=#{taskId} and  TABLE_ID=#{tableId} and ATTRIBUTE1 =#{childTableName} and paging_type=2;
+  </update>
+  <!-- GP用于查询文件的状态 -->
+   <select id="getUploadStateByTableId" resultType="java.lang.Integer">
+	SELECT IF(SUM(IF(UPLOAD_STATE = 'N',1,0))=COUNT(1),0,1) AS TOTAL FROM HD_TABLE_PAGING
+	WHERE	TASK_ID=#{taskId} and table_id = #{tableId} AND paging_type = '1'
+  </select>
+  
+</mapper>
+

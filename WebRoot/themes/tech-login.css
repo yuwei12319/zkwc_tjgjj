@@ -1,0 +1,140 @@
+@charset "utf-8";
+/* =========================================================
+   中科文昌脱敏系统 - 科技感登录页背景
+   说明：本文件仅由 login.jsp 引入，不影响其他共用 login.css 的页面
+   ========================================================= */
+
+html, body { height: 100%; }
+
+/* 深空科技背景：径向渐变 + 网格纹理 */
+.loginTMCP {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 22%, rgba(16, 86, 150, 0.55) 0%, rgba(8, 38, 76, 0.25) 45%, transparent 75%),
+    radial-gradient(circle at 8% 88%, rgba(0, 160, 220, 0.18) 0%, transparent 32%),
+    radial-gradient(circle at 92% 12%, rgba(0, 120, 255, 0.18) 0%, transparent 30%),
+    linear-gradient(160deg, #061528 0%, #03101f 45%, #010a16 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 网格线层 */
+.loginTMCP::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(64, 190, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64, 190, 255, 0.075) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 星点 / 光斑装饰层 */
+.loginTMCP::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(120, 220, 255, 0.75), transparent),
+    radial-gradient(2px 2px at 82% 26%, rgba(120, 220, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 28% 72%, rgba(160, 230, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 68% 80%, rgba(120, 220, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 48% 12%, rgba(160, 230, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 92% 62%, rgba(120, 220, 255, 0.55), transparent),
+    radial-gradient(circle at 50% 108%, rgba(0, 170, 255, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 标题：发光科技字 */
+.loginHL {
+  position: relative;
+  z-index: 1;
+  padding: 8vh 0 34px;
+}
+.loginHL font {
+  color: #e6f7ff;
+  letter-spacing: 6px;
+  text-shadow: 0 0 12px rgba(0, 200, 255, 0.85), 0 0 36px rgba(0, 140, 255, 0.55);
+}
+.loginHL::after {
+  content: "";
+  display: block;
+  width: 360px;
+  height: 1px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 215, 255, 0.95), transparent);
+  box-shadow: 0 0 12px rgba(0, 200, 255, 0.9);
+}
+
+/* 登录卡片：深色玻璃拟态 + 冷光边框 + 悬浮光晕 */
+.loginBox {
+  position: relative;
+  z-index: 1;
+  width: 437px;
+  height: auto;
+  padding: 14px 20px 20px;
+  background: rgba(6, 26, 51, 0.72) !important;
+  border: 1px solid rgba(80, 190, 255, 0.45);
+  border-radius: 8px;
+  box-shadow: 0 0 42px rgba(0, 165, 255, 0.28), inset 0 0 30px rgba(0, 120, 220, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.loginInfo {
+  width: 100%;
+  height: auto;
+  background: transparent !important;
+  padding-top: 46px;
+}
+
+/* 输入框：深色玻璃底 + 聚焦科技蓝光 */
+.loginList {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(120, 190, 240, 0.35) !important;
+}
+.loginList:hover,
+.loginList:focus-within {
+  border-color: #00b4ff !important;
+  box-shadow: 0 0 12px rgba(0, 180, 255, 0.45);
+}
+.loginInput {
+  color: #e6f7ff;
+  background: transparent;
+}
+.loginInput::-webkit-input-placeholder { color: rgba(200, 225, 245, 0.55); }
+.loginInput:-moz-placeholder { color: rgba(200, 225, 245, 0.55); }
+.loginInput::-moz-placeholder { color: rgba(200, 225, 245, 0.55); }
+.loginInput:-ms-input-placeholder { color: rgba(200, 225, 245, 0.55); }
+/* 修正浏览器自动填充的白底 */
+.loginInput:-webkit-autofill,
+.loginInput:-webkit-autofill:hover,
+.loginInput:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e6f7ff;
+  -webkit-box-shadow: 0 0 0 1000px rgba(10, 35, 65, 0.95) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 登录按钮：科技蓝渐变 */
+.loginBtn {
+  background: linear-gradient(90deg, #0a6fbf 0%, #00a6e8 50%, #0a6fbf 100%) !important;
+  border-radius: 3px;
+  box-shadow: 0 0 18px rgba(0, 166, 232, 0.45);
+  letter-spacing: 4px;
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+.loginBtn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 26px rgba(0, 190, 255, 0.7);
+}
+
+/* 底部版权文字适配深色背景 */
+.loginCopy {
+  position: relative;
+  z-index: 1;
+  color: rgba(180, 215, 240, 0.6) !important;
+}

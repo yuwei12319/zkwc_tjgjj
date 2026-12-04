@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>查看样本</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 查看样本 -->
+		<div id="includeUser" class="easyui-window" title="样本" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false">		
+			<table id="dg" class="easyui-datagrid"  data-options="rownumbers:true,singleSelect:true,method:'get',sortable:true,">
+			    <thead>
+					<tr>
+						<th data-options="field:'name',width:200">列名</th>
+						<th data-options="field:'type',width:200">值类型</th>
+					</tr>
+			    </thead>
+			    <tbody>
+				</tbody>
+			</table>
+			<script type="text/javascript">
+				var toolbar = [{
+					text:'查询',
+					iconCls:'icon-search',
+					handler:function(){alert('search')}
+				}];
+				var containList = 
+					[
+						{"name":"BKPRY","type":"VARCHAR2(30)"},	
+						{"name":"BKPRYXM","type":"VARCHAR2(30)"},	
+						{"name":"LSBH","type":"VARCHAR2(30)"},	
+						{"name":"ZT","type":"VARCHAR2(30)"},	
+						{"name":"JMBC","type":"VARCHAR2(30)"},	
+					]
+				$('#dg').datagrid({				
+					data: containList,
+					toolbar:toolbar,
+					pageSize:10,
+					fitColumns:true,
+					pagination:true,
+					pagePosition:"bottom",
+					pageList: [10, 20, 50],
+				});
+			</script>
+		</div>
+	</div>
+</body>
+</html>

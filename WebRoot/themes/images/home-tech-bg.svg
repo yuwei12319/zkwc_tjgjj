@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061a3a"/>
+      <stop offset="0.5" stop-color="#0a2a5e"/>
+      <stop offset="1" stop-color="#061633"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#1e90ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#1e90ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00d4ff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4a7cff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#4a7cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60,0 L0,0 L0,60" fill="none" stroke="#5a9dff" stroke-width="1.2" opacity="0.30"/>
+    </pattern>
+    <pattern id="gridSmall" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12,0 L0,0 L0,12" fill="none" stroke="#5a9dff" stroke-width="0.6" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- 底色 -->
+  <rect width="1920" height="1080" fill="url(#base)"/>
+
+  <!-- 光晕 -->
+  <ellipse cx="960" cy="470" rx="720" ry="420" fill="url(#glow1)"/>
+  <ellipse cx="320" cy="880" rx="520" ry="360" fill="url(#glow2)"/>
+  <ellipse cx="1600" cy="220" rx="560" ry="400" fill="url(#glow3)"/>
+
+  <!-- 网格 -->
+  <rect width="1920" height="1080" fill="url(#gridSmall)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- 科技感电路线条 -->
+  <g fill="none" stroke="#3d8bff" stroke-width="2.5" opacity="0.6">
+    <path d="M0,200 L180,200 L260,280 L520,280"/>
+    <path d="M1920,160 L1740,160 L1660,240 L1400,240"/>
+    <path d="M0,860 L220,860 L320,760 L600,760"/>
+    <path d="M1920,820 L1700,820 L1600,920 L1320,920"/>
+    <path d="M120,0 L120,120 L200,200 L200,420"/>
+    <path d="M1800,1080 L1800,960 L1720,880 L1720,680"/>
+  </g>
+  <g fill="none" stroke="#00d4ff" stroke-width="2" stroke-dasharray="8 8" opacity="0.65">
+    <path d="M260,280 L700,280 L820,400 L1180,400"/>
+    <path d="M1660,240 L1220,240 L1100,360 L760,360"/>
+  </g>
+
+  <!-- 节点 -->
+  <g fill="#4da6ff" opacity="0.7">
+    <circle cx="180" cy="200" r="5"/><circle cx="260" cy="280" r="5"/>
+    <circle cx="520" cy="280" r="5"/><circle cx="1740" cy="160" r="5"/>
+    <circle cx="1660" cy="240" r="5"/><circle cx="1400" cy="240" r="5"/>
+    <circle cx="220" cy="860" r="5"/><circle cx="320" cy="760" r="5"/>
+    <circle cx="600" cy="760" r="5"/><circle cx="1700" cy="820" r="5"/>
+    <circle cx="1600" cy="920" r="5"/><circle cx="1320" cy="920" r="5"/>
+  </g>
+  <g fill="#00e5ff" opacity="0.85">
+    <circle cx="820" cy="400" r="4"/><circle cx="1180" cy="400" r="4"/>
+    <circle cx="1100" cy="360" r="4"/><circle cx="760" cy="360" r="4"/>
+  </g>
+
+  <!-- 中央装饰环 -->
+  <g fill="none" stroke="#4f9fff" opacity="0.32">
+    <circle cx="960" cy="470" r="300" stroke-width="2.5"/>
+    <circle cx="960" cy="470" r="360" stroke-width="1.5" stroke-dasharray="12 16"/>
+    <circle cx="960" cy="470" r="430" stroke-width="1.5" stroke-dasharray="4 20"/>
+  </g>
+
+  <!-- 浮光点 -->
+  <g fill="#7fc4ff" opacity="0.5">
+    <circle cx="420" cy="180" r="2"/><circle cx="640" cy="120" r="2"/>
+    <circle cx="1300" cy="160" r="2"/><circle cx="1480" cy="420" r="2"/>
+    <circle cx="1520" cy="700" r="2"/><circle cx="800" cy="820" r="2"/>
+    <circle cx="400" cy="640" r="2"/><circle cx="200" cy="460" r="2"/>
+  </g>
+</svg>

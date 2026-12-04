@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SecurityRulesMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SecurityRules">
+    <id column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="securityRuleId" />
+    <result column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="securityRuleName" />
+    <result column="TYPE" jdbcType="VARCHAR" property="type" />
+    <result column="SECURITY_RULE_ACTUAL_NAME" jdbcType="VARCHAR" property="securityRuleActualName" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="LAST_UPDATED_DATE" jdbcType="TIMESTAMP" property="lastUpdatedDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LEVEL" jdbcType="VARCHAR" property="level" />
+    <result column="COMMON" jdbcType="CHAR" property="common" />
+    <result column="SEQ" jdbcType="INTEGER" property="seq" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.zhhr.entity.SecurityRules">
+    <result column="JAVA_CLASS" jdbcType="LONGVARBINARY" property="javaClass" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SECURITY_RULE_ID, SECURITY_RULE_NAME, TYPE, SECURITY_RULE_ACTUAL_NAME, CREATION_DATE, 
+    CREATED_BY, LAST_UPDATED_DATE, LAST_UPDATED_BY, LEVEL, COMMON, SEQ, DESCRIPTION, 
+    ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, 
+    ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <sql id="Blob_Column_List">
+    JAVA_CLASS
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" /> 
+    from hd_security_rules
+    where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_security_rules where SECURITY_RULE_ID in
+    <foreach collection="array" item="securityRuleId" open="(" separator="," close=")">
+    	 #{securityRuleId,jdbcType=VARCHAR}
+    </foreach> 
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.SecurityRules">
+    insert into hd_security_rules (SECURITY_RULE_ID, SECURITY_RULE_NAME, 
+      TYPE, SECURITY_RULE_ACTUAL_NAME, CREATION_DATE, 
+      CREATED_BY, LAST_UPDATED_DATE, LAST_UPDATED_BY, 
+      LEVEL, COMMON, SEQ, DESCRIPTION, 
+      ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+      ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+      ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, 
+      ATTRIBUTE10, JAVA_CLASS)
+    values (#{securityRuleId,jdbcType=VARCHAR}, #{securityRuleName,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{securityRuleActualName,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{createdBy,jdbcType=VARCHAR}, #{lastUpdatedDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{level,jdbcType=VARCHAR}, #{common,jdbcType=CHAR}, #{seq,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR}, #{javaClass,jdbcType=LONGVARBINARY})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.SecurityRules">
+    insert into hd_security_rules
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="securityRuleId != null">
+        SECURITY_RULE_ID,
+      </if>
+      <if test="securityRuleName != null">
+        SECURITY_RULE_NAME,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="securityRuleActualName != null">
+        SECURITY_RULE_ACTUAL_NAME,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="lastUpdatedDate != null">
+        LAST_UPDATED_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="level != null">
+        LEVEL,
+      </if>
+      <if test="common != null">
+        COMMON,
+      </if>
+      <if test="seq != null">
+        SEQ,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="javaClass != null">
+        JAVA_CLASS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="securityRuleId != null">
+        #{securityRuleId,jdbcType=VARCHAR},
+      </if>
+      <if test="securityRuleName != null">
+        #{securityRuleName,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="securityRuleActualName != null">
+        #{securityRuleActualName,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdatedDate != null">
+        #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="level != null">
+        #{level,jdbcType=VARCHAR},
+      </if>
+      <if test="common != null">
+        #{common,jdbcType=CHAR},
+      </if>
+      <if test="seq != null">
+        #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="javaClass != null">
+        #{javaClass,jdbcType=LONGVARBINARY},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.SecurityRules">
+    update hd_security_rules
+    <set>
+      <if test="securityRuleName != null">
+        SECURITY_RULE_NAME = #{securityRuleName,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="securityRuleActualName != null">
+        SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdatedDate != null">
+        LAST_UPDATED_DATE = #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="level != null">
+        LEVEL = #{level,jdbcType=VARCHAR},
+      </if>
+      <if test="common != null">
+        COMMON = #{common,jdbcType=CHAR},
+      </if>
+      <if test="seq != null">
+        SEQ = #{seq,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="javaClass != null">
+        JAVA_CLASS = #{javaClass,jdbcType=LONGVARBINARY},
+      </if>
+    </set>
+    where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.zhhr.entity.SecurityRules">
+    update hd_security_rules
+    set SECURITY_RULE_NAME = #{securityRuleName,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=VARCHAR},
+      SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      LAST_UPDATED_DATE = #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LEVEL = #{level,jdbcType=VARCHAR},
+      COMMON = #{common,jdbcType=CHAR},
+      SEQ = #{seq,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      JAVA_CLASS = #{javaClass,jdbcType=LONGVARBINARY}
+    where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.SecurityRules">
+    update hd_security_rules
+    set SECURITY_RULE_NAME = #{securityRuleName,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=VARCHAR},
+      SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      LAST_UPDATED_DATE = #{lastUpdatedDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LEVEL = #{level,jdbcType=VARCHAR},
+      COMMON = #{common,jdbcType=CHAR},
+      SEQ = #{seq,jdbcType=INTEGER},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR}
+    where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+  </update>
+  <select id="pageQuery" resultMap="BaseResultMap">
+  		select  
+  		<include refid="Base_Column_List" />
+  		from HD_SECURITY_RULES s
+  		where 1=1
+  		<if test="common != null and  common == 'Y' ">   
+      		and s.COMMON = 'Y'
+      	</if>
+      	<if test="securityRuleName !=null and !securityRuleName.isEmpty() ">
+            and (s.SECURITY_RULE_NAME like CONCAT('%',#{securityRuleName},'%'))
+		</if>
+		<if test="type !=null and !type.isEmpty() ">
+			and s.TYPE = #{type,jdbcType = VARCHAR}
+		</if>      
+		<if test="level !=null and !level.isEmpty() ">
+			and s.LEVEL = #{level,jdbcType = VARCHAR}
+		</if>
+		ORDER BY s.COMMON='Y' DESC,s.TYPE DESC,s.LAST_UPDATED_DATE DESC 
+  </select>
+  <select id="queryBySecurityRuleName" resultMap="BaseResultMap">
+  		select  
+  		<include refid="Base_Column_List" />
+  		from HD_SECURITY_RULES where SECURITY_RULE_NAME = #{securityRuleName}
+  </select>
+  <select id="getSRuleNameByElementId" resultType="com.zhhr.entity.SecurityRules">
+  	SELECT s.SECURITY_RULE_NAME securityRuleName,s.SECURITY_RULE_ID securityRuleId FROM hd_security_rules s WHERE s.SECURITY_RULE_ID 
+  	IN (SELECT SECURITY_RULE_ID FROM hd_element_rules_relation t WHERE t.ELEMENT_ID = #{elementId})
+  </select>
+ <!-- 根据模板id对应出下面的security_rule_id和security_name -->
+  <select id="querySecurityIdAndNameByTemplateId" parameterType ="java.lang.String" resultMap="BaseResultMap">
+  	 select b.SECURITY_RULE_ID,b.SECURITY_RULE_NAME  from hd_security_rules b WHERE b.SECURITY_RULE_ID 
+  	 in( SELECT a.SECURITY_RULE_ID from hd_template_relation a where a.TEMPLATE_ID=#{templateId,jdbcType=VARCHAR})
+  </select>
+ <!-- 查询所有的算法名称 -->
+ <select id="getSecurityNameAll" resultType="java.util.HashMap">
+ 	select  SECURITY_RULE_ID securityRuleId,SECURITY_RULE_NAME securityRuleName 
+ 	from hd_security_rules
+ </select>
+ <!-- 查询算法 -->
+ <select id="querySecurityRules" resultMap="BaseResultMap">
+ 	
+ 	
+select DISTINCT SECURITY_RULE_ID,SECURITY_RULE_NAME,type from (
+ 	
+ 	select  
+ 	DISTINCT s.SECURITY_RULE_ID,s.SECURITY_RULE_NAME,s.type,p.PARAMETER_NAME 
+ 	from HD_SECURITY_RULES s LEFT JOIN HD_SECURITY_RULES_PARAMETER p 
+ 	ON s.SECURITY_RULE_ID = p.SECURITY_RULE_ID  
+ 	WHERE 1=1
+    <if test="securityRuleName !=null and !securityRuleName.isEmpty() ">
+        and (s.SECURITY_RULE_NAME like CONCAT('%',#{securityRuleName},'%'))
+	</if>
+	ORDER BY p.PARAMETER_NAME  DESC ) as aa
+ </select>
+ 
+  <select id="querySecurityRulesIdByClassName" resultType="java.lang.String">
+  select SECURITY_RULE_ID from HD_SECURITY_RULES where SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR} LIMIT 1
+  <!-- 
+ 	select  
+ 	max(SECURITY_RULE_ID) from HD_SECURITY_RULES where 
+ 	SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR} group By SECURITY_RULE_ACTUAL_NAME 
+ 	 -->
+ </select>
+ <delete id="deleteByDescription">
+ 	delete from hd_security_rules 
+ 	where DESCRIPTION = 'OLD'
+ </delete>
+ 
+ <resultMap id="SecurityRulesInf" type="com.zhhr.vo.SecurityRulesInf">
+    <id column="SECURITY_RULE_ID" jdbcType="VARCHAR" property="ruleId" />
+    <id column="template_id" jdbcType="VARCHAR" property="templateId" />
+    <id column="SECURITY_RULE_ACTUAL_NAME" jdbcType="VARCHAR" property="securityRuleActualName" />
+    <id column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <id column="SECURITY_RULE_NAME" jdbcType="VARCHAR" property="securityRuleName" />
+    </resultMap>
+    
+  <resultMap extends="SecurityRulesInf" id="SecurityRulesInfWithBLOBs" type="com.zhhr.vo.SecurityRulesInf">
+    <result column="JAVA_CLASS" jdbcType="LONGVARBINARY" property="javaClass" />
+  </resultMap>
+  
+  <!-- 初始化查询算法 -->
+ <select id="queryInitSecurityRules" resultMap="SecurityRulesInfWithBLOBs">
+ 	SELECT MAX(SECURITY_RULE_ID) SECURITY_RULE_ID,SECURITY_RULE_ACTUAL_NAME,JAVA_CLASS FROM  
+ 	hd_security_rules GROUP BY SECURITY_RULE_ACTUAL_NAME,JAVA_CLASS
+ </select>
+ 
+ <select id="querySecurityRulesInfById" parameterType="java.lang.String" resultMap="SecurityRulesInfWithBLOBs">
+ 	SELECT SECURITY_RULE_ID,SECURITY_RULE_ACTUAL_NAME,JAVA_CLASS FROM  hd_security_rules where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+ </select>
+ 
+ <select id="getSecurityRuleIdAndName"  resultType="java.util.Map">
+ 	SELECT SECURITY_RULE_ID code,SECURITY_RULE_NAME value FROM  hd_security_rules 
+ </select>
+ 
+ <select id="getSecurityRuleEntity" parameterType="java.lang.String"  resultMap="SecurityRulesInfWithBLOBs">
+ 	SELECT SECURITY_RULE_ID,SECURITY_RULE_ACTUAL_NAME,JAVA_CLASS FROM  hd_security_rules  where SECURITY_RULE_ID= #{securityRuleId,jdbcType=VARCHAR}
+ </select>
+  <select id="getSecurityRuleIdByName" resultType="java.lang.String">
+  	SELECT SECURITY_RULE_ID  FROM  hd_security_rules 
+  	 where SECURITY_RULE_NAME =#{securityRuleName,jdbcType=VARCHAR}
+  </select>
+</mapper>

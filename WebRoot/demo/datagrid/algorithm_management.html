@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>算法管理</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="算法管理" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:100">名称</th>
+					<th data-options="field:'type',width:120">类型</th>
+					<th data-options="field:'level',width:120">级别</th>
+					<th data-options="field:'time',width:120">时间</th>
+					<th data-options="field:'usual',width:120">常用</th>
+					<th data-options="field:'operate',formatter:operate,width:120">操作</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+		<div id="tb" style="padding:5px;height:auto">
+			<div style="margin-bottom:5px">
+				<a href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true">新增</a>
+				<a href="#" class="easyui-linkbutton" iconCls="icon-cancel" plain="true">删除</a>
+				<a href="#" class="easyui-linkbutton" iconCls="icon-search" plain="true">查询</a>
+			</div>
+			<div>
+				<span>名称:</span>
+				<input type="text" style="border:1px solid #dadada;">				
+				<span>类型：</span>
+				<input class="easyui-combobox" style="width:100px"
+						url="data/combobox_data.json"
+						valueField="id" textField="text">
+				<span>级别：</span>
+				<input class="easyui-combobox" style="width:100px"
+						url="data/combobox_data.json"
+						valueField="id" textField="text">
+				<a href="#" class="easyui-linkbutton">查&nbsp;询</a>
+			</div>
+		</div>
+	</div>	
+	<script>		
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"地址(高)","type":"地址","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"地址(中)","type":"地址","level":"中","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"身份证(低)","type":"身份证","level":"低","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(中)","type":"电话","level":"中","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+				{"name":"电话(高)","type":"电话","level":"高","time":"2016/11/20","usual":"是",},		
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+			toolbar:"#tb" 
+		});
+		/*添加操作图标*/
+		function operate(value, row, index) {  
+		    return '<a href="javascript:void(0)" class="operate-icon icon-edit"></a><a href="javascript:void(0)" onclick="" class="operate-icon icon-cancel"></a>';  
+		} 
+	</script>
+</body>
+</html>

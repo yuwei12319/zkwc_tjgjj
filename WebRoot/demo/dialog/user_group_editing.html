@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户组编辑</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 用户组编辑 -->
+		<div id="userGroupAdd" class="easyui-window" title="编辑用户" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false, closed:false" style="width:340px">
+			<div class="tmcpLayout">    
+			    <dl class="clearfix">
+			    	<dt>名称:</dt>
+			    	<dd>
+			    		<input class="easyui-validatebox" type="text" name="name" data-options="required:true" value="admin">
+			    		<span class="inputRequired">*</span>
+			    	</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt>描述:</dt>
+			    	<dd><textarea name="message" style="height:60px;"></textarea></dd>
+			    </dl>
+			     <dl class="clearfix">
+			    	<dt>&nbsp;</dt>
+			    	<dd>
+			    		<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+			    		<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+			    	</dd>
+			    </dl>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

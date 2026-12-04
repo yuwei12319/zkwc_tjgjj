@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhhr.dao.DatabaseShowMapper">
+    <resultMap id="FirstResultMap" type="com.zhhr.vo.FirstDatabaseShowBean">
+        <id column="ID" jdbcType="VARCHAR" property="id" />
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId" />
+        <result column="VERSION_NUM" jdbcType="VARCHAR" property="versionNum" />
+        <result column="VERSION_DESC" jdbcType="VARCHAR" property="versionDesc" />
+        <result column="VERSION_TIME" jdbcType="VARCHAR" property="versionTime" />
+        <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime" />
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId" />
+        <result column="SYSTEM_NAME" jdbcType="VARCHAR" property="systemName" />
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode" />
+        <result column="SYSTEM_PARENT_NAME" jdbcType="VARCHAR" property="systemParentName" />
+        <result column="SYSTEM_PARENT_CODE" jdbcType="VARCHAR" property="systemParentCode" />
+        <result column="DEPARTMENT" jdbcType="VARCHAR" property="department" />
+        <result column="SYSTEM_GROUP_NAME" jdbcType="VARCHAR" property="systemGroupName" />
+        <result column="SYSTEM_OFFICE_NAME" jdbcType="VARCHAR" property="systemOfficeName" />
+    </resultMap>
+    <resultMap id="SecondResultMap" type="com.zhhr.vo.SecondDatabaseShowBean">
+        <id column="ID" jdbcType="VARCHAR" property="id" />
+        <result column="DATABASE_ID" jdbcType="VARCHAR" property="databaseId" />
+        <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode" />
+        <result column="DATABASE_NAME" jdbcType="VARCHAR" property="databaseName" />
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode" />
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId" />
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId" />
+        <result column="TABLE_VIEW_ID" jdbcType="VARCHAR" property="tableviewId" />
+        <result column="TABLE_VIEW_NAME" jdbcType="VARCHAR" property="tableviewName" />
+        <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableviewCode" />
+        <result column="CLASSIFIER_ID" jdbcType="VARCHAR" property="classifierId" />
+        <result column="TABLE_VIEW_DATA_MEAN" jdbcType="VARCHAR" property="tableviewdataMean" />
+        <result column="TABLE_VIEW_ANNOTATION" jdbcType="VARCHAR" property="tableviewAnnotation" />
+        <result column="TABLE_DESC" jdbcType="VARCHAR" property="tableDesc" />
+        <result column="VIEW_SQL" jdbcType="VARCHAR" property="viewSql" />
+        <result column="SYSTEM_NAME" jdbcType="VARCHAR" property="systemName" />
+    </resultMap>
+    <resultMap id="ThirdResultMap" type="com.zhhr.vo.ThirdDatabaseShowBean">
+        <id column="ID" jdbcType="VARCHAR" property="id" />
+        <result column="COLUMN_ID" jdbcType="VARCHAR" property="columnId" />
+        <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+        <result column="COLUMN_CODE" jdbcType="VARCHAR" property="columnCode" />
+        <result column="CLASSFIER_ID" jdbcType="VARCHAR" property="classfierId" />
+        <result column="DATAMEAN" jdbcType="VARCHAR" property="datamean" />
+        <result column="IS_KEY" jdbcType="VARCHAR" property="isKey" />
+        <result column="IS_FOREIGN" jdbcType="VARCHAR" property="isForeign" />
+        <result column="IS_NULL" jdbcType="VARCHAR" property="isNull" />
+        <result column="INITIAL_VALUE" jdbcType="VARCHAR" property="initialValue" />
+        <result column="IS_UNIQUE" jdbcType="VARCHAR" property="isUnique" />
+        <result column="IS_INCREMENT" jdbcType="VARCHAR" property="isIncrement" />
+        <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+        <result column="LENGTH" jdbcType="VARCHAR" property="length" />
+        <result column="DICIMAL_PLACE" jdbcType="VARCHAR" property="dicimalPlace" />
+        <result column="DICT_GROUP_ID" jdbcType="VARCHAR" property="dictGroupId" />
+        <result column="DESEN_TYPE" jdbcType="VARCHAR" property="desenType" />
+        <result column="DESEN_CERTI_TYPE" jdbcType="VARCHAR" property="desenCertiType" />
+        <result column="COLUMN_ORDER" jdbcType="VARCHAR" property="columnOrder" />
+        <result column="ANNOTATION" jdbcType="VARCHAR" property="annotation" />
+        <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableViewCode" />
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId" />
+        <result column="TABLE_VIEW_ID" jdbcType="VARCHAR" property="tableViewId" />
+        <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime" />
+    </resultMap>
+    <sql id="Base_Column_List">
+        VERSION_ID,VERSION_NUM,VERSION_DESC,VERSION_TIME,CREATE_TIME
+    </sql>
+    <select id="getFirstDatabasePage" resultMap="FirstResultMap">
+        select tpst.SYSTEM_ID,tpst.SYSTEM_NAME,tpst.SYSTEM_CODE,tpvt.VERSION_NUM,tpvt.VERSION_DESC,tpst.SYSTEM_PARENT_NAME,tpst.SYSTEM_PARENT_CODE,tpst.DEPARTMENT,tpst.SYSTEM_GROUP_NAME,tpst.SYSTEM_OFFICE_NAME,tpvt.VERSION_TIME,tpvt.CREATE_TIME from t_push_systemlist_tmp tpst inner join t_push_versionlist_tmp tpvt on tpst.VERSION_ID = tpvt.VERSION_ID
+        where 1 = 1
+        <if test="versionNum !=null and !versionNum.isEmpty() ">
+            and tpvt.VERSION_NUM like CONCAT('%',#{versionNum},'%')
+        </if>
+        <if test="versionDesc !=null and !versionDesc.isEmpty() ">
+            and tpvt.VERSION_DESC like CONCAT('%',#{versionDesc},'%')
+        </if>
+        <if test="versionTime !=null and !versionTime.isEmpty() ">
+            and tpvt.VERSION_TIME &lt; #{versionTime,jdbcType=VARCHAR}
+        </if>
+        <if test="createTime !=null and !createTime.isEmpty() ">
+            and tpvt.CREATE_TIME &gt; #{createTime,jdbcType=VARCHAR}
+        </if>
+        <if test="systemName !=null and !systemName.isEmpty() ">
+            and tpst.SYSTEM_NAME like CONCAT('%',#{systemName},'%')
+        </if>
+        <if test="systemCode !=null and !systemCode.isEmpty() ">
+            and tpst.SYSTEM_CODE like CONCAT('%',#{systemCode},'%')
+        </if>
+        <if test="systemParentName !=null and !systemParentName.isEmpty() ">
+            and tpst.SYSTEM_PARENT_NAME like CONCAT('%',#{systemParentName},'%')
+        </if>
+        <if test="systemParentCode !=null and !systemParentCode.isEmpty() ">
+            and tpst.SYSTEM_PARENT_CODE like CONCAT('%',#{systemParentCode},'%')
+        </if>
+        <if test="department !=null and !department.isEmpty() ">
+            and tpst.DEPARTMENT like CONCAT('%',#{department},'%')
+        </if>
+        <if test="systemGroupName !=null and !systemGroupName.isEmpty() ">
+            and tpst.SYSTEM_GROUP_NAME like CONCAT('%',#{systemGroupName},'%')
+        </if>
+        <if test="systemOfficeName !=null and !systemOfficeName.isEmpty() ">
+            and tpst.SYSTEM_OFFICE_NAME like CONCAT('%',#{systemOfficeName},'%')
+        </if>
+        <if test="onSortColumn !=null and !onSortColumn.isEmpty() and onSortColumn !='VERSION_NUM' and onSortColumn !='VERSION_DESC' and onSortColumn !='VERSION_TIME' and onSortColumn !='CREATE_TIME'">
+            ORDER BY  tpst.${onSortColumn}  ${onOrderColumn}
+        </if>
+        <if test="onSortColumn =='VERSION_NUM' or onSortColumn =='VERSION_DESC' or onSortColumn =='VERSION_TIME' or onSortColumn =='CREATE_TIME'">
+            ORDER BY  tpvt.${onSortColumn}  ${onOrderColumn}
+        </if>
+    </select>
+    <select id="getSecondDatabasePage" resultMap="SecondResultMap">
+        select tptt.VERSION_ID,tptt.TABLE_VIEW_ID,tpdt.DATABASE_CODE,tpdt.DATABASE_NAME,tpdt.SYSTEM_CODE,tptt.TABLE_VIEW_NAME,tptt.TABLE_VIEW_CODE,tptt.TABLE_VIEW_DATA_MEAN,tptt.TABLE_VIEW_ANNOTATION,tptt.TABLE_DESC,tptt.TABLE_VIEW_ID from t_push_databaselist_tmp tpdt
+        inner join t_push_tableviewlist_tmp tptt on tpdt.DATABASE_ID = tptt.DATABASE_ID
+        where tpdt.VERSION_ID in (select VERSION_ID from t_push_systemlist_tmp where SYSTEM_ID = #{systemId})
+          and tpdt.SYSTEM_ID = #{systemId}
+        <if test="databaseCode !=null and !databaseCode.isEmpty() ">
+            and tpdt.DATABASE_CODE like CONCAT('%',#{databaseCode},'%')
+        </if>
+        <if test="databaseName !=null and !databaseName.isEmpty() ">
+            and tpdt.DATABASE_NAME like CONCAT('%',#{databaseName},'%')
+        </if>
+        <if test="systemCode !=null and !systemCode.isEmpty() ">
+            and tpdt.SYSTEM_CODE like CONCAT('%',#{systemCode},'%')
+        </if>
+        <if test="tableviewName !=null and !tableviewName.isEmpty() ">
+            and tptt.TABLE_VIEW_NAME like CONCAT('%',#{tableviewName},'%')
+        </if>
+        <if test="tableviewCode !=null and !tableviewCode.isEmpty() ">
+            and tptt.TABLE_VIEW_CODE like CONCAT('%',#{tableviewCode},'%')
+        </if>
+        <if test="tableviewdataMean !=null and !tableviewdataMean.isEmpty() ">
+            and tptt.TABLE_VIEW_DATA_MEAN like CONCAT('%',#{tableviewdataMean},'%')
+        </if>
+        <if test="tableviewAnnotation !=null and !tableviewAnnotation.isEmpty() ">
+            and tptt.TABLE_VIEW_ANNOTATION like CONCAT('%',#{tableviewAnnotation},'%')
+        </if>
+        <if test="tableDesc !=null and !tableDesc.isEmpty() ">
+            and tptt.TABLE_DESC like CONCAT('%',#{tableDesc},'%')
+        </if>
+        <if test="onSortColumn !=null and !onSortColumn.isEmpty() and onSortColumn !='DATABASE_CODE' and onSortColumn !='DATABASE_NAME' and onSortColumn !='SYSTEM_CODE'">
+            ORDER BY  tptt.${onSortColumn}  ${onOrderColumn}
+        </if>
+        <if test="onSortColumn =='DATABASE_CODE' or onSortColumn =='DATABASE_NAME' or onSortColumn =='SYSTEM_CODE'">
+            ORDER BY  tpdt.${onSortColumn}  ${onOrderColumn}
+        </if>
+    </select>
+    <select id="getThirdDatabasePage" resultMap="ThirdResultMap">
+        select `COLUMN_NAME`,COLUMN_CODE,DATAMEAN,DATA_TYPE,TABLE_VIEW_CODE,DESEN_TYPE,CREATE_TIME from t_push_columnlist_tmp
+        where TABLE_VIEW_ID = #{tableviewId} and VERSION_ID = #{versionId}
+        <if test="columnName !=null and !columnName.isEmpty() ">
+            and `COLUMN_NAME` like CONCAT('%',#{columnName},'%')
+        </if>
+        <if test="columnCode !=null and !columnCode.isEmpty() ">
+            and COLUMN_CODE like CONCAT('%',#{columnCode},'%')
+        </if>
+        <if test="datamean !=null and !datamean.isEmpty() ">
+            and DATAMEAN like CONCAT('%',#{datamean},'%')
+        </if>
+        <if test="dataType !=null and !dataType.isEmpty() ">
+            and DATA_TYPE like CONCAT('%',#{dataType},'%')
+        </if>
+        <if test="tableViewCode !=null and !tableViewCode.isEmpty() ">
+            and TABLE_VIEW_CODE like CONCAT('%',#{tableViewCode},'%')
+        </if>
+        <if test="desenType !=null and !desenType.isEmpty() ">
+            and DESEN_TYPE like CONCAT('%',#{desenType},'%')
+        </if>
+        <if test="createTime !=null and !createTime.isEmpty() ">
+            and CREATE_TIME > #{createTime,jdbcType=VARCHAR}
+        </if>
+        <if test="onSortColumn !=null and !onSortColumn.isEmpty()">
+            ORDER BY  ${onSortColumn}  ${onOrderColumn}
+        </if>
+    </select>
+</mapper>

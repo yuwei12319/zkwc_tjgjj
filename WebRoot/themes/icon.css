@@ -1,0 +1,228 @@
+.icon-blank{
+	background:url('icons/blank.gif') no-repeat center center;
+}
+.icon-add{
+	background:url('icons/edit_add.png') no-repeat center center;
+}
+.icon-edit{
+	background:url('icons/pencil.png') no-repeat center center;
+}
+.icon-clear{
+	background:url('icons/clear.png') no-repeat center center;
+}
+.icon-remove{
+	background:url('icons/edit_remove.png') no-repeat center center;
+}
+.icon-save{
+	background:url('icons/filesave.png') no-repeat center center;
+}
+.icon-cut{
+	background:url('icons/cut.png') no-repeat center center;
+}
+.icon-ok{
+	background:url('icons/ok.png') no-repeat center center;
+}
+.icon-no{
+	background:url('icons/no.png') no-repeat center center;
+}
+.icon-cancel{
+	background:url('icons/cancel.png') no-repeat center center;
+}
+.icon-reload{
+	background:url('icons/reload.png') no-repeat center center;
+}
+.icon-search{
+	background:url('icons/search.png') no-repeat center center;
+}
+.icon-print{
+	background:url('icons/print.png') no-repeat center center;
+}
+.icon-help{
+	background:url('icons/help.png') no-repeat center center;
+}
+.icon-undo{
+	background:url('icons/undo.png') no-repeat center center;
+}
+.icon-redo{
+	background:url('icons/redo.png') no-repeat center center;
+}
+.icon-back{
+	background:url('icons/back.png') no-repeat center center;
+}
+.icon-sum{
+	background:url('icons/sum.png') no-repeat center center;
+}
+.icon-tip{
+	background:url('icons/tip.png') no-repeat center center;
+}
+.icon-filter{
+	background:url('icons/filter.png') no-repeat center center;
+}
+.icon-man{
+	background:url('icons/man.png') no-repeat center center;
+}
+.icon-lock{
+	background:url('icons/lock.png') no-repeat center center;
+}
+.icon-more{
+	background:url('icons/more.png') no-repeat center center;
+}
+/*12-15 */
+.icon-auth{
+	background:url('icons/auth.png') no-repeat center center;
+}
+.icon-userg{
+	background:url('icons/userg.png') no-repeat center center;
+}
+.icon-usera{
+	background:url('icons/usera.png') no-repeat center center;
+}
+.icon-data{
+	background:url('icons/data.png') no-repeat center center;
+}
+.icon-calculator{
+	background:url('icons/calculator.png') no-repeat center center;
+}
+.icon-configure{
+	background:url('icons/configure.png') no-repeat center center;
+}
+.icon-options{
+	background:url('icons/options.png') no-repeat center center;
+}
+.icon-system{
+	background:url('icons/system.png') no-repeat center center;
+}
+.icon-userList{
+	background:url('icons/userList.png') no-repeat center center;
+}
+.icon-home{
+	background:url('icons/home.png') no-repeat center center;
+}
+.icon-view{
+	background:url('icons/view.png') no-repeat center center;
+}
+.icon-close{
+	background:url('icons/close.png') no-repeat center center;
+}
+.icon-enter{
+	background:url('icons/enter.png') no-repeat center center;
+}
+.icon-out{
+	background:url('icons/out.png') no-repeat center center;
+}
+.icon-file{
+	background:url('icons/file.png') no-repeat center center;
+}
+.icon-play{
+	background:url('icons/play.png') no-repeat center center;
+}
+.icon-break{
+	background:url('icons/break.png') no-repeat center center;
+}
+.icon-off{
+	background:url('icons/off.png') no-repeat center center;
+}
+.icon-run{
+	background:url('icons/run.png') no-repeat center center;
+}
+.icon-sample{
+	background:url('icons/sample.png') no-repeat center center;
+}
+.icon-forbid{
+	background:url('icons/forbid.png') no-repeat center center;
+}
+.icon-turn{
+	background:url('icons/turn.png') no-repeat left center;
+}
+.icon-open{
+	background:url('icons/open.png') no-repeat left center;
+}
+.icon-userScan{
+	background:url('icons/userg.png') no-repeat left center;
+}
+.icon-calendar{
+	background:url('icons/datebox_arrow.png') no-repeat left center;
+}
+/*2017-2-16*/
+.icon-reverse{
+	background:url('icons/reverse.png') no-repeat center center;
+}
+.icon-starUse{
+	background:url('icons/starUse.png') no-repeat center center;
+}
+.icon-forbidden{
+	background:url('icons/forbidden.png') no-repeat center center;
+}
+.icon-move{
+	background:url('icons/move.png') no-repeat left center;
+}
+.icon-enablekey{
+	background:url('icons/enablekey.png') no-repeat left center;
+}
+.icon-disablekey{
+	background:url('icons/disablekey.png') no-repeat left center;
+}
+.icon-pencilred{
+	background:url('icons/pencilred.png') no-repeat center center;
+}
+.icon-pencilblue{
+	background:url('icons/pencilblue.png') no-repeat center center;
+}
+.icon-vali{
+	background:url('icons/vali.png') no-repeat center center;
+}
+.icon-split{
+	background:url('icons/split.png') no-repeat center center;
+}
+.icon-check{
+	background:url('icons/check.png') no-repeat center center;
+}
+.icon-up{
+	background:url('icons/up.png') no-repeat center center;
+}
+.icon-down{
+	background:url('icons/down.png') no-repeat center center;
+}
+.icon-turnon{
+	background:url('icons/turnOn.png') no-repeat center center;
+}
+.icon-prohibit{
+	background:url('icons/prohibit.png') no-repeat center center;
+}
+.icon-upload{
+	background:url('icons/upload.png') no-repeat center center;
+}
+.icon-execution{
+	background:url('icons/execution.png') no-repeat center center;
+}
+
+
+.icon-mini-add{
+	background:url('icons/mini_add.png') no-repeat center center;
+}
+.icon-mini-edit{
+	background:url('icons/mini_edit.png') no-repeat center center;
+}
+.icon-mini-refresh{
+	background:url('icons/mini_refresh.png') no-repeat center center;
+}
+
+.icon-large-picture{
+	background:url('icons/large_picture.png') no-repeat center center;
+}
+.icon-large-clipart{
+	background:url('icons/large_clipart.png') no-repeat center center;
+}
+.icon-large-shapes{
+	background:url('icons/large_shapes.png') no-repeat center center;
+}
+.icon-large-smartart{
+	background:url('icons/large_smartart.png') no-repeat center center;
+}
+.icon-large-chart{
+	background:url('icons/large_chart.png') no-repeat center center;
+}
+.icon-pencilall{
+	background:url('icons/pencilall.png') no-repeat center center;
+}
+.icon-watermark{background:url('icons/watermark.png') no-repeat center center;}

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ZxDbSrcMapper">
+   <resultMap id="BaseResultMap" type="com.zhhr.entity.ZxDbSrc">
+    <result column="TASK_NAME" jdbcType="VARCHAR" property="taskName" />
+    <result column="SRC_ID" jdbcType="VARCHAR" property="srcId" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="IP" jdbcType="VARCHAR" property="ip" />
+    <result column="PORT" jdbcType="VARCHAR" property="port" />
+    <result column="USERNAME" jdbcType="VARCHAR" property="username" />
+    <result column="PASSWD" jdbcType="VARCHAR" property="passwd" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="DBSID" jdbcType="VARCHAR" property="dbsid" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="SCHMS" jdbcType="VARCHAR" property="schms" />
+    <result column="RESOURCE_INDEX" jdbcType="CHAR" property="resourceIndex" />
+  </resultMap>
+  <insert id="insert" parameterType="com.zhhr.entity.ZxDbSrc">
+    insert into zx_db_src (TASK_NAME, SRC_ID, TASK_ID, 
+      IP, PORT, USERNAME, 
+      PASSWD, SOURCE_ID, DBSID, 
+      TARGET_ID,SCHMS,RESOURCE_INDEX)
+    values (#{taskName,jdbcType=VARCHAR}, #{srcId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, 
+      #{ip,jdbcType=VARCHAR}, #{port,jdbcType=VARCHAR}, #{username,jdbcType=VARCHAR}, 
+      #{passwd,jdbcType=VARCHAR}, #{sourceId,jdbcType=VARCHAR}, #{dbsid,jdbcType=VARCHAR}, 
+      #{targetId,jdbcType=VARCHAR},#{schms,jdbcType=VARCHAR},#{resourceIndex,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ZxDbSrc">
+    insert into zx_db_src
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="taskName != null">
+        TASK_NAME,
+      </if>
+      <if test="srcId != null">
+        SRC_ID,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="ip != null">
+        IP,
+      </if>
+      <if test="port != null">
+        PORT,
+      </if>
+      <if test="username != null">
+        USERNAME,
+      </if>
+      <if test="passwd != null">
+        PASSWD,
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID,
+      </if>
+      <if test="dbsid != null">
+        DBSID,
+      </if>
+      <if test="targetId != null">
+        TARGET_ID,
+      </if>
+      <if test="schms != null">
+        SCHMS,
+      </if> 
+      <if test="resourceIndex != null">
+        RESOURCE_INDEX,
+      </if>                  
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="taskName != null">
+        #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="srcId != null">
+        #{srcId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=VARCHAR},
+      </if>
+      <if test="username != null">
+        #{username,jdbcType=VARCHAR},
+      </if>
+      <if test="passwd != null">
+        #{passwd,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="dbsid != null">
+        #{dbsid,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="schms != null">
+        #{schms,jdbcType=VARCHAR},
+      </if>  
+      <if test="resourceIndex != null">
+        #{resourceIndex,jdbcType=CHAR},
+      </if>            
+    </trim>
+  </insert>
+  <delete id="deleteByTaskId" parameterType="java.lang.String">
+  		delete from zx_db_src where task_id =#{taskId}
+  </delete>
+  
+  <select id="selectByTaskId" parameterType="java.lang.String"  resultMap="BaseResultMap">
+  		select * from zx_db_src where task_id =#{taskId}
+  </select>
+</mapper>

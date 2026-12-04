@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.OuRoleMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.OuRole">
+    <id column="ID" jdbcType="INTEGER" property="id" />
+    <result column="ORGCODE" jdbcType="VARCHAR" property="orgcode" />
+    <result column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="ROLENAME" jdbcType="VARCHAR" property="rolename" />
+    <result column="SUBSYSCODE" jdbcType="VARCHAR" property="subsyscode" />
+    <result column="ROLETYPE" jdbcType="CHAR" property="roletype" />
+    <result column="SEQNO" jdbcType="INTEGER" property="seqno" />
+    <result column="DESCR" jdbcType="VARCHAR" property="descr" />
+    <result column="CREATORCODE" jdbcType="VARCHAR" property="creatorcode" />
+    <result column="CREATETIME" jdbcType="VARCHAR" property="createtime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, ORGCODE, CODE, ROLENAME, SUBSYSCODE, ROLETYPE, SEQNO, DESCR, CREATORCODE, CREATETIME
+  </sql>
+  <select id="selectByRole" parameterType="com.zhhr.entity.OuRole" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ou_role 
+    where 1=1 
+     <if test="orgcode != null">
+        and ORGCODE = #{orgcode,jdbcType=VARCHAR}
+      </if>
+      <if test="code != null">
+        and CODE = #{code,jdbcType=VARCHAR}
+      </if>
+      <if test="rolename != null">
+        and ROLENAME = #{rolename,jdbcType=VARCHAR}
+      </if>
+      <if test="subsyscode != null">
+        and SUBSYSCODE = #{subsyscode,jdbcType=VARCHAR}
+      </if>
+      <if test="roletype != null">
+        and ROLETYPE = #{roletype,jdbcType=CHAR}
+      </if>
+      <if test="seqno != null">
+        and SEQNO = #{seqno,jdbcType=INTEGER}
+      </if>
+      <if test="descr != null">
+        and DESCR = #{descr,jdbcType=VARCHAR}
+      </if>
+      <if test="creatorcode != null">
+        and CREATORCODE = #{creatorcode,jdbcType=VARCHAR}
+      </if>
+      <if test="createtime != null">
+        and CREATETIME = #{createtime,jdbcType=VARCHAR}
+      </if>
+      
+      limit 1
+  </select>
+
+
+  <select id="selectUserByRole" parameterType="com.zhhr.entity.OuRole" resultMap="BaseResultMap">
+    select ur.rolecode code from ou_user u,(select rolecode,usercode from ou_userrole ) ur
+    where u.code= ur.usercode
+      <!-- and ur.rolecode='WMS_YW' -->
+    <if test="code != null">
+      and ur.rolecode = #{code,jdbcType=VARCHAR}
+    </if>
+    limit 1
+  </select>
+   
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ou_role
+    where ID = #{id,jdbcType=INTEGER}
+  </select>
+  
+  
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from ou_role
+    where ID = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.OuRole">
+    insert into ou_role (ID, ORGCODE, CODE, 
+      ROLENAME, SUBSYSCODE, ROLETYPE, 
+      SEQNO, DESCR, CREATORCODE, 
+      CREATETIME)
+    values (#{id,jdbcType=INTEGER}, #{orgcode,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, 
+      #{rolename,jdbcType=VARCHAR}, #{subsyscode,jdbcType=VARCHAR}, #{roletype,jdbcType=CHAR}, 
+      #{seqno,jdbcType=INTEGER}, #{descr,jdbcType=VARCHAR}, #{creatorcode,jdbcType=VARCHAR}, 
+      #{createtime,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.OuRole">
+    insert into ou_role
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="orgcode != null">
+        ORGCODE,
+      </if>
+      <if test="code != null">
+        CODE,
+      </if>
+      <if test="rolename != null">
+        ROLENAME,
+      </if>
+      <if test="subsyscode != null">
+        SUBSYSCODE,
+      </if>
+      <if test="roletype != null">
+        ROLETYPE,
+      </if>
+      <if test="seqno != null">
+        SEQNO,
+      </if>
+      <if test="descr != null">
+        DESCR,
+      </if>
+      <if test="creatorcode != null">
+        CREATORCODE,
+      </if>
+      <if test="createtime != null">
+        CREATETIME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="orgcode != null">
+        #{orgcode,jdbcType=VARCHAR},
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="rolename != null">
+        #{rolename,jdbcType=VARCHAR},
+      </if>
+      <if test="subsyscode != null">
+        #{subsyscode,jdbcType=VARCHAR},
+      </if>
+      <if test="roletype != null">
+        #{roletype,jdbcType=CHAR},
+      </if>
+      <if test="seqno != null">
+        #{seqno,jdbcType=INTEGER},
+      </if>
+      <if test="descr != null">
+        #{descr,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorcode != null">
+        #{creatorcode,jdbcType=VARCHAR},
+      </if>
+      <if test="createtime != null">
+        #{createtime,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.OuRole">
+    update ou_role
+    <set>
+      <if test="orgcode != null">
+        ORGCODE = #{orgcode,jdbcType=VARCHAR},
+      </if>
+      <if test="code != null">
+        CODE = #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="rolename != null">
+        ROLENAME = #{rolename,jdbcType=VARCHAR},
+      </if>
+      <if test="subsyscode != null">
+        SUBSYSCODE = #{subsyscode,jdbcType=VARCHAR},
+      </if>
+      <if test="roletype != null">
+        ROLETYPE = #{roletype,jdbcType=CHAR},
+      </if>
+      <if test="seqno != null">
+        SEQNO = #{seqno,jdbcType=INTEGER},
+      </if>
+      <if test="descr != null">
+        DESCR = #{descr,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorcode != null">
+        CREATORCODE = #{creatorcode,jdbcType=VARCHAR},
+      </if>
+      <if test="createtime != null">
+        CREATETIME = #{createtime,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.OuRole">
+    update ou_role
+    set ORGCODE = #{orgcode,jdbcType=VARCHAR},
+      CODE = #{code,jdbcType=VARCHAR},
+      ROLENAME = #{rolename,jdbcType=VARCHAR},
+      SUBSYSCODE = #{subsyscode,jdbcType=VARCHAR},
+      ROLETYPE = #{roletype,jdbcType=CHAR},
+      SEQNO = #{seqno,jdbcType=INTEGER},
+      DESCR = #{descr,jdbcType=VARCHAR},
+      CREATORCODE = #{creatorcode,jdbcType=VARCHAR},
+      CREATETIME = #{createtime,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

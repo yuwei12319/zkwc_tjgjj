@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.MethodReportsMapper">
+  
+  <!-- 模版使用占比图 -->
+  <select id="getTemplateProportion" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  
+	SELECT t.TEMPLATE_NAME AS name, tm.value AS value
+	  FROM (SELECT TEMPLATE_ID, COUNT(1) AS VALUE
+	          FROM hd_scan_task t 
+	          where t.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			        AND t.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')   	          
+	         GROUP BY TEMPLATE_ID LIMIT 0, 10) tm
+	  LEFT JOIN hd_db_scan_template t ON t.TEMPLATE_ID = tm.TEMPLATE_ID
+	]]>
+  </select>
+  
+  <!-- 算法使用情况 -->
+  <select id="getMethodStatistics" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	
+  	
+SELECT MAX(sr.SECURITY_RULE_NAME) AS name,COUNT(sr.SECURITY_RULE_ID) AS cnt FROM hd_table_columns_task c
+
+LEFT JOIN hd_table_task tt ON c.`TABLE_ID` = tt.`TABLE_ID`
+
+LEFT JOIN hd_task t ON t.`ID` = tt.`TASK_ID`
+LEFT JOIN  hd_template_relation tr ON tr.TEMPLATE_ID=t.TEMPLATE_ID AND tr.ELEMENT_ID=c.ELEMENT_ID
+LEFT JOIN hd_security_rules sr ON tr.`SECURITY_RULE_ID` = sr.`SECURITY_RULE_ID`
+
+WHERE c.BUSSINE_TYPE='MASKING' 
+
+and c.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+ AND c.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')   
+
+GROUP BY sr.SECURITY_RULE_ID
+ORDER BY COUNT(sr.SECURITY_RULE_ID) DESC LIMIT 0, 10
+  	
+	]]>
+  </select>
+  
+  <!-- 算法使用情况统计 -->
+  <select id="getMethodUsedStatistics" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT 
+  		t.id,
+		t.NAME AS NAME,
+		t.db_name,
+		t.db_user,
+		t.tbl_name,
+		t.col_name,
+		t.meth_name,
+		t._parentId
+  	FROM hd_methodUsed t
+	WHERE  t.NAME IS NOT NULL
+	AND t.meth_name IS NOT NULL
+	 AND  t.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+	  AND t.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')   	
+	ORDER BY t.NAME,t._parentId
+	]]>
+  </select>
+
+
+
+
+    <!-- 敏感信息使用情况 -->
+    <select id="getMinGanStatistics" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+
+
+        select name,cnt from (
+                          SELECT MAX(sr.element_name) AS name,COUNT(sr.ELEMENT_ID) AS cnt FROM hd_table_columns_task c
+                                                                                                   LEFT JOIN hd_table_task tt ON c.`TABLE_ID` = tt.`TABLE_ID`
+                                                                                                   LEFT JOIN hd_task t ON t.`ID` = tt.`TASK_ID`
+                                                                                                   LEFT JOIN  hd_template_relation tr ON tr.TEMPLATE_ID=t.TEMPLATE_ID AND tr.ELEMENT_ID=c.ELEMENT_ID
+                                                                                                   LEFT JOIN hd_element_search_details sr ON tr.ELEMENT_ID = sr.ELEMENT_ID
+                          WHERE c.BUSSINE_TYPE='MASKING'
+ and c.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+  AND c.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+                          GROUP BY tr.ELEMENT_ID
+                          ORDER BY COUNT(tr.ELEMENT_ID) DESC ) a where a.name!='null' and name is not null
+
+
+
+        ]]>
+  </select>
+  
+</mapper>

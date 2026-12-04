@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ZxDbRuleMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ZxDbRule">
+    <result column="RULE_ID" jdbcType="VARCHAR" property="ruleId" />
+    <result column="SRC_ID" jdbcType="VARCHAR" property="srcId" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="DBSID" jdbcType="VARCHAR" property="dbsid" />
+    <result column="SCHEMA" jdbcType="VARCHAR" property="schema" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+  </resultMap>
+  <insert id="insert" parameterType="com.zhhr.entity.ZxDbRule">
+    insert into zx_db_rule (RULE_ID, SRC_ID, TASK_ID, 
+      DBSID, `SCHEMA`, TABLE_NAME, 
+      COLUMN_NAME)
+    values (#{ruleId,jdbcType=VARCHAR}, #{srcId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, 
+      #{dbsid,jdbcType=VARCHAR}, #{schema,jdbcType=VARCHAR}, #{tableName,jdbcType=VARCHAR}, 
+      #{columnName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ZxDbRule">
+    insert into zx_db_rule
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="ruleId != null">
+        RULE_ID,
+      </if>
+      <if test="srcId != null">
+        SRC_ID,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="dbsid != null">
+        DBSID,
+      </if>
+      <if test="schema != null">
+        `SCHEMA`,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="columnName != null">
+        COLUMN_NAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="ruleId != null">
+        #{ruleId,jdbcType=VARCHAR},
+      </if>
+      <if test="srcId != null">
+        #{srcId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="dbsid != null">
+        #{dbsid,jdbcType=VARCHAR},
+      </if>
+      <if test="schema != null">
+        #{schema,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnName != null">
+        #{columnName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  
+  <delete id="deleteByTaskId" parameterType="java.lang.String">
+  		delete from ZX_DB_RULE where task_id =#{taskId}
+  </delete>
+  
+  <select id="selectZxDbRuleBySrcId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select * from ZX_DB_RULE where SRC_ID =#{srcId}
+  </select>
+  
+   <select id="selectZxRule" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select * from ZX_DB_RULE where TASK_ID =#{taskId} and DBSID =#{databaseName}
+  </select>
+</mapper>

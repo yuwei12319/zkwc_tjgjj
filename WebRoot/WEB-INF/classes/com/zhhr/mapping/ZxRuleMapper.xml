@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ZxRuleMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ZxRule">
+    <result column="RULE_ID" jdbcType="VARCHAR" property="ruleId" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="FILE_ID" jdbcType="VARCHAR" property="fileId" />
+    <result column="FILE_NAME" jdbcType="VARCHAR" property="fileName" />
+    <result column="DATA_NAME" jdbcType="VARCHAR" property="dataName" />
+    <result column="DATA_TYPE" jdbcType="VARCHAR" property="dataType" />
+    <result column="DATA_INDEX" jdbcType="VARCHAR" property="dataIndex" />
+    <result column="DATA_RULE" jdbcType="VARCHAR" property="dataRule" />
+    <result column="DATA_ELSE" jdbcType="VARCHAR" property="dataElse" />
+  </resultMap>
+  <insert id="insert" parameterType="com.zhhr.entity.ZxRule">
+    insert into zx_rule (RULE_ID, TASK_ID, FILE_ID, 
+      FILE_NAME, DATA_NAME, DATA_TYPE, 
+      DATA_INDEX, DATA_RULE, DATA_ELSE
+      )
+    values (#{ruleId,jdbcType=VARCHAR}, #{taskId,jdbcType=VARCHAR}, #{fileId,jdbcType=VARCHAR}, 
+      #{fileName,jdbcType=VARCHAR}, #{dataName,jdbcType=VARCHAR}, #{dataType,jdbcType=VARCHAR}, 
+      #{dataIndex,jdbcType=VARCHAR}, #{dataRule,jdbcType=VARCHAR}, #{dataElse,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ZxRule">
+    insert into zx_rule
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="ruleId != null">
+        RULE_ID,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="fileId != null">
+        FILE_ID,
+      </if>
+      <if test="fileName != null">
+        FILE_NAME,
+      </if>
+      <if test="dataName != null">
+        DATA_NAME,
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE,
+      </if>
+      <if test="dataIndex != null">
+        DATA_INDEX,
+      </if>
+      <if test="dataRule != null">
+        DATA_RULE,
+      </if>
+      <if test="dataElse != null">
+        DATA_ELSE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="ruleId != null">
+        #{ruleId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileId != null">
+        #{fileId,jdbcType=VARCHAR},
+      </if>
+      <if test="fileName != null">
+        #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataName != null">
+        #{dataName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataType != null">
+        #{dataType,jdbcType=VARCHAR},
+      </if>
+      <if test="dataIndex != null">
+        #{dataIndex,jdbcType=VARCHAR},
+      </if>
+      <if test="dataRule != null">
+        #{dataRule,jdbcType=VARCHAR},
+      </if>
+      <if test="dataElse != null">
+        #{dataElse,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  
+  <delete id="deleteByTaskId" parameterType="java.lang.String">
+  		delete from zx_rule where task_id=#{taskId}
+  </delete>
+  
+  <select id="selectZxRuleByFileId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select * from zx_rule where FILE_ID=#{fileId}
+  </select>
+</mapper>

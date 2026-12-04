@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.LoginReportsMapper">
+  
+  <!-- 用户月度操作统计 -->
+  <select id="getUserOperation" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	
+  	SELECT DAY(t.RepDate) date, IFNULL(t1.cnt, 0) cnt, IFNULL(t2.cnt, 0) cnt1  FROM hd_date_dimension t
+	LEFT JOIN (
+	SELECT COUNT(1) AS cnt,DATE_FORMAT(START_DATE, '%Y-%m-%d') AS dt FROM hd_task   GROUP BY DATE_FORMAT(START_DATE, '%Y-%m-%d')
+	) t1 ON t.RepDate = t1.dt 
+	LEFT JOIN (
+	SELECT COUNT(1) AS cnt,DATE_FORMAT(START_DATE, '%Y-%m-%d') AS dt FROM hd_scan_task   GROUP BY DATE_FORMAT(START_DATE, '%Y-%m-%d')
+	) t2 ON t.RepDate = t2.dt
+	
+	  WHERE t.RepDate >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR}, '%Y-%m-%d')
+	   AND t.RepDate <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR}, '%Y-%m-%d')
+	 ORDER BY DAY(t.RepDate) ASC
+  	
+  	]]>
+  </select>
+  
+  <!-- 用户登录次数占比图 -->
+  <select id="getloginProportion" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  		
+	SELECT tm.value AS value,u.user_login as name FROM (	
+	SELECT COUNT(1) AS VALUE,user_id FROM hd_user_login  
+	WHERE 1=1 
+	AND login_date >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') AND login_date <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	GROUP BY user_id ) tm
+	RIGHT JOIN hd_users u ON u.USER_ID = tm.USER_ID
+	
+	]]>
+  </select>
+  
+  <!-- 任务执行详细情况 -->
+  <select id="getTaskDetailByUserId" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT 
+		t1.TASK_NAME,
+		(CASE t1.TASK_TYPE
+		WHEN 'DB_TO_DB' THEN '库到库'
+		WHEN 'DB_TO_FILE' THEN '库到文件' 
+		WHEN 'FILE_TO_DB' THEN '文件到库'
+		WHEN 'FILE_TO_FILE' THEN '文件到文件'
+		WHEN 'LOCALDB' THEN '本地库'
+		WHEN 'HDFS_TO_HDFS' THEN 'HDFS到HDFS'
+		END) AS TASK_TYPE,
+		t1.START_DATE,
+		t1.END_DATE,
+		(CASE t1.STATUS
+		WHEN 0 THEN '初始化'
+		WHEN 1 THEN '预处理中'
+		WHEN 2 THEN '预处理完成'
+		WHEN 3 THEN '执行中'
+		WHEN 4 THEN '成功'
+		WHEN 5 THEN '失败'
+		WHEN 6 THEN '暂停'
+		WHEN 7 THEN '停止'
+		WHEN 8 THEN ''
+		WHEN 9 THEN '完成有失败'
+		WHEN 10 THEN '预处理失败'
+		END) AS STATUS,
+		t2.USER_LOGIN,
+		(TIMESTAMPDIFF(SECOND,DATE_FORMAT(t1.START_DATE,'%Y-%m-%d %H:%i:%s'),DATE_FORMAT(t1.END_DATE,'%Y-%m-%d %H:%i:%s'))) AS CONSUMING,
+		t1.PRETREATMENT_COUNT,
+		t1.EXECUTE_COUNT
+	FROM 
+		hd_task t1
+	LEFT JOIN hd_users t2 ON t1.CREATED_BY = t2.USER_ID
+	WHERE 
+		 t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	]]>
+  </select>
+  
+</mapper>

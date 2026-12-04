@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TaskReportsMapper">
+  <!-- 任务执行占比 -->
+  <select id="getTaskExecProportion" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT 
+		t4.name AS name,
+		IFNULL(t5.value,0) AS value
+	FROM (
+		SELECT 
+			t3.* 
+		FROM hd_dictionary t3
+		WHERE 
+			t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+	) t4 RIGHT JOIN (
+		SELECT 
+			t1.CODE AS NAME,
+			COUNT(t1.CODE) AS VALUE 
+		FROM hd_dictionary t1
+		LEFT JOIN hd_task t2 ON t1.CODE = t2.TASK_TYPE
+		WHERE 
+			t1.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+			AND t2.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			AND t2.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		GROUP BY t1.CODE
+	) t5 ON t4.code = t5.name
+	UNION ALL
+	SELECT 
+		(CASE(t6.CONFIG_WAY)
+		WHEN '1' THEN '自动扫描'
+		WHEN '2' THEN '手动配置'
+		END) AS name,
+		COUNT(t6.CONFIG_WAY) AS value 
+	FROM hd_scan_task t6 
+	WHERE 
+		 t6.status !=0
+		AND t6.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+		AND t6.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+	GROUP BY t6.CONFIG_WAY
+	]]>
+  </select>
+  
+  <!-- 用户登录次数占比图 -->
+  <select id="getMonthlyTasks" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+		select t5.* from 	
+		 	(SELECT 
+				t2.dates,
+				IFNULL(t3.cnt,0) AS taskCnt,
+				IFNULL(t4.cnt,0) AS scanCnt
+			FROM (
+				SELECT 
+					CONCAT(YEAR(t1.RepDate),'-',MONTH(t1.RepDate))  AS dates
+				FROM hd_date_dimension t1 
+				WHERE 
+					t1.RepDate >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+					AND t1.RepDate <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				GROUP BY CONCAT(YEAR(t1.RepDate),'-',MONTH(t1.RepDate)) 
+				 
+			) t2 
+			LEFT JOIN (
+				SELECT 
+					COUNT(1) AS cnt,
+					CONCAT(YEAR(t1.CREATION_DATE),'-',MONTH(t1.CREATION_DATE))  AS dates
+				FROM hd_task t1 
+				WHERE 
+					t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+					AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				GROUP BY CONCAT(YEAR(t1.CREATION_DATE),'-',MONTH(t1.CREATION_DATE)) 
+			) t3 ON t2.dates = t3.dates
+			LEFT JOIN (
+				SELECT 
+					COUNT(1) AS cnt,
+					CONCAT(YEAR(t1.CREATION_DATE),'-',MONTH(t1.CREATION_DATE))  AS dates
+				FROM hd_scan_task t1 
+				WHERE 
+					t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')  
+					AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				GROUP BY CONCAT(YEAR(t1.CREATION_DATE),'-',MONTH(t1.CREATION_DATE)) 
+			) t4 ON t2.dates = t4.dates) t5 order by STR_TO_DATE(t5.dates,'%Y-%m')
+	]]>
+  </select>
+  
+  <!-- 任务执行详细情况 -->
+  <select id="getTaskExecDetail" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	select * from 
+	  	(SELECT 
+			t7.name,
+			t7.value,
+			t8.value AS total,
+			CONCAT(SUBSTR((t7.value / t8.value),1,4)*100,'%') AS prop
+		FROM (
+			SELECT 
+				t4.name AS NAME,
+				IFNULL(t5.value,0) AS VALUE
+			FROM (
+				SELECT 
+					t3.* 
+				FROM hd_dictionary t3
+				WHERE 
+					t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+			) t4 LEFT JOIN (
+				SELECT 
+					t1.CODE AS NAME,
+					COUNT(t1.CODE) AS VALUE 
+				FROM hd_dictionary t1
+				LEFT JOIN hd_task t2 ON t1.CODE = t2.TASK_TYPE
+				WHERE 
+					t1.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+					AND t2.status not in(0,1,2)
+					AND t2.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+					AND t2.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				GROUP BY t1.CODE
+			) t5 ON t4.code = t5.name
+			UNION ALL
+			SELECT 
+				(CASE(t6.CONFIG_WAY)
+				WHEN '1' THEN '自动扫描'
+				WHEN '2' THEN '手动配置'
+				END) AS NAME,
+				COUNT(t6.CONFIG_WAY) AS VALUE 
+			FROM hd_scan_task t6 
+			WHERE 
+				t6.status !=0
+				AND t6.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+				AND t6.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+			GROUP BY t6.CONFIG_WAY
+		) t7 LEFT JOIN (
+			SELECT 
+				t4.name AS NAME,
+				IFNULL(t5.value,0) AS VALUE
+			FROM (
+				SELECT 
+					t3.* 
+				FROM hd_dictionary t3
+				WHERE 
+					t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+			) t4 LEFT JOIN (
+				SELECT 
+					t1.CODE AS NAME,
+					COUNT(t1.CODE) AS VALUE 
+				FROM hd_dictionary t1
+				LEFT JOIN hd_task t2 ON t1.CODE = t2.TASK_TYPE
+				WHERE 
+					t1.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+					AND t2.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+					AND t2.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				GROUP BY t1.CODE
+			) t5 ON t4.code = t5.name
+			UNION ALL
+			SELECT 
+				(CASE(t6.CONFIG_WAY)
+				WHEN '1' THEN '自动扫描'
+				WHEN '2' THEN '手动配置'
+				END) AS NAME,
+				COUNT(t6.CONFIG_WAY) AS VALUE 
+			FROM hd_scan_task t6 
+			WHERE 
+				t6.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d')
+				AND t6.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+			GROUP BY t6.CONFIG_WAY
+		) t8 ON t7.name = t8.name)t9 where t9.total>0
+	]]>
+  </select>
+  
+  <!-- 任务详细脱敏量占比 -->
+  <select id="getDesensQuantityDetail" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT 
+		t4.name AS name,
+		IFNULL(t5.value,0) AS value
+	FROM (
+		SELECT 
+			t3.* 
+		FROM hd_dictionary t3
+		WHERE 
+			t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+	) t4 RIGHT JOIN (
+		SELECT 
+			t1.CODE AS NAME,
+			COUNT(t1.CODE) AS VALUE 
+		FROM hd_dictionary t1
+		LEFT JOIN hd_task t2 ON t1.CODE = t2.TASK_TYPE
+		WHERE 
+			t1.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+			AND t2.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			AND t2.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		GROUP BY t1.CODE
+	) t5 ON t4.code = t5.name
+	]]>
+  </select>
+  
+  <!-- 脱敏任务成功失败量 -->
+  <select id="getSuccessAndFailure" parameterType="java.util.HashMap" resultType="java.util.HashMap">
+  	<![CDATA[
+  	SELECT t5.* FROM
+  	(SELECT 
+		t3.name,
+		t3.code,
+		IFNULL(t2.cnt,0) AS successCnt,
+		IFNULL(t4.cnt,0) AS errorCnt
+	FROM(
+		SELECT 
+			t3.* 
+		FROM hd_dictionary t3
+		WHERE 
+			t3.PARENT_ID IN (SELECT t.id FROM hd_dictionary t WHERE t.code = 'taskType')
+	) t3 
+	LEFT JOIN (
+		SELECT 
+			t1.TASK_TYPE,
+			COUNT(t1.TASK_TYPE) AS cnt
+		FROM hd_task t1 WHERE t1.STATUS = 4
+			AND t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		GROUP BY t1.TASK_TYPE
+	) t2 ON t3.code = t2.task_type
+	LEFT JOIN (
+		SELECT 
+			t1.TASK_TYPE,
+			COUNT(t1.TASK_TYPE) AS cnt
+		FROM hd_task t1 
+		WHERE 
+			(t1.STATUS = 5
+			OR t1.STATUS = 9)
+			AND t1.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 
+			AND t1.CREATION_DATE <= DATE_FORMAT(#{endDate,jdbcType=VARCHAR},'%Y-%m-%d')
+		GROUP BY t1.TASK_TYPE
+	) t4 ON t4.task_type = t3.code) t5 WHERE (t5.successCnt+t5.errorCnt)>0
+	]]>
+  </select>
+</mapper>

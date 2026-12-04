@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.DesensFlowMapper">
+
+    <select id="desensFlowQuery" resultType="java.util.LinkedHashMap">
+        select distinct d.dsdcode as 'dsdCode',
+        REPLACE(IFNULL(d.sjyt,''),',','，') as 'usage',
+        d.xm_xz as 'projectNo',
+        x.xmname as 'projectName',
+        IFNULL(d.createname,'') as 'creatorName',
+        IFNULL(bb.jsjl,'') as 'manager',
+        case when d.xm_sss='glteam' then '管理系统室'
+        when d.xm_sss='sjteam' then '数据应用室'
+        when d.xm_sss='ptteam' then '平台研发室'
+        when d.xm_sss='pfteam' then '批发应用团队'
+        when d.xm_sss='lsteam' then '零售应用团队'
+        when d.xm_sss='hxteam' then '核心系统室'
+        when d.xm_sss='cszxteam' then '测试中心'
+        when d.xm_sss='ptjgteam' then '平台架构研发团队'
+        when d.xm_sss='xtbgteam' then '协同办公研发团队'
+        when d.xm_sss='sjptteam' then '数据平台研发团队'
+        when d.xm_sss='fxglteam' then '风险管理研发团队'
+        when d.xm_sss='jrscteam' then '金融市场研发团队'
+        when d.xm_sss='phxdteam' then  '普惠信贷研发团队'
+        when d.xm_sss='dgjcyqdteam' then'对公基础与渠道研发团队'
+        when d.xm_sss='lskhjyteam' then '零售客户经营研发团队'
+        when d.xm_sss='hxyzfteam' then '核心与支付研发团队'
+        when d.xm_sss='lsjcyqdteam' then '零售基础与渠道研发团队'
+        when d.xm_sss='lsxdteam' then '零售信贷研发团队'
+        when d.xm_sss='tcglteam' then '统筹管理室'
+        else ''
+        end as 'team',
+        w.nodename as 'nodeName',
+        DATE_FORMAT(wtodo.begintime,'%Y-%m-%d %H:%i:%s') as 'beginTime',
+        IFNULL(d.del_date,'') as 'dataPreDeleteDate',
+        if(zztime is null,'否','是') as 'isDesensitize',
+        IFNULL(bb.zztime,'') as  'tmExecuteTime',
+        IFNULL(bb.jsr,'') as 'dataReceiver',
+        IFNULL(bb.jstime,'') as 'dataReceiveTime',
+        if(deltime is null,'否','是') as 'isDestroy',
+        IFNULL(bb.delr,'') as 'dataDeleter',
+        if(w.nodename='数据删除','',IFNULL(bb.deltime,'')) as 'dataDeleteDate'
+        from a_daoshudan d, a_bas_proinfo x, wf_instance w,
+        (select instanceid, max(jsjl) jsjl, max(jsr) jsr, max(delr) delr, max(zztime) zztime, max(fhtime) fhtime, max(jstime) jstime, max(sctime) deltime
+        from (select instanceid,nodename,actorname jsjl,null jsr,null delr,null jstime,null sctime,null zztime,null fhtime
+        from wf_done where nodename in ('完善导数单(技术经理)') union all
+        select instanceid,nodename,null jsjl,actorname jsr,null delr,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') jstime,null sctime,null zztime,null fhtime
+        from wf_done where nodename in ('数据接收(技术经理)') union all
+        select instanceid,nodename,null jsjl,null jsr,actorname delr,null jstime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') sctime,null zztime,null fhtime
+        from wf_done where nodename in ('数据删除') union all
+        select instanceid,nodename,null jsjl,null jsr,null delr,null jstime,null sctime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') zztime,null fhtime
+        from wf_done where nodename in ('执行脱敏程序') union all
+        select instanceid,nodename,null jsjl,null jsr,null delr,null jstime,null sctime,null zztime,DATE_FORMAT(endtime,'%Y-%m-%d %H:%i:%s') fhtime
+        from wf_done where nodename in ('脱敏复核人复核')
+        ) aa group by instanceid
+        ) bb  left join  wf_todo wtodo on wtodo.instanceid =  bb.instanceid where d.instanceid = w.instanceid and d.xm_xz = x.xmcode and d.instanceid = bb.instanceid
+        <if test="orgTag=='ZHJG'">and (d.orgTag is null or d.orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and d.orgTag = #{orgTag}</if>
+        <if test="orgTag=='ZHJG'">and (x.orgTag is null or x.orgTag = #{orgTag})</if>
+        <if test="orgTag!=null and !orgTag.isEmpty() and orgTag!='ZHJG'">and x.orgTag = #{orgTag}</if>
+        and d.createtime >= #{startDate} and d.createtime <![CDATA[<=]]> #{endDate}
+        <if test="deptTeam!=null and !deptTeam.isEmpty()">and d.xm_sss = #{deptTeam}</if>
+        <if test="statusName!=null and !statusName.isEmpty()">and w.nodename = #{statusName}</if>
+        <if test="dsdCode!=null and !dsdCode.isEmpty()">and d.dsdcode like CONCAT('%',#{dsdCode},'%') </if>
+        and w.nodename in ('数据接收(技术经理)','数据删除','结束','脱敏复核人复核') order by d.dsdcode desc
+    </select>
+
+</mapper>

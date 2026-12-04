@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.LoginSaveChangeMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.LoginSaveChange">
+    <id column="ID" jdbcType="VARCHAR" property="changeId" />
+    <id column="USER_ID" jdbcType="VARCHAR" property="changeUserId" />
+    <id column="USER_LOGIN" jdbcType="VARCHAR" property="changeUserLogin" />
+    <result column="USER_PASSWORD" jdbcType="VARCHAR" property="changeUserPassword" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="changeCreatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="changeCreationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="changeLastUpdateBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="changerLastUpdateDate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  
+
+ 
+  <insert id="insertSelective" parameterType="com.zhhr.entity.LoginSaveChange">
+    insert into hd_user_changepassword_history
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="changeId != null">
+        ID,
+      </if>
+      <if test="changeUserId != null">
+        USER_ID,
+      </if>
+      <if test="changeUserPassword != null">
+        USER_PASSWORD,
+      </if>
+        <if test="changeUserLogin != null">
+        USER_LOGIN,
+      </if>
+      <if test="changeCreationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="changeCreatedBy != null">
+        CREATED_BY,
+      </if>
+      <if test="changeLastUpdateBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="changerLastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+     <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="changeId != null">
+        #{changeId,jdbcType=VARCHAR},
+      </if>
+      <if test="changeUserId != null">
+        #{changeUserId,jdbcType=VARCHAR},
+      </if>
+      <if test="changeUserPassword != null">
+        #{changeUserPassword,jdbcType=VARCHAR},
+      </if>
+        <if test="changeUserLogin != null">
+        #{changeUserLogin,jdbcType=VARCHAR},
+      </if>
+      <if test="changeCreationDate != null">
+        #{changeCreationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="changeCreatedBy != null">
+        #{changeCreatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="changeLastUpdateBy!= null">
+        #{changeLastUpdateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="changerLastUpdateDate != null">
+        #{changerLastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+ <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+   
+select * from (
+     select *
+    from hd_user_changepassword_history
+    where USER_LOGIN = #{name,jdbcType=VARCHAR} and attribute1='Y'
+    
+    union all
+    
+      select *
+    from hd_user_changepassword_history
+    where USER_LOGIN = #{name,jdbcType=VARCHAR} 
+    
+) aa 
+ limit 1
+    
+    
+    
+    
+ </select>
+ <update id="updateByName"   parameterType="java.util.Map">
+     update hd_user_changepassword_history set attribute1= #{value,jdbcType=VARCHAR},
+     CREATION_DATE=#{time,jdbcType=TIMESTAMP}
+      where USER_LOGIN = #{name,jdbcType=VARCHAR}
+ </update>
+ <delete id="deleteByName" parameterType="java.lang.String">
+   delete  from hd_user_changepassword_history
+   where USER_LOGIN = #{name,jdbcType=VARCHAR}
+ </delete>
+</mapper>

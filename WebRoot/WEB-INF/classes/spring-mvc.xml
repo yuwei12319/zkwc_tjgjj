@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<beans xmlns="http://www.springframework.org/schema/beans"  
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xmlns:p="http://www.springframework.org/schema/p"  
+    xmlns:context="http://www.springframework.org/schema/context"  
+    xmlns:mvc="http://www.springframework.org/schema/mvc"  
+    xmlns:util="http://www.springframework.org/schema/util"
+    xmlns:task="http://www.springframework.org/schema/task" 
+    xsi:schemaLocation="http://www.springframework.org/schema/beans    
+                        http://www.springframework.org/schema/beans/spring-beans-3.1.xsd    
+                        http://www.springframework.org/schema/context    
+                        http://www.springframework.org/schema/context/spring-context-3.1.xsd    
+                        http://www.springframework.org/schema/mvc    
+                        http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd
+                        http://www.springframework.org/schema/util
+    					http://www.springframework.org/schema/util/spring-util-3.0.xsd
+    					http://www.springframework.org/schema/task
+    					http://www.springframework.org/schema/task/spring-task-3.0.xsd">  
+    <!-- 自动扫描该包，使SpringMVC认为包下用了@controller注解的类是控制器 -->
+    <context:component-scan base-package="com.zhhr.controller_http" />
+    <context:component-scan base-package="com.zhhr.controller" />
+    <context:component-scan base-package="com.zhhr.controller_cli" />
+  
+    <context:component-scan base-package="com.zhhr.dao" />
+    <context:component-scan base-package="com.zhhr.service_cli.imp" />
+    <context:component-scan base-package="com.zhhr.quartz" />
+    <context:component-scan base-package="com.zhhr.service.*" />
+    
+    <!-- 避免IE执行AJAX时，返回JSON出现下载文件 -->
+    <bean id="mappingJacksonHttpMessageConverter"  
+        class="org.springframework.http.converter.json.MappingJacksonHttpMessageConverter">  
+        <property name="supportedMediaTypes">  
+            <list>
+                <value>text/html;charset=UTF-8</value>  
+            </list>  
+        </property>  
+    </bean>
+    
+    <mvc:annotation-driven/>
+    <!-- 启动SpringMVC的注解功能，完成请求和注解POJO的映射 -->  
+    <bean  
+        class="org.springframework.web.servlet.mvc.annotation.AnnotationMethodHandlerAdapter">  
+        <property name="messageConverters">  
+            <list>  
+                <ref bean="mappingJacksonHttpMessageConverter" />  
+            </list>  
+        </property>  
+    </bean> 
+      
+    <!-- 定义跳转的文件的前后缀 ，视图模式配置-->  
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">  
+        <!-- 这里的配置我的理解是自动给后面action的方法return的字符串加上前缀和后缀，变成一个 可用的url地址 -->  
+        <property name="prefix" value="/" />  
+        <property name="suffix" value=".jsp" />
+    </bean>  
+
+
+	 <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+			<property name="maxUploadSize" value="1024000000"></property>
+			<property name="defaultEncoding" value="UTF-8"></property>
+	</bean> 
+	<!--分布式脱敏调用接口-->
+	<bean id="maskRPC" class="com.zhhr.rpc.MaskRPCImpl" />
+    <bean name="/maskRPC/maskingRPC.do" class="org.springframework.remoting.caucho.HessianServiceExporter">
+        <property name="service" ref="maskRPC"/>
+        <property name="serviceInterface" value="com.zhhr.rpc.IMaskRPC"/>
+    </bean>
+	<mvc:interceptors>
+		<!-- 配置自定义的拦截器 记录用户行为日志-->
+		<mvc:interceptor>
+		<mvc:mapping path="/**/*.do"/>
+		<mvc:exclude-mapping path="/sys/dict/getDict.do"/> 
+		 <mvc:exclude-mapping path="/taskRPC/maskingRPC.do" />
+		<bean class="com.zhhr.filter.UserbehaviorInterceptor"></bean>
+		</mvc:interceptor>
+	</mvc:interceptors>
+	<util:properties id="commonConfig" location="classpath:common.properties"></util:properties>
+	
+	<!-- 定时任务 -->
+		
+	<!-- <task:scheduled-tasks> --> 
+     <!-- 定时扫描统计信息    */50 * * * * ?      0 15 10 ? * * 每天3点15分触发  -->  
+    <!--     <task:scheduled ref="taskJob" method="job1" cron="0 15 3 ? * *"/>-->   
+        
+     <!-- <task:scheduled ref="taskJob" method="job1" cron="*/50 * * * * ?"/> -->   
+  <!--<task:scheduled ref="taskJob2" method="job2" cron="*/60 * * * * ?"/> -->
+<!--<task:scheduled ref="taskJob2" method="job2" cron="0 */1 * * * *"/> -->
+
+<!--<task:scheduled ref="taskVPJob" method="taskVPJob" cron="0 */1 * * * *"/> -->
+
+		<!--  </task:scheduled-tasks> -->
+	 
+	 <!--<context:component-scan base-package="com.zhhr.quartz.ScanSummaryQuartzTask" />-->  
+<!-- #每周2,下午22点
+jobs.runTime=0 0 22 ? * TUE -->
+
+ <!--<context:component-scan base-package="com.zhhr.quartz.VPQuartzTask" /> -->  
+ 
+	 <!-- <context:component-scan base-package="com.zhhr.quartz.AutoDsdQuartzTask" /> -->  
+    
+</beans>

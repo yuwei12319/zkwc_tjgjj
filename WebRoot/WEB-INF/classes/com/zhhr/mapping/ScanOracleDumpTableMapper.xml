@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ScanOracleDumpTableMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ScanOracleDumpTable">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="FILEPATH" jdbcType="VARCHAR" property="filePath" />
+    <result column="TABOWNER" jdbcType="VARCHAR" property="tabowner" />
+    <result column="TABLENAME" jdbcType="VARCHAR" property="tablename" />
+    <result column="STARTDATAINDEX" jdbcType="INTEGER" property="startDataIndex" />
+    <result column="CREATTABLESQL" jdbcType="CLOB" property="creatTableSql" 
+    javaType="java.lang.String" typeHandler="org.apache.ibatis.type.ClobTypeHandler"/>
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, SCAN_TASK_ID, FILEPATH,TABOWNER, TABLENAME, STARTDATAINDEX, CREATTABLESQL,ATTRIBUTE8, ATTRIBUTE7, ATTRIBUTE6, 
+    ATTRIBUTE5, ATTRIBUTE4, ATTRIBUTE3, ATTRIBUTE2, ATTRIBUTE1, ATTRIBUTE9, ATTRIBUTE10
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_oracledump_table
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+    <select id="selectByScanTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_oracledump_table
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR} order by FILEPATH,TABOWNER,TABLENAME
+  </select>
+   <select id="getDumpTableByScanIdAndTableName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_scan_oracledump_table
+    where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR} and TABLENAME = #{tableName,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_scan_oracledump_table
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ScanTaskTables">
+    insert into hd_scan_oracledump_table
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID,
+      </if>
+      <if test="filePath != null">
+        FILEPATH,
+      </if>
+      <if test="tabowner != null">
+        TABOWNER,
+      </if>
+      <if test="tablename != null">
+        TABLENAME,
+      </if>
+      <if test="startDataIndex != null">
+        STARTDATAINDEX,
+      </if>
+       <if test="creatTableSql != null">
+        CREATTABLESQL,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="filePath != null">
+        #{filePath,jdbcType=VARCHAR},
+      </if>
+      <if test="tabowner != null">
+        #{tabowner,jdbcType=VARCHAR},
+      </if>
+      <if test="tablename != null">
+        #{tablename,jdbcType=VARCHAR},
+      </if>
+      <if test="startDataIndex != null">
+        #{startDataIndex,jdbcType=INTEGER},
+      </if>
+      <if test="creatTableSql != null">
+        #{creatTableSql,jdbcType=CLOB},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  
+  <!-- 根据scanTaskId 删除表数据 -->
+  <delete id="deleteByScanTaskId" parameterType="java.lang.String">
+    delete from hd_scan_oracledump_table
+    where SCAN_TASK_ID=#{scanTaskId}
+  </delete>
+ 
+  
+
+</mapper>

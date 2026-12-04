@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>新增文件目标</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 新增文件目标 -->
+		<div id="newFiles" class="easyui-window" title="新增文件目标" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:410px;">
+			<div class="tmcpLayout">	    	
+		    	<dl class="clearfix">
+		    		<dt>名称:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="text" name="name">
+		    			<span class="inputRequired"></span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>IP:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="text" name="name">
+		    			<span class="inputRequired"></span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>协议:</dt>
+		    		<dd>
+		    			<select class="easyui-combobox" name="language">
+		    				<option value="ar">FTP协议</option>
+		    				<option value="bg">NAS方式</option>
+		    			</select>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>用户名:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>密码:</dt>
+		    		<dd><input class="easyui-validatebox" type="password" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>路径:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>描述:</dt>
+		    		<dd><textarea name="message" style="height:60px;"></textarea></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>&nbsp;</dt>
+		    		<dd>
+		    			<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">测试连接</button>
+		    			<span class="linkSuccess">连接成功！</span>
+		    		</dd>
+		    	</dl>
+				<div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+		    </div>
+		</div>
+	</div>
+</body>
+</html>

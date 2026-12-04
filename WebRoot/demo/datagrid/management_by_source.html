@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>源管理</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >		
+		<div class="easyui-tabs managementObj" border="false" style="width:100%;height:100%">
+			<div title="数据库源" >
+				<table id="dg" fit="true" class="easyui-datagrid" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+				    <thead>
+						<tr>
+							<th field="ck" checkbox="true"></th>
+							<th data-options="field:'name',width:100">名称</th>
+							<th data-options="field:'IP',width:120">IP</th>
+							<th data-options="field:'type',width:120">数据库类型</th>
+							<th data-options="field:'port',width:120">端口</th>
+							<th data-options="field:'user',width:120">用户</th>
+							<th data-options="field:'time',width:120">时间</th>
+							<th data-options="field:'usericon',formatter:usericon,width:120">授权用户</th>
+							<th data-options="field:'operate',formatter:operate,width:120">操作</th>
+						</tr>
+				    </thead>
+				    <tbody>
+					</tbody>
+				</table>
+			</div>
+			<div title="文件源">
+				<table id="dg1" fit="true" class="easyui-datagrid" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+				    <thead>
+						<tr>
+							<th field="ck" checkbox="true"></th>
+							<th data-options="field:'name',width:100">名称</th>
+							<th data-options="field:'IP',width:120">IP</th>
+							<th data-options="field:'type',width:120">协议</th>
+							<th data-options="field:'path',width:120">路径</th>
+							<th data-options="field:'port',width:120">端口</th>
+							<th data-options="field:'user',width:120">用户</th>
+							<th data-options="field:'time',width:120">时间</th>
+							<th data-options="field:'usericon',formatter:usericon,width:120">授权用户</th>
+							<th data-options="field:'operate',formatter:operate,width:120">操作</th>
+						</tr>
+				    </thead>
+				    <tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>	
+	<script>		
+		var toolbar = [{
+			text:'增加',
+			iconCls:'icon-add',
+			handler:function(){alert("add")}
+		},{
+			text:'删除',
+			iconCls:'icon-cancel',
+			handler:function(){alert('cancel')}
+		},'-',{
+			text:'查询',
+			iconCls:'icon-search',
+			handler:function(){alert('search')}
+		}];
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"核心征管_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},	
+				{"name":"电子发票_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},
+				{"name":"核心征管_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},
+				{"name":"核心征管_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},
+				{"name":"核心征管_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},
+				{"name":"核心征管_测试","IP":"192.168.1.1","type":"Oracle","port":"1521","user":"contain","time":"2015/04/16 16:27","path":"/nas/ctais"},	
+			]
+		$('#dg,#dg1').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+		});
+		/*授权用户图标*/
+		function usericon(value, row, index){
+			return '<a href="#" onclick="includeUser()" class="operate-icon icon-userg">';  
+		}
+		/*目标管理添加操作图标*/
+		function operate(value, row, index) {  
+		    return '<a href="javascript:void(0)" class="operate-icon icon-edit"></a><a href="javascript:void(0)" onclick="" class="operate-icon icon-cancel"></a>';  
+		} 
+	</script>
+</body>
+</html>

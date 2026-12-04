@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>系统参数</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="系统参数" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:100">参数名</th>
+					<th data-options="field:'ident',width:120">参数标识</th>
+					<th data-options="field:'path',width:120">参数值</th>
+					<th data-options="field:'remark',width:120">备注</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+		<div id="tb" style="padding:5px;height:auto">
+			<div style="margin-bottom:5px">
+				<a href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true">新增</a>
+				<a href="#" class="easyui-linkbutton" iconCls="icon-edit" plain="true">编辑</a>
+				<a href="#" class="easyui-linkbutton" iconCls="icon-cancel" plain="true">删除</a>
+				<a href="#" class="easyui-linkbutton" iconCls="icon-search" plain="true">查询</a>
+			</div>
+			<div>
+				所属类型：
+				<select class="easyui-combobox" name="language">
+		    		<option value="ar">系统</option>
+		    		<option value="bg">扫描</option>
+		    		<option value="bg">脱敏执行</option>
+		    	</select>
+			</div>
+		</div>
+	</div>	
+	<script>		
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"日志","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"路径","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"邮件","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"路径","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"日志","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"邮件","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+				{"name":"日志","ident":"APPL_LOG_FILES_PATH","path":"/usr/tmp","remark":"存放日志文件路径"},	
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+			toolbar:"#tb" 
+		});
+	</script>
+</body>
+</html>

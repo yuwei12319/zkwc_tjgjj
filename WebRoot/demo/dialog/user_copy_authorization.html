@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户复制授权</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 用户-复制授权 -->
+		<div id="copyAuth" class="easyui-window" title="复制授权" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:487px;">
+			<div class="tmcpLayout">    
+			    <dl class="clearfix">
+			    	<dt>授权来源:</dt>
+			    	<dd>admin</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt class="marginTop">源：</dt>
+			    	<dd>		    		
+						<table border="0">
+							<tr><th>源权限</th><th>目标权限</th></tr>
+							<tr>
+								<td>
+									<div class="disableSelect marginRight" multiple size="5" name="list1">
+										<p value="11">源数据一</p>
+										<p value="12">源数据二</p>
+										<p value="13">源数据三</p>
+									</div>
+								</td>
+								<td>
+									<div class="disableSelect" multiple size="5" name="list2">
+										<p value="21">目标一 </p>
+										<p value="22">目标二 </p>
+										<p value="23">目标三 </p>
+									</div>
+								</td>
+							</tr>
+						</table>
+			    	</dd>
+			    </dl>
+			     <dl class="clearfix">
+			    	<dt class="marginTop">授权到：</dt>
+			    	<dd>		    		
+						<div class="containAuthBox">						
+							<label for="auth01"><input id="auth01" type="checkbox">Text</label>
+							<label for="auth02"><input id="auth02" type="checkbox">Tom</label>
+							<label for="auth03"><input id="auth03" type="checkbox">fettt</label>
+							<label for="auth04"><input id="auth04" type="checkbox">sfe</label>
+							<label for="auth05"><input id="auth05" type="checkbox">Text</label>
+							<label for="auth06"><input id="auth06" type="checkbox">safe</label>
+							<label for="auth07"><input id="auth07" type="checkbox">denil</label>
+							<label for="auth08"><input id="auth08" type="checkbox">Text</label>
+							<label for="auth09"><input id="auth09" type="checkbox">fef</label>
+						</div>
+			    	</dd>
+			    </dl>
+			    <div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

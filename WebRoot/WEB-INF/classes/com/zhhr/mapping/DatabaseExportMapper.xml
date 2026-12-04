@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhhr.dao.DatabaseExportMapper">
+    <resultMap id="ExportResultMap" type="com.zhhr.vo.DataBaseExportResultsBean">
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode" />
+        <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode" />
+        <result column="TABLE_VIEW_CODE" jdbcType="VARCHAR" property="tableviewCode" />
+        <result column="COLUMN_CODE" jdbcType="VARCHAR" property="columnCode" />
+        <result column="DESEN_TYPE" jdbcType="VARCHAR" property="desenType" />
+    </resultMap>
+    <sql id="Base_Column_List">
+        SYSTEM_CODE,DATABASE_CODE,TABLE_VIEW_CODE,COLUMN_CODE,DESEN_TYPE
+    </sql>
+    <select id="getDatabaseExport" resultMap="ExportResultMap">
+        select tpst.SYSTEM_CODE,tpdt.DATABASE_CODE,tptt.TABLE_VIEW_CODE,tpct.COLUMN_CODE,tpct.DESEN_TYPE from t_push_versionlist_tmp tpvt
+        inner join t_push_systemlist_tmp tpst on tpvt.VERSION_ID = tpst.VERSION_ID
+        inner join t_push_databaselist_tmp tpdt on tpst.SYSTEM_ID = tpdt.SYSTEM_ID
+        inner join t_push_tableviewlist_tmp tptt on tpdt.DATABASE_ID = tptt.DATABASE_ID
+        inner join t_push_columnlist_tmp tpct on tptt.TABLE_VIEW_ID = tpct.TABLE_VIEW_ID
+        where tptt.TABLE_VIEW_ID in
+        <foreach collection="cs" open="(" index="index" item="item" close=")" separator=",">
+            #{item}
+        </foreach>
+        ORDER BY  tpst.SYSTEM_CODE,tpdt.DATABASE_CODE,tptt.TABLE_VIEW_CODE,tpct.COLUMN_CODE
+    </select>
+    <select id="getDatabaseExportAll" resultMap="ExportResultMap">
+        select tpst.SYSTEM_CODE,tpdt.DATABASE_CODE,tptt.TABLE_VIEW_CODE,tpct.COLUMN_CODE,tpct.DESEN_TYPE from t_push_versionlist_tmp tpvt
+        inner join t_push_systemlist_tmp tpst on tpvt.VERSION_ID = tpst.VERSION_ID
+        inner join t_push_databaselist_tmp tpdt on tpst.SYSTEM_ID = tpdt.SYSTEM_ID
+        inner join t_push_tableviewlist_tmp tptt on tpdt.DATABASE_ID = tptt.DATABASE_ID
+        inner join t_push_columnlist_tmp tpct on tptt.TABLE_VIEW_ID = tpct.TABLE_VIEW_ID
+        ORDER BY  tpst.SYSTEM_CODE,tpdt.DATABASE_CODE,tptt.TABLE_VIEW_CODE,tpct.COLUMN_CODE
+    </select>
+</mapper>

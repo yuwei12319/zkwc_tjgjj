@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ParameterPluginMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Task">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="TASK_NO" jdbcType="VARCHAR" property="taskNo" />
+    <result column="TASK_NAME" jdbcType="VARCHAR" property="taskName" />
+    <result column="TASK_TYPE" jdbcType="VARCHAR" property="taskType" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="SCAN_TASK_ID" jdbcType="VARCHAR" property="scanTaskId" />
+    <result column="TEMPLATE_ID" jdbcType="VARCHAR" property="templateId" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="TRUNCATETGTDATA" jdbcType="INTEGER" property="truncatetgtdata" />
+    <result column="EXECUTE_TYPE" jdbcType="INTEGER" property="executeType" />
+    <result column="EXECUTE_WAY" jdbcType="INTEGER" property="executeWay" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="NEXT_TIME_EXECUTE_DATE" jdbcType="TIMESTAMP" property="nextTimeExecuteDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="SUM_TOTAL" jdbcType="INTEGER" property="sumTotal" />
+    <result column="COMPLETE_TOTAL" jdbcType="INTEGER" property="completeTotal" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="DROP_TMP" jdbcType="CHAR" property="dropTmp" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="REBUILD_TARGET" jdbcType="CHAR" property="rebuildTarget" />
+    <result column="SYN_TAG" jdbcType="CHAR" property="synTag" />
+    <result column="SPLIT_NUMBER" jdbcType="BIGINT" property="splitNumber" />
+    <result column="SUBMIT_NUMBER" jdbcType="BIGINT" property="submitNumber" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="SKIP_SUCCEED" jdbcType="CHAR" property="skipSucceed" />
+    <result column="PRETREATMENT_COUNT" jdbcType="INTEGER" property="pretreatmentCount" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="PRETREATMENT_LOCK" jdbcType="CHAR" property="pretreatmentLock" />
+    <result column="IS_RESUME" jdbcType="CHAR" property="isResume" />
+    <result column="SKIP_DIRTY_DATA" jdbcType="CHAR" property="skipDirtyData" />
+    <result column="SKIP_TMPTAB" jdbcType="CHAR" property="skipTmptab" />
+    <result column="IS_SYS_COUNT" jdbcType="CHAR" property="isSysCount" />
+    <result column="TGT_TMP_TABLE_SPACE" jdbcType="VARCHAR" property="tgtTmpTableSpace" />
+    <result column="RUN_MODE" jdbcType="VARCHAR" property="runMode" />
+    <result column="ALL_TAB" jdbcType="CHAR" property="allTab" />
+    <result column="TASK_HIS_ID" jdbcType="VARCHAR" property="taskHisId" />
+    <result column="hst.NAME" jdbcType="VARCHAR" property="hst.NAME" />
+  </resultMap>
+   <select id="getSubTaskPageSort" resultMap="BaseResultMap">
+      <if test="onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+      select hd.*,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+      </if>
+        <if test="onSortColumn =='SOURCE_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+       </if>
+        <if test="onSortColumn =='TARGET_ID'">
+           select hd.*,hst.NAME ,TIMESTAMPDIFF(SECOND,hd.start_date,hd.end_date) timeDiffent from hd_task hd 
+           left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+       </if>
+      
+      <if test="sOrt =='SOURCE_ID' ">
+      		left join hd_source_target_def hst on hd.SOURCE_ID = hst.SOURCE_TARGET_ID
+      </if>
+      <if test="sOrt =='TARGET_ID' ">
+      		left join hd_source_target_def hst on hd.TARGET_ID = hst.SOURCE_TARGET_ID
+      </if>      
+      where 1=1
+      <if test="taskName !=null and !taskName.isEmpty() ">
+                and hd.TASK_NAME like CONCAT('%',#{taskName},'%') 
+      </if> 
+      <if test="enforceStartDate !=null and !enforceStartDate.isEmpty() ">
+                and hd.START_DATE &gt; #{enforceStartDate,jdbcType=VARCHAR} 
+      </if>            
+      <if test="enforceEndDate !=null and !enforceEndDate.isEmpty() ">
+                and hd.END_DATE  &lt; #{enforceEndDate,jdbcType=VARCHAR} 
+      </if>  
+      <if test="status !=null and !status.isEmpty() ">
+                and hd.STATUS =#{status,jdbcType=VARCHAR} 
+      </if>
+      <if test="taskType !=null and !taskType.isEmpty() ">
+                and hd.TASK_TYPE =#{taskType,jdbcType=VARCHAR} 
+      </if>      
+      <if test="sourceOrTargetName !=null and !sourceOrTargetName.isEmpty() ">
+                and hst.NAME like CONCAT('%',#{sourceOrTargetName},'%') 
+      </if>          
+            and hd.CREATED_BY =#{userId}  AND hd.TASK_TYPE != 'FILE_IMPORT_DB'
+       <if test="onSortColumn !=null and !onSortColumn.isEmpty() and onSortColumn !='SOURCE_ID' and onSortColumn !='TARGET_ID'">
+            ORDER BY  ${onSortColumn}  ${onOrderColumn}
+       </if>  
+       <if test="onSortColumn =='SOURCE_ID' or onSortColumn =='TARGET_ID'">
+            ORDER BY  hst.NAME   ${onOrderColumn}
+       </if>  
+  </select>
+    <resultMap id="BaseResultMapTable" type="com.zhhr.entity.TableTask">
+    <id column="TABLE_ID" jdbcType="VARCHAR" property="tableId" />
+    <result column="TABLE_NO" jdbcType="VARCHAR" property="tableNo" />
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="SOURCE_ID" jdbcType="VARCHAR" property="sourceId" />
+    <result column="TARGET_ID" jdbcType="VARCHAR" property="targetId" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="CATEGORY" jdbcType="VARCHAR" property="category" />
+    <result column="SUBCATEGORY" jdbcType="VARCHAR" property="subcategory" />
+    <result column="TARGET_TABLE_OWNER" jdbcType="VARCHAR" property="targetTableOwner" />
+    <result column="TARGET_TABLE_NAME" jdbcType="VARCHAR" property="targetTableName" />
+    <result column="CREATE_TARGET_TAB" jdbcType="CHAR" property="createTargetTab" />
+    <result column="UNIQUE_KEY" jdbcType="CHAR" property="uniqueKey" />
+    <result column="SOURCE_COUNT" jdbcType="BIGINT" property="sourceCount" />
+    <result column="TARGET_COUNT" jdbcType="BIGINT" property="targetCount" />
+    <result column="STORE_SIZE" jdbcType="BIGINT" property="storeSize" />
+    <result column="SEQ_LEVEL" jdbcType="INTEGER" property="seqLevel" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="DISABLE_STATUS" jdbcType="INTEGER" property="disableStatus" />
+    <result column="MAIN_SUB_KEY" jdbcType="CHAR" property="mainSubKey" />
+    <result column="IDENTITY_INSERT_KEY" jdbcType="CHAR" property="identityInsertKey" />
+    <result column="PARTITION_TABLE" jdbcType="CHAR" property="partitionTable" />
+    <result column="RETMESSAGE" jdbcType="VARCHAR" property="retmessage" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="TABLESPACE" jdbcType="VARCHAR" property="tablespace" />
+    <result column="MASK_WAY" jdbcType="VARCHAR" property="maskWay" />
+    <result column="SYN_TAG" jdbcType="CHAR" property="synTag" />
+    <result column="EXECUTE_COUNT" jdbcType="INTEGER" property="executeCount" />
+    <result column="EXECUTE_CONDITION" jdbcType="VARCHAR" property="executeCondition" />
+    <result column="SPLIT_NUMBER" jdbcType="BIGINT" property="splitNumber" />
+    <result column="SUBMIT_NUMBER" jdbcType="BIGINT" property="submitNumber" />
+    <result column="LAST_ANALYZED" jdbcType="TIMESTAMP" property="lastAnalyzed" />
+    <result column="REBUILD_TARGET" jdbcType="CHAR" property="rebuildTarget" />
+    <result column="CHUNK_COUNT" jdbcType="INTEGER" property="chunkCount" />
+    <result column="BUSSINE_TYPE" jdbcType="VARCHAR" property="bussineType" />
+    <result column="THREAD_COUNT" jdbcType="INTEGER" property="threadCount" />
+    <result column="IS_RESUME" jdbcType="CHAR" property="isResume" />
+    <result column="SKIP_DIRTY_DATA" jdbcType="CHAR" property="skipDirtyData" />
+    <result column="SKIP_TMPTAB" jdbcType="CHAR" property="skipTmptab" />
+    <result column="IS_SYS_COUNT" jdbcType="CHAR" property="isSysCount" />
+    <result column="TGT_TMP_TABLE_SPACE" jdbcType="VARCHAR" property="tgtTmpTableSpace" />
+    <result column="DROP_TMP" jdbcType="CHAR" property="dropTmp" />
+    <result column="TABLE_HIS_ID" jdbcType="VARCHAR" property="tableHisId" />
+  </resultMap>
+  <select id="getTableByTaskId" resultMap="BaseResultMapTable">
+      select * from hd_table_task where TASK_ID=#{taskId} 
+      <!--  and  ((ATTRIBUTE8 is  null )|| (ATTRIBUTE8 ='')) -->
+  </select>
+  <select id="getTableByTaskIds" resultMap="BaseResultMapTable">
+      select * from hd_table_task where TASK_ID=#{taskId} ORDER BY STORE_SIZE  desc,TABLE_NAME
+      <!--  and  ((ATTRIBUTE8 is  null )|| (ATTRIBUTE8 ='')) -->
+  </select>
+  <!-- void updateTabletaskidByTaskid(@Param("listtableid")List<String> listtableid, @Param("taskid")String taskid); -->
+  <update id="updateTabletaskidByTaskid" parameterType="com.zhhr.entity.TableTask">
+    update hd_table_task 
+    <set>
+        <if test="taskid!=null">
+        TASK_ID=#{taskid,jdbcType=VARCHAR},
+        </if>
+        <if test="oldId!=null">
+        ATTRIBUTE8=#{oldId,jdbcType=VARCHAR},
+        </if>
+    </set>
+    where TABLE_ID  in
+     <foreach collection="listtableid" item="idArr" open="(" separator="," close=")">
+    	 #{idArr,jdbcType=VARCHAR}
+    </foreach> 
+  </update>
+  
+  <!-- void insertTask(@Param("task")Task task); -->
+    <insert id="insertTask" parameterType="com.zhhr.entity.Task">
+    insert into hd_task
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="taskNo != null">
+        TASK_NO,
+      </if>
+      <if test="taskName != null">
+        TASK_NAME,
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE,
+      </if>
+      <if test="sourceId != null">
+        SOURCE_ID,
+      </if>
+      <if test="targetId != null">
+        TARGET_ID,
+      </if>
+      <if test="scanTaskId != null">
+        SCAN_TASK_ID,
+      </if>
+      <if test="templateId != null">
+        TEMPLATE_ID,
+      </if>
+      <if test="threadCount != null">
+        THREAD_COUNT,
+      </if>
+      <if test="truncatetgtdata != null">
+        TRUNCATETGTDATA,
+      </if>
+      <if test="executeType != null">
+        EXECUTE_TYPE,
+      </if>
+      <if test="executeWay != null">
+        EXECUTE_WAY,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        NEXT_TIME_EXECUTE_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="sumTotal != null">
+        SUM_TOTAL,
+      </if>
+      <if test="completeTotal != null">
+        COMPLETE_TOTAL,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="dropTmp != null">
+        DROP_TMP,
+      </if>
+      <if test="executeCount != null">
+        EXECUTE_COUNT,
+      </if>
+      <if test="rebuildTarget != null">
+        REBUILD_TARGET,
+      </if>
+      <if test="synTag != null">
+        SYN_TAG,
+      </if>
+      <if test="splitNumber != null">
+        SPLIT_NUMBER,
+      </if>
+      <if test="submitNumber != null">
+        SUBMIT_NUMBER,
+      </if>
+      <if test="executeCondition != null">
+        EXECUTE_CONDITION,
+      </if>
+      <if test="skipSucceed != null">
+        SKIP_SUCCEED,
+      </if>
+      <if test="pretreatmentCount != null">
+        PRETREATMENT_COUNT,
+      </if>
+      <if test="retmessage != null">
+        RETMESSAGE,
+      </if>
+      <if test="pretreatmentLock != null">
+        PRETREATMENT_LOCK,
+      </if>
+      <if test="isResume != null">
+        IS_RESUME,
+      </if>
+      <if test="skipDirtyData != null">
+        SKIP_DIRTY_DATA,
+      </if>
+      <if test="skipTmptab != null">
+        SKIP_TMPTAB,
+      </if>
+      <if test="isSysCount != null">
+        IS_SYS_COUNT,
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        TGT_TMP_TABLE_SPACE,
+      </if>
+      <if test="runMode != null">
+        RUN_MODE,
+      </if>
+      <if test="allTab != null">
+        ALL_TAB,
+      </if>
+      <if test="taskHisId != null">
+        TASK_HIS_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="taskNo != null">
+        #{taskNo,jdbcType=VARCHAR},
+      </if>
+      <if test="taskName != null">
+        #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="taskType != null">
+        #{taskType,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceId != null">
+        #{sourceId,jdbcType=VARCHAR},
+      </if>
+      <if test="targetId != null">
+        #{targetId,jdbcType=VARCHAR},
+      </if>
+      <if test="scanTaskId != null">
+        #{scanTaskId,jdbcType=VARCHAR},
+      </if>
+      <if test="templateId != null">
+        #{templateId,jdbcType=VARCHAR},
+      </if>
+      <if test="threadCount != null">
+        #{threadCount,jdbcType=INTEGER},
+      </if>
+      <if test="truncatetgtdata != null">
+        #{truncatetgtdata,jdbcType=INTEGER},
+      </if>
+      <if test="executeType != null">
+        #{executeType,jdbcType=INTEGER},
+      </if>
+      <if test="executeWay != null">
+        #{executeWay,jdbcType=INTEGER},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="nextTimeExecuteDate != null">
+        #{nextTimeExecuteDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="sumTotal != null">
+        #{sumTotal,jdbcType=INTEGER},
+      </if>
+      <if test="completeTotal != null">
+        #{completeTotal,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="dropTmp != null">
+        #{dropTmp,jdbcType=CHAR},
+      </if>
+      <if test="executeCount != null">
+        #{executeCount,jdbcType=INTEGER},
+      </if>
+      <if test="rebuildTarget != null">
+        #{rebuildTarget,jdbcType=CHAR},
+      </if>
+      <if test="synTag != null">
+        #{synTag,jdbcType=CHAR},
+      </if>
+      <if test="splitNumber != null">
+        #{splitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="submitNumber != null">
+        #{submitNumber,jdbcType=BIGINT},
+      </if>
+      <if test="executeCondition != null">
+        #{executeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="skipSucceed != null">
+        #{skipSucceed,jdbcType=CHAR},
+      </if>
+      <if test="pretreatmentCount != null">
+        #{pretreatmentCount,jdbcType=INTEGER},
+      </if>
+      <if test="retmessage != null">
+        #{retmessage,jdbcType=VARCHAR},
+      </if>
+      <if test="pretreatmentLock != null">
+        #{pretreatmentLock,jdbcType=CHAR},
+      </if>
+      <if test="isResume != null">
+        #{isResume,jdbcType=CHAR},
+      </if>
+      <if test="skipDirtyData != null">
+        #{skipDirtyData,jdbcType=CHAR},
+      </if>
+      <if test="skipTmptab != null">
+        #{skipTmptab,jdbcType=CHAR},
+      </if>
+      <if test="isSysCount != null">
+        #{isSysCount,jdbcType=CHAR},
+      </if>
+      <if test="tgtTmpTableSpace != null">
+        #{tgtTmpTableSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="runMode != null">
+        #{runMode,jdbcType=VARCHAR},
+      </if>
+      <if test="allTab != null">
+        #{allTab,jdbcType=CHAR},
+      </if>
+      <if test="taskHisId != null">
+        #{taskHisId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- void deleteTaskById(@Param("oldId")String oldId); -->
+  <delete id="deleteTaskById" parameterType="com.zhhr.entity.Task">
+     delete from hd_task  where id=#{oldId}
+  </delete>
+   <select id="getTabledataByid"  parameterType="java.lang.String" resultType="int">
+   select count(*) from hd_table_task where  task_id=#{id}  
+   </select>
+  <select id="isParentTaskid" parameterType="com.zhhr.entity.Task" resultType="boolean">
+    select count(attribute8) from hd_task where id=#{taskId}
+  </select>
+  <select id="getParentId" parameterType="com.zhhr.entity.Task" resultType="string">
+    select attribute8 from hd_task where id=#{taskId}
+  </select>
+  <select id="isRunningBytaskid" parameterType="com.zhhr.entity.Task" resultType="int">
+    select count(*) from hd_task where attribute8=#{taskId} and status=3
+  </select>
+  <select id="getSubsetTaskid" parameterType="com.zhhr.entity.Task" resultType="string">
+    select id from hd_task where attribute8=#{taskId}
+  </select>
+  <select id="getTableTaskid" parameterType="com.zhhr.entity.TableTask" resultType="string">
+    select task_id from hd_table_task where attribute8=#{taskId}
+  </select>
+  <update id="updateTabletaskidByTaskid1" parameterType="com.zhhr.entity.TableTask">
+    update hd_table_task 
+    <set>
+        <if test="parentid!=null">
+        TASK_ID=#{parentid,jdbcType=VARCHAR}
+        </if>
+ <!--        <if test="userid!=null">
+        LAST_UPDATED_BY=#{userid,jdbcType=VARCHAR},
+        </if> -->
+   <!--      <if test="att==null">
+        attribute8=#{att,jdbcType=VARCHAR},
+        </if> -->
+    </set>
+    where task_id  in
+     <foreach collection="tableTaskid" item="idArr" open="(" separator="," close=")">
+    	 #{idArr,jdbcType=VARCHAR}
+    </foreach> 
+  </update>
+    <select id="checkBytaskid" parameterType="com.zhhr.entity.Task" resultType="int">
+    select DISTINCT status from hd_task where attribute8=#{parentid} 
+  </select>
+    <select id="getClobTableIdListByTaskid" resultMap="BaseResultMapTable">
+       SELECT tab.*  FROM hd_table_columns_task col, hd_table_task tab,hd_task t 
+	WHERE col.TABLE_ID=tab.TABLE_ID AND tab.TASK_ID=t.ID
+	AND t.ID=#{taskId,jdbcType=VARCHAR} 
+	AND (col.DATA_TYPE='CLOB' OR col.DATA_TYPE='BLOB')
+	ORDER BY TABLE_NAME
+  </select>
+
+  <select id="getTableidDatatypeBy" resultType="int" >
+  SELECT COUNT(*) FROM hd_table_columns_task WHERE TABLE_ID=#{tableId}
+	AND (DATA_TYPE='CLOB' OR DATA_TYPE='BLOB')
+  </select>
+  
+  
+  
+  
+   
+</mapper>

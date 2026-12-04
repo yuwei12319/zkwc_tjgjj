@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushVersionlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushVersionlistTmp">
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="VERSION_NUM" jdbcType="VARCHAR" property="versionNum"/>
+        <result column="VERSION_DESC" jdbcType="VARCHAR" property="versionDesc"/>
+        <result column="VERSION_TIME" jdbcType="VARCHAR" property="versionTime"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushVersionlistTmp">
+        insert into t_push_versionlist_tmp (VERSION_ID, VERSION_NUM, VERSION_DESC,
+                                            VERSION_TIME, SYSTEM_ID)
+        values (#{versionId,jdbcType=VARCHAR}, #{versionNum,jdbcType=VARCHAR}, #{versionDesc,jdbcType=VARCHAR},
+                #{versionTime,jdbcType=VARCHAR}, #{systemId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushVersionlistTmp">
+        insert into t_push_versionlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="versionNum != null">
+                VERSION_NUM,
+            </if>
+            <if test="versionDesc != null">
+                VERSION_DESC,
+            </if>
+            <if test="versionTime != null">
+                VERSION_TIME,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="versionNum != null">
+                #{versionNum,jdbcType=VARCHAR},
+            </if>
+            <if test="versionDesc != null">
+                #{versionDesc,jdbcType=VARCHAR},
+            </if>
+            <if test="versionTime != null">
+                #{versionTime,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_versionlist_tmp (VERSION_ID, VERSION_NUM, VERSION_DESC,
+        VERSION_TIME, SYSTEM_ID,CREATE_TIME)
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.versionNum,jdbcType=VARCHAR},
+            #{item.versionDesc,jdbcType=VARCHAR},
+            #{item.versionTime,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR},
+            #{item.createTime,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+    <select id="selectByVersionId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            VERSION_ID, VERSION_NUM, VERSION_DESC,
+            VERSION_TIME, SYSTEM_ID,CREATE_TIME
+        from t_push_versionlist_tmp
+        where VERSION_ID = #{versionId,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_versionlist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

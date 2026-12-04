@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.IndexPageMapper">
+
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.StatisticsData">
+        <result column="TYPE" jdbcType="VARCHAR" property="type" />
+        <result column="FIELD" jdbcType="VARCHAR" property="field" />
+        <result column="VALUE" jdbcType="VARCHAR" property="value" />
+        <result column="ORDER_NUM" jdbcType="INTEGER" property="orderNum" />
+    </resultMap>
+
+    <select id="selectDataByType" resultMap="BaseResultMap">
+        SELECT TYPE, FIELD, VALUE, ORDER_NUM FROM HD_STATISTICS_DATA WHERE TYPE = #{type}
+    </select>
+
+    <delete id="deleteData" parameterType="java.lang.String">
+        DELETE FROM HD_STATISTICS_DATA WHERE TYPE = #{type}
+    </delete>
+
+    <insert id="insertDataList">
+        INSERT INTO HD_STATISTICS_DATA (TYPE, FIELD, VALUE, ORDER_NUM, CREATE_TIME) VALUES
+        <foreach collection="dataList" item="data" separator=",">
+            (#{data.type}, #{data.field}, #{data.value}, #{data.orderNum}, #{data.creatTime})
+        </foreach>
+    </insert>
+
+    <select id="getTableAlias" resultType="java.lang.String">
+        select concat(d.code, ".", d.viewCode, '(', d.sysName, ".", d.tableName, ')') as name from
+        (select DISTINCT db.database_code code, sys.system_name sysName, sys.system_code, tab.table_view_name tableName, tab.table_view_code viewCode
+        from t_push_databaselist_tmp db, t_push_systemlist_tmp sys, t_push_tableviewlist_tmp tab
+         where db.system_id = sys.system_id and db.database_id = tab.database_id
+           and db.database_code = #{code} and tab.table_view_code = #{table} limit 1) d
+    </select>
+
+    <select id="getSystemAlias" resultType="java.lang.String">
+        select attribute2 as name from hd_source_target_def s where s.MEDIA_TYPE='DB' and name = #{name}
+    </select>
+
+</mapper>

@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.CompareDsdMetaResultMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.CompareDsdMetaResult">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="DSD_CODE" jdbcType="VARCHAR" property="dsdCode" />
+    <result column="DSD_FILE_ID" jdbcType="VARCHAR" property="dsdFileId" />
+    <result column="COMPARE_RESULT" jdbcType="VARCHAR" property="compareResult" />
+    <result column="SYS_TEAM" jdbcType="VARCHAR" property="sysTeam" />
+    <result column="TQR" jdbcType="VARCHAR" property="tqr" />
+    <result column="JSJL" jdbcType="VARCHAR" property="jsjl" />
+    <result column="SYS_CODE" jdbcType="VARCHAR" property="sysCode" />
+    <result column="TABLE_OWNER" jdbcType="VARCHAR" property="tableOwner" />
+    <result column="SYS_NAME" jdbcType="VARCHAR" property="sysName" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_CN_NAME" jdbcType="VARCHAR" property="tableCnName" />
+    <result column="DSD_COLUMN_NAME" jdbcType="VARCHAR" property="dsdColumnName" />
+    <result column="META_COLUMN_NAME" jdbcType="VARCHAR" property="metaColumnName" />
+    <result column="COLUMN_CN_NAME" jdbcType="VARCHAR" property="columnCnName" />
+    <result column="ELEMENT_ID" jdbcType="VARCHAR" property="elementId" />
+    <result column="META_ELEMENT_NAME" jdbcType="VARCHAR" property="metaElementName" />
+    <result column="DSD_ELEMENT_NAME" jdbcType="VARCHAR" property="dsdElementName" />
+    <result column="SELECTED_ALGORITHM" jdbcType="VARCHAR" property="selectedAlgorithm" />
+    <result column="CHECK_DATE" jdbcType="TIMESTAMP" property="checkDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, DSD_CODE, DSD_FILE_ID, COMPARE_RESULT, SYS_TEAM, TQR, JSJL, SYS_CODE, TABLE_OWNER, 
+    SYS_NAME, TABLE_NAME, TABLE_CN_NAME, DSD_COLUMN_NAME, META_COLUMN_NAME, COLUMN_CN_NAME, 
+    ELEMENT_ID, META_ELEMENT_NAME, DSD_ELEMENT_NAME, SELECTED_ALGORITHM, CHECK_DATE, 
+    STATUS, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, 
+    ATTRIBUTE10, ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+    ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from compare_dsd_meta_result
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from compare_dsd_meta_result
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.CompareDsdMetaResult">
+    insert into compare_dsd_meta_result (ID, DSD_CODE, DSD_FILE_ID, 
+      COMPARE_RESULT, SYS_TEAM, TQR, 
+      JSJL, SYS_CODE, TABLE_OWNER, 
+      SYS_NAME, TABLE_NAME, TABLE_CN_NAME, 
+      DSD_COLUMN_NAME, META_COLUMN_NAME, COLUMN_CN_NAME, 
+      ELEMENT_ID, META_ELEMENT_NAME, DSD_ELEMENT_NAME, 
+      SELECTED_ALGORITHM, CHECK_DATE, STATUS, 
+      CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, 
+      LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE10, 
+      ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2, 
+      ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, 
+      ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8
+      )
+    values (#{id,jdbcType=VARCHAR}, #{dsdCode,jdbcType=VARCHAR}, #{dsdFileId,jdbcType=VARCHAR}, 
+      #{compareResult,jdbcType=VARCHAR}, #{sysTeam,jdbcType=VARCHAR}, #{tqr,jdbcType=VARCHAR}, 
+      #{jsjl,jdbcType=VARCHAR}, #{sysCode,jdbcType=VARCHAR}, #{tableOwner,jdbcType=VARCHAR}, 
+      #{sysName,jdbcType=VARCHAR}, #{tableName,jdbcType=VARCHAR}, #{tableCnName,jdbcType=VARCHAR}, 
+      #{dsdColumnName,jdbcType=VARCHAR}, #{metaColumnName,jdbcType=VARCHAR}, #{columnCnName,jdbcType=VARCHAR}, 
+      #{elementId,jdbcType=VARCHAR}, #{metaElementName,jdbcType=VARCHAR}, #{dsdElementName,jdbcType=VARCHAR}, 
+      #{selectedAlgorithm,jdbcType=VARCHAR}, #{checkDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, #{lastUpdatedBy,jdbcType=VARCHAR}, 
+      #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, #{attribute10,jdbcType=VARCHAR}, 
+      #{attribute9,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, 
+      #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, 
+      #{attribute6,jdbcType=VARCHAR}, #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.CompareDsdMetaResult">
+    insert into compare_dsd_meta_result
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="dsdCode != null">
+        DSD_CODE,
+      </if>
+      <if test="dsdFileId != null">
+        DSD_FILE_ID,
+      </if>
+      <if test="compareResult != null">
+        COMPARE_RESULT,
+      </if>
+      <if test="sysTeam != null">
+        SYS_TEAM,
+      </if>
+      <if test="tqr != null">
+        TQR,
+      </if>
+      <if test="jsjl != null">
+        JSJL,
+      </if>
+      <if test="sysCode != null">
+        SYS_CODE,
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER,
+      </if>
+      <if test="sysName != null">
+        SYS_NAME,
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME,
+      </if>
+      <if test="tableCnName != null">
+        TABLE_CN_NAME,
+      </if>
+      <if test="dsdColumnName != null">
+        DSD_COLUMN_NAME,
+      </if>
+      <if test="metaColumnName != null">
+        META_COLUMN_NAME,
+      </if>
+      <if test="columnCnName != null">
+        COLUMN_CN_NAME,
+      </if>
+      <if test="elementId != null">
+        ELEMENT_ID,
+      </if>
+      <if test="metaElementName != null">
+        META_ELEMENT_NAME,
+      </if>
+      <if test="dsdElementName != null">
+        DSD_ELEMENT_NAME,
+      </if>
+      <if test="selectedAlgorithm != null">
+        SELECTED_ALGORITHM,
+      </if>
+      <if test="checkDate != null">
+        CHECK_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdCode != null">
+        #{dsdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdFileId != null">
+        #{dsdFileId,jdbcType=VARCHAR},
+      </if>
+      <if test="compareResult != null">
+        #{compareResult,jdbcType=VARCHAR},
+      </if>
+      <if test="sysTeam != null">
+        #{sysTeam,jdbcType=VARCHAR},
+      </if>
+      <if test="tqr != null">
+        #{tqr,jdbcType=VARCHAR},
+      </if>
+      <if test="jsjl != null">
+        #{jsjl,jdbcType=VARCHAR},
+      </if>
+      <if test="sysCode != null">
+        #{sysCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="sysName != null">
+        #{sysName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableCnName != null">
+        #{tableCnName,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdColumnName != null">
+        #{dsdColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="metaColumnName != null">
+        #{metaColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnCnName != null">
+        #{columnCnName,jdbcType=VARCHAR},
+      </if>
+      <if test="elementId != null">
+        #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="metaElementName != null">
+        #{metaElementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdElementName != null">
+        #{dsdElementName,jdbcType=VARCHAR},
+      </if>
+      <if test="selectedAlgorithm != null">
+        #{selectedAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null">
+        #{checkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.CompareDsdMetaResult">
+    update compare_dsd_meta_result
+    <set>
+      <if test="dsdCode != null">
+        DSD_CODE = #{dsdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdFileId != null">
+        DSD_FILE_ID = #{dsdFileId,jdbcType=VARCHAR},
+      </if>
+      <if test="compareResult != null">
+        COMPARE_RESULT = #{compareResult,jdbcType=VARCHAR},
+      </if>
+      <if test="sysTeam != null">
+        SYS_TEAM = #{sysTeam,jdbcType=VARCHAR},
+      </if>
+      <if test="tqr != null">
+        TQR = #{tqr,jdbcType=VARCHAR},
+      </if>
+      <if test="jsjl != null">
+        JSJL = #{jsjl,jdbcType=VARCHAR},
+      </if>
+      <if test="sysCode != null">
+        SYS_CODE = #{sysCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tableOwner != null">
+        TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      </if>
+      <if test="sysName != null">
+        SYS_NAME = #{sysName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableCnName != null">
+        TABLE_CN_NAME = #{tableCnName,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdColumnName != null">
+        DSD_COLUMN_NAME = #{dsdColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="metaColumnName != null">
+        META_COLUMN_NAME = #{metaColumnName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnCnName != null">
+        COLUMN_CN_NAME = #{columnCnName,jdbcType=VARCHAR},
+      </if>
+      <if test="elementId != null">
+        ELEMENT_ID = #{elementId,jdbcType=VARCHAR},
+      </if>
+      <if test="metaElementName != null">
+        META_ELEMENT_NAME = #{metaElementName,jdbcType=VARCHAR},
+      </if>
+      <if test="dsdElementName != null">
+        DSD_ELEMENT_NAME = #{dsdElementName,jdbcType=VARCHAR},
+      </if>
+      <if test="selectedAlgorithm != null">
+        SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null">
+        CHECK_DATE = #{checkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.CompareDsdMetaResult">
+    update compare_dsd_meta_result
+    set DSD_CODE = #{dsdCode,jdbcType=VARCHAR},
+      DSD_FILE_ID = #{dsdFileId,jdbcType=VARCHAR},
+      COMPARE_RESULT = #{compareResult,jdbcType=VARCHAR},
+      SYS_TEAM = #{sysTeam,jdbcType=VARCHAR},
+      TQR = #{tqr,jdbcType=VARCHAR},
+      JSJL = #{jsjl,jdbcType=VARCHAR},
+      SYS_CODE = #{sysCode,jdbcType=VARCHAR},
+      TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR},
+      SYS_NAME = #{sysName,jdbcType=VARCHAR},
+      TABLE_NAME = #{tableName,jdbcType=VARCHAR},
+      TABLE_CN_NAME = #{tableCnName,jdbcType=VARCHAR},
+      DSD_COLUMN_NAME = #{dsdColumnName,jdbcType=VARCHAR},
+      META_COLUMN_NAME = #{metaColumnName,jdbcType=VARCHAR},
+      COLUMN_CN_NAME = #{columnCnName,jdbcType=VARCHAR},
+      ELEMENT_ID = #{elementId,jdbcType=VARCHAR},
+      META_ELEMENT_NAME = #{metaElementName,jdbcType=VARCHAR},
+      DSD_ELEMENT_NAME = #{dsdElementName,jdbcType=VARCHAR},
+      SELECTED_ALGORITHM = #{selectedAlgorithm,jdbcType=VARCHAR},
+      CHECK_DATE = #{checkDate,jdbcType=TIMESTAMP},
+      STATUS = #{status,jdbcType=INTEGER},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <insert id="batchInsert" parameterType="java.util.List">
+    insert into compare_dsd_meta_result (ID, DSD_CODE, DSD_FILE_ID,
+    COMPARE_RESULT, SYS_TEAM, TQR,
+    JSJL, SYS_CODE, TABLE_OWNER,
+    SYS_NAME, TABLE_NAME, TABLE_CN_NAME,
+    DSD_COLUMN_NAME, META_COLUMN_NAME, COLUMN_CN_NAME,
+    ELEMENT_ID, META_ELEMENT_NAME, DSD_ELEMENT_NAME,
+    SELECTED_ALGORITHM, CHECK_DATE, STATUS,
+    CREATED_BY, CREATION_DATE, LAST_UPDATED_BY,
+    LAST_UPDATE_DATE, DESCRIPTION, ATTRIBUTE10,
+    ATTRIBUTE9, ATTRIBUTE1, ATTRIBUTE2,
+    ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5,
+    ATTRIBUTE6, ATTRIBUTE7, ATTRIBUTE8
+    )
+    values
+    <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+      (#{item.id,jdbcType=VARCHAR}, #{item.dsdCode,jdbcType=VARCHAR}, #{item.dsdFileId,jdbcType=VARCHAR},
+      #{item.compareResult,jdbcType=VARCHAR}, #{item.sysTeam,jdbcType=VARCHAR}, #{item.tqr,jdbcType=VARCHAR},
+      #{item.jsjl,jdbcType=VARCHAR}, #{item.sysCode,jdbcType=VARCHAR}, #{item.tableOwner,jdbcType=VARCHAR},
+      #{item.sysName,jdbcType=VARCHAR}, #{item.tableName,jdbcType=VARCHAR}, #{item.tableCnName,jdbcType=VARCHAR},
+      #{item.dsdColumnName,jdbcType=VARCHAR}, #{item.metaColumnName,jdbcType=VARCHAR}, #{item.columnCnName,jdbcType=VARCHAR},
+      #{item.elementId,jdbcType=VARCHAR}, #{item.metaElementName,jdbcType=VARCHAR}, #{item.dsdElementName,jdbcType=VARCHAR},
+      #{item.selectedAlgorithm,jdbcType=VARCHAR}, #{item.checkDate,jdbcType=TIMESTAMP}, #{item.status,jdbcType=INTEGER},
+      #{item.createdBy,jdbcType=VARCHAR}, #{item.creationDate,jdbcType=TIMESTAMP}, #{item.lastUpdatedBy,jdbcType=VARCHAR},
+      #{item.lastUpdateDate,jdbcType=TIMESTAMP}, #{item.description,jdbcType=VARCHAR}, #{item.attribute10,jdbcType=VARCHAR},
+      #{item.attribute9,jdbcType=VARCHAR}, #{item.attribute1,jdbcType=VARCHAR}, #{item.attribute2,jdbcType=VARCHAR},
+      #{item.attribute3,jdbcType=VARCHAR}, #{item.attribute4,jdbcType=VARCHAR}, #{item.attribute5,jdbcType=VARCHAR},
+      #{item.attribute6,jdbcType=VARCHAR}, #{item.attribute7,jdbcType=VARCHAR}, #{item.attribute8,jdbcType=VARCHAR}
+      )
+    </foreach>
+  </insert>
+</mapper>

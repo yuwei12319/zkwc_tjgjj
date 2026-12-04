@@ -1,0 +1,988 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SourceTargetDefMapper">
+
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.SourceTargetDef">
+    <id column="SOURCE_TARGET_ID" jdbcType="VARCHAR" property="sourceTargetId" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="BUSINESS_TYPE" jdbcType="VARCHAR" property="businessType" />
+    <result column="MACHINE_NAME" jdbcType="VARCHAR" property="machineName" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DATABASE_NAME" jdbcType="VARCHAR" property="databaseName" />
+    <result column="PORT_NUMBER" jdbcType="INTEGER" property="portNumber" />
+    <result column="DATABASE_USER" jdbcType="VARCHAR" property="databaseUser" />
+    <result column="DATABASE_PASSWORD" jdbcType="VARCHAR" property="databasePassword" />
+    <result column="DATA_BASE" jdbcType="VARCHAR" property="dataBase" />
+    <result column="CONNECTWAY" jdbcType="CHAR" property="connectway" />
+    <result column="URL" jdbcType="VARCHAR" property="url" />
+    <result column="MEDIA_TYPE" jdbcType="VARCHAR" property="mediaType" />
+    <result column="FILE_PATH" jdbcType="VARCHAR" property="filePath" />
+    <result column="PROTOCOL" jdbcType="VARCHAR" property="protocol" />
+    <result column="FILE_SEPARATOR" jdbcType="VARCHAR" property="fileSeparator" />
+    <result column="CONFIG_FILE_URL" jdbcType="VARCHAR" property="configFileUrl" />
+    <result column="FILE_CHARSET" jdbcType="VARCHAR" property="fileCharset" />
+    <result column="TYPE" jdbcType="INTEGER" property="type" />
+    <result column="DB_VERSION" jdbcType="VARCHAR" property="dbVersion" />
+    <result column="FILE_HEADER" jdbcType="CHAR" property="fileHeader" />
+    <result column="FILE_SUFFIX" jdbcType="VARCHAR" property="fileSuffix" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+    <result column="MAX_CONNECT_COUNT" jdbcType="INTEGER" property="maxConnectCount" />
+    <result column="SESSION_CONNECT_COUNT" jdbcType="INTEGER" property="sessionConnectCount" />
+    <result column="MAX_DBCURSOR_COUNT" jdbcType="INTEGER" property="maxDbcursorCount" />
+    <result column="SESSION_DBCURSOR_COUNT" jdbcType="INTEGER" property="sessionDbcursorCount" />
+    <result column="IS_ENCRYPT" jdbcType="CHAR" property="isEncrypt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SOURCE_TARGET_ID, NAME, BUSINESS_TYPE, MACHINE_NAME, IP_ADDRESS, DATABASE_NAME, PORT_NUMBER, 
+    DATABASE_USER, DATABASE_PASSWORD, DATA_BASE, CONNECTWAY, URL, MEDIA_TYPE, FILE_PATH, 
+    PROTOCOL, FILE_SEPARATOR, CONFIG_FILE_URL, FILE_CHARSET, TYPE, DB_VERSION, FILE_HEADER, 
+    FILE_SUFFIX, CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, 
+    ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, ATTRIBUTE7, 
+    ATTRIBUTE8, ATTRIBUTE9, ATTRIBUTE10, MAX_CONNECT_COUNT, SESSION_CONNECT_COUNT, MAX_DBCURSOR_COUNT, 
+    SESSION_DBCURSOR_COUNT, IS_ENCRYPT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR}
+  </select>
+  <insert id="insert" parameterType="com.zhhr.entity.SourceTargetDef">
+    insert into hd_source_target_def (SOURCE_TARGET_ID, NAME, BUSINESS_TYPE, 
+      MACHINE_NAME, IP_ADDRESS, DATABASE_NAME, 
+      PORT_NUMBER, DATABASE_USER, DATABASE_PASSWORD, 
+      DATA_BASE, CONNECTWAY, URL, 
+      MEDIA_TYPE, FILE_PATH, PROTOCOL, 
+      FILE_SEPARATOR, CONFIG_FILE_URL, FILE_CHARSET, 
+      TYPE, DB_VERSION, FILE_HEADER, 
+      FILE_SUFFIX, CREATED_BY, CREATION_DATE, 
+      LAST_UPDATED_BY, LAST_UPDATE_DATE, DESCRIPTION, 
+      ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, 
+      ATTRIBUTE4, ATTRIBUTE5, ATTRIBUTE6, 
+      ATTRIBUTE7, ATTRIBUTE8, ATTRIBUTE9, 
+      ATTRIBUTE10, MAX_CONNECT_COUNT, SESSION_CONNECT_COUNT, 
+      MAX_DBCURSOR_COUNT, SESSION_DBCURSOR_COUNT, 
+      IS_ENCRYPT)
+    values (#{sourceTargetId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{businessType,jdbcType=VARCHAR}, 
+      #{machineName,jdbcType=VARCHAR}, #{ipAddress,jdbcType=VARCHAR}, #{databaseName,jdbcType=VARCHAR}, 
+      #{portNumber,jdbcType=INTEGER}, #{databaseUser,jdbcType=VARCHAR}, #{databasePassword,jdbcType=VARCHAR}, 
+      #{dataBase,jdbcType=VARCHAR}, #{connectway,jdbcType=CHAR}, #{url,jdbcType=VARCHAR}, 
+      #{mediaType,jdbcType=VARCHAR}, #{filePath,jdbcType=VARCHAR}, #{protocol,jdbcType=VARCHAR}, 
+      #{fileSeparator,jdbcType=VARCHAR}, #{configFileUrl,jdbcType=VARCHAR}, #{fileCharset,jdbcType=VARCHAR}, 
+      #{type,jdbcType=INTEGER}, #{dbVersion,jdbcType=VARCHAR}, #{fileHeader,jdbcType=CHAR}, 
+      #{fileSuffix,jdbcType=VARCHAR}, #{createdBy,jdbcType=VARCHAR}, #{creationDate,jdbcType=TIMESTAMP}, 
+      #{lastUpdatedBy,jdbcType=VARCHAR}, #{lastUpdateDate,jdbcType=TIMESTAMP}, #{description,jdbcType=VARCHAR}, 
+      #{attribute1,jdbcType=VARCHAR}, #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, 
+      #{attribute4,jdbcType=VARCHAR}, #{attribute5,jdbcType=VARCHAR}, #{attribute6,jdbcType=VARCHAR}, 
+      #{attribute7,jdbcType=VARCHAR}, #{attribute8,jdbcType=VARCHAR}, #{attribute9,jdbcType=VARCHAR}, 
+      #{attribute10,jdbcType=VARCHAR}, #{maxConnectCount,jdbcType=INTEGER}, #{sessionConnectCount,jdbcType=INTEGER}, 
+      #{maxDbcursorCount,jdbcType=INTEGER}, #{sessionDbcursorCount,jdbcType=INTEGER}, 
+      #{isEncrypt,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.SourceTargetDef">
+    insert into hd_source_target_def
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sourceTargetId != null">
+        SOURCE_TARGET_ID,
+      </if>
+      <if test="name != null">
+        NAME,
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE,
+      </if>
+      <if test="machineName != null">
+        MACHINE_NAME,
+      </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS,
+      </if>
+      <if test="databaseName != null">
+        DATABASE_NAME,
+      </if>
+      <if test="portNumber != null">
+        PORT_NUMBER,
+      </if>
+      <if test="databaseUser != null">
+        DATABASE_USER,
+      </if>
+      <if test="databasePassword != null">
+        DATABASE_PASSWORD,
+      </if>
+      <if test="dataBase != null">
+        DATA_BASE,
+      </if>
+      <if test="connectway != null">
+        CONNECTWAY,
+      </if>
+      <if test="url != null">
+        URL,
+      </if>
+      <if test="mediaType != null">
+        MEDIA_TYPE,
+      </if>
+      <if test="filePath != null">
+        FILE_PATH,
+      </if>
+      <if test="protocol != null">
+        PROTOCOL,
+      </if>
+      <if test="fileSeparator != null">
+        FILE_SEPARATOR,
+      </if>
+      <if test="configFileUrl != null">
+        CONFIG_FILE_URL,
+      </if>
+      <if test="fileCharset != null">
+        FILE_CHARSET,
+      </if>
+      <if test="type != null">
+        TYPE,
+      </if>
+      <if test="dbVersion != null">
+        DB_VERSION,
+      </if>
+      <if test="fileHeader != null">
+        FILE_HEADER,
+      </if>
+      <if test="fileSuffix != null">
+        FILE_SUFFIX,
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY,
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE,
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY,
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6,
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7,
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8,
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9,
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10,
+      </if>
+      <if test="maxConnectCount != null">
+        MAX_CONNECT_COUNT,
+      </if>
+      <if test="sessionConnectCount != null">
+        SESSION_CONNECT_COUNT,
+      </if>
+      <if test="maxDbcursorCount != null">
+        MAX_DBCURSOR_COUNT,
+      </if>
+      <if test="sessionDbcursorCount != null">
+        SESSION_DBCURSOR_COUNT,
+      </if>
+      <if test="isEncrypt != null">
+        IS_ENCRYPT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sourceTargetId != null">
+        #{sourceTargetId,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="machineName != null">
+        #{machineName,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="databaseName != null">
+        #{databaseName,jdbcType=VARCHAR},
+      </if>
+      <if test="portNumber != null">
+        #{portNumber,jdbcType=INTEGER},
+      </if>
+      <if test="databaseUser != null">
+        #{databaseUser,jdbcType=VARCHAR},
+      </if>
+      <if test="databasePassword != null">
+        #{databasePassword,jdbcType=VARCHAR},
+      </if>
+      <if test="dataBase != null">
+        #{dataBase,jdbcType=VARCHAR},
+      </if>
+      <if test="connectway != null">
+        #{connectway,jdbcType=CHAR},
+      </if>
+      <if test="url != null">
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="mediaType != null">
+        #{mediaType,jdbcType=VARCHAR},
+      </if>
+      <if test="filePath != null">
+        #{filePath,jdbcType=VARCHAR},
+      </if>
+      <if test="protocol != null">
+        #{protocol,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSeparator != null">
+        #{fileSeparator,jdbcType=VARCHAR},
+      </if>
+      <if test="configFileUrl != null">
+        #{configFileUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="fileCharset != null">
+        #{fileCharset,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="dbVersion != null">
+        #{dbVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="fileHeader != null">
+        #{fileHeader,jdbcType=CHAR},
+      </if>
+      <if test="fileSuffix != null">
+        #{fileSuffix,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="maxConnectCount != null">
+        #{maxConnectCount,jdbcType=INTEGER},
+      </if>
+      <if test="sessionConnectCount != null">
+        #{sessionConnectCount,jdbcType=INTEGER},
+      </if>
+      <if test="maxDbcursorCount != null">
+        #{maxDbcursorCount,jdbcType=INTEGER},
+      </if>
+      <if test="sessionDbcursorCount != null">
+        #{sessionDbcursorCount,jdbcType=INTEGER},
+      </if>
+      <if test="isEncrypt != null">
+        #{isEncrypt,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.SourceTargetDef">
+    update hd_source_target_def
+    <set>
+      <if test="name != null">
+        NAME = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="machineName != null">
+        MACHINE_NAME = #{machineName,jdbcType=VARCHAR},
+      </if>
+      <if test="ipAddress != null">
+        IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="databaseName != null">
+        DATABASE_NAME = #{databaseName,jdbcType=VARCHAR},
+      </if>
+      <if test="portNumber != null">
+        PORT_NUMBER = #{portNumber,jdbcType=INTEGER},
+      </if>
+      <if test="databaseUser != null">
+        DATABASE_USER = #{databaseUser,jdbcType=VARCHAR},
+      </if>
+      <if test="databasePassword != null">
+        DATABASE_PASSWORD = #{databasePassword,jdbcType=VARCHAR},
+      </if>
+      <if test="dataBase != null">
+        DATA_BASE = #{dataBase,jdbcType=VARCHAR},
+      </if>
+      <if test="connectway != null">
+        CONNECTWAY = #{connectway,jdbcType=CHAR},
+      </if>
+      <if test="url != null">
+        URL = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="mediaType != null">
+        MEDIA_TYPE = #{mediaType,jdbcType=VARCHAR},
+      </if>
+      <if test="filePath != null">
+        FILE_PATH = #{filePath,jdbcType=VARCHAR},
+      </if>
+      <if test="protocol != null">
+        PROTOCOL = #{protocol,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSeparator != null">
+        FILE_SEPARATOR = #{fileSeparator,jdbcType=VARCHAR},
+      </if>
+      <if test="configFileUrl != null">
+        CONFIG_FILE_URL = #{configFileUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="fileCharset != null">
+        FILE_CHARSET = #{fileCharset,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        TYPE = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="dbVersion != null">
+        DB_VERSION = #{dbVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="fileHeader != null">
+        FILE_HEADER = #{fileHeader,jdbcType=CHAR},
+      </if>
+      <if test="fileSuffix != null">
+        FILE_SUFFIX = #{fileSuffix,jdbcType=VARCHAR},
+      </if>
+      <if test="createdBy != null">
+        CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      </if>
+      <if test="creationDate != null">
+        CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdatedBy != null">
+        LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      </if>
+      <if test="lastUpdateDate != null">
+        LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute6 != null">
+        ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute7 != null">
+        ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute8 != null">
+        ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute9 != null">
+        ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute10 != null">
+        ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      </if>
+      <if test="maxConnectCount != null">
+        MAX_CONNECT_COUNT = #{maxConnectCount,jdbcType=INTEGER},
+      </if>
+      <if test="sessionConnectCount != null">
+        SESSION_CONNECT_COUNT = #{sessionConnectCount,jdbcType=INTEGER},
+      </if>
+      <if test="maxDbcursorCount != null">
+        MAX_DBCURSOR_COUNT = #{maxDbcursorCount,jdbcType=INTEGER},
+      </if>
+      <if test="sessionDbcursorCount != null">
+        SESSION_DBCURSOR_COUNT = #{sessionDbcursorCount,jdbcType=INTEGER},
+      </if>
+      <if test="isEncrypt != null">
+        IS_ENCRYPT = #{isEncrypt,jdbcType=CHAR},
+      </if>
+    </set>
+    where SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.SourceTargetDef">
+    update hd_source_target_def
+    set NAME = #{name,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      MACHINE_NAME = #{machineName,jdbcType=VARCHAR},
+      IP_ADDRESS = #{ipAddress,jdbcType=VARCHAR},
+      DATABASE_NAME = #{databaseName,jdbcType=VARCHAR},
+      PORT_NUMBER = #{portNumber,jdbcType=INTEGER},
+      DATABASE_USER = #{databaseUser,jdbcType=VARCHAR},
+      DATABASE_PASSWORD = #{databasePassword,jdbcType=VARCHAR},
+      DATA_BASE = #{dataBase,jdbcType=VARCHAR},
+      CONNECTWAY = #{connectway,jdbcType=CHAR},
+      URL = #{url,jdbcType=VARCHAR},
+      MEDIA_TYPE = #{mediaType,jdbcType=VARCHAR},
+      FILE_PATH = #{filePath,jdbcType=VARCHAR},
+      PROTOCOL = #{protocol,jdbcType=VARCHAR},
+      FILE_SEPARATOR = #{fileSeparator,jdbcType=VARCHAR},
+      CONFIG_FILE_URL = #{configFileUrl,jdbcType=VARCHAR},
+      FILE_CHARSET = #{fileCharset,jdbcType=VARCHAR},
+      TYPE = #{type,jdbcType=INTEGER},
+      DB_VERSION = #{dbVersion,jdbcType=VARCHAR},
+      FILE_HEADER = #{fileHeader,jdbcType=CHAR},
+      FILE_SUFFIX = #{fileSuffix,jdbcType=VARCHAR},
+      CREATED_BY = #{createdBy,jdbcType=VARCHAR},
+      CREATION_DATE = #{creationDate,jdbcType=TIMESTAMP},
+      LAST_UPDATED_BY = #{lastUpdatedBy,jdbcType=VARCHAR},
+      LAST_UPDATE_DATE = #{lastUpdateDate,jdbcType=TIMESTAMP},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      ATTRIBUTE6 = #{attribute6,jdbcType=VARCHAR},
+      ATTRIBUTE7 = #{attribute7,jdbcType=VARCHAR},
+      ATTRIBUTE8 = #{attribute8,jdbcType=VARCHAR},
+      ATTRIBUTE9 = #{attribute9,jdbcType=VARCHAR},
+      ATTRIBUTE10 = #{attribute10,jdbcType=VARCHAR},
+      MAX_CONNECT_COUNT = #{maxConnectCount,jdbcType=INTEGER},
+      SESSION_CONNECT_COUNT = #{sessionConnectCount,jdbcType=INTEGER},
+      MAX_DBCURSOR_COUNT = #{maxDbcursorCount,jdbcType=INTEGER},
+      SESSION_DBCURSOR_COUNT = #{sessionDbcursorCount,jdbcType=INTEGER},
+      IS_ENCRYPT = #{isEncrypt,jdbcType=CHAR}
+    where SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR}
+  </update>
+  
+  <resultMap id="BaseResultMap1" type="com.zhhr.entity.Users">
+    <id column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="USER_LOGIN" jdbcType="VARCHAR" property="userLogin" />
+    <result column="USER_PASSWORD" jdbcType="VARCHAR" property="userPassword" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="userName" />
+    <result column="USER_EMAIL" jdbcType="VARCHAR" property="userEmail" />
+    <result column="USER_PHONE" jdbcType="VARCHAR" property="userPhone" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="CUSTOMER_NAME" jdbcType="VARCHAR" property="customerName" />
+    <result column="CREATED_BY" jdbcType="VARCHAR" property="createdBy" />
+    <result column="CREATION_DATE" jdbcType="TIMESTAMP" property="creationDate" />
+    <result column="LAST_UPDATED_BY" jdbcType="VARCHAR" property="lastUpdatedBy" />
+    <result column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP" property="lastUpdateDate" />
+    <result column="IP_ADDRESS" jdbcType="VARCHAR" property="ipAddress" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="STATUS" jdbcType="CHAR" property="status" />
+    <result column="CHANGETEMPLATE" jdbcType="CHAR" property="changetemplate" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+    <result column="ATTRIBUTE6" jdbcType="VARCHAR" property="attribute6" />
+    <result column="ATTRIBUTE7" jdbcType="VARCHAR" property="attribute7" />
+    <result column="ATTRIBUTE8" jdbcType="VARCHAR" property="attribute8" />
+    <result column="ATTRIBUTE9" jdbcType="VARCHAR" property="attribute9" />
+    <result column="ATTRIBUTE10" jdbcType="VARCHAR" property="attribute10" />
+  </resultMap>  
+  <!-- 检索源授权用户 -->
+  <select id="selectWarrantUser" parameterType="java.lang.String" resultMap="BaseResultMap1">
+    select * from hd_users
+    where user_id in(select user_id from hd_source_user where 
+    SOURCE_TARGET_ID=#{sourceTargetId,jdbcType=VARCHAR})
+  </select>
+  
+  
+  <!-- 通过NAME检索源 -->    
+  <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = BINARY #{name} and SOURCE_TARGET_ID != #{sourceTargetId} and BUSINESS_TYPE = #{businessType}
+  </select>  
+  
+   <!-- 通过NAME、源和目标类型、介质类型检索源 -->    
+  <select id="selectByNameBusinessMedia" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = BINARY #{name} and SOURCE_TARGET_ID != #{sourceTargetId} and MEDIA_TYPE = #{mediaType}
+  </select>  
+  <!-- 通过IP、数据库名称、端口号和数据库用户检索源    民生模块使用-->
+  <select id="selectByIpDatabasePortUser" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where UPPER(IP_ADDRESS) = UPPER(#{ipAdress}) and UPPER(DATABASE_NAME) = UPPER(#{databaseName}) 
+      and UPPER(PORT_NUMBER) = UPPER(#{portNumber}) and UPPER(DATABASE_USER) = UPPER(#{databaseUser})
+      and UPPER(MEDIA_TYPE) = 'DB' and UPPER(BUSINESS_TYPE) = 'SOURCE' and SOURCE_TARGET_ID IN 
+     (select SOURCE_TARGET_ID from hd_source_user where USER_ID = #{userId})
+  </select> 
+  <!-- 通过姓名、IP、数据库名称、端口号和数据库用户检索源    民生模块使用-->
+  <select id="selectByNameIpDatabasePortUser" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where UPPER(name) = UPPER(#{name}) and UPPER(IP_ADDRESS) = UPPER(#{ipAdress}) and UPPER(DATABASE_NAME) = UPPER(#{databaseName}) 
+      and UPPER(PORT_NUMBER) = UPPER(#{portNumber}) and UPPER(DATABASE_USER) = UPPER(#{databaseUser})
+      and UPPER(MEDIA_TYPE) = 'DB' and UPPER(BUSINESS_TYPE) = 'SOURCE' and SOURCE_TARGET_ID IN 
+     (select SOURCE_TARGET_ID from hd_source_user where USER_ID = #{userId})
+  </select> 
+  <select id="selectTargetByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = #{name,jdbcType = VARCHAR}
+      and UPPER(MEDIA_TYPE) = 'FILE' and UPPER(BUSINESS_TYPE) = 'TARGET' 
+  </select>
+  <select id="selectTargetByNameAndUserId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = #{name,jdbcType = VARCHAR}
+      and UPPER(MEDIA_TYPE) = 'FILE' and UPPER(BUSINESS_TYPE) = 'TARGET' and SOURCE_TARGET_ID IN 
+     (select SOURCE_TARGET_ID from hd_source_user where USER_ID = #{userId,jdbcType = VARCHAR})
+  </select>
+  <!-- 删除源 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_source_target_def where SOURCE_TARGET_ID in 
+    <foreach collection="array" item="sourceTargetId" open="(" separator="," close=")">
+    	 #{sourceTargetId,jdbcType=VARCHAR}
+    </foreach>    
+  </delete>  
+  
+  <!-- 获取所有源目标 -->
+  <select id="getSourceTarget" resultMap="BaseResultMap">
+	select 
+	<include refid="Base_Column_List" />
+	from hd_source_target_def  	
+  </select>
+  
+  
+  <!-- 分页DB源 -->
+  <select id="getSourceDbPage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or data_base like CONCAT('%',#{name},'%') or port_number like CONCAT('%',#{name},'%')
+            or database_user like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='SOURCE' and MEDIA_TYPE = 'DB'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by ATTRIBUTE2,LAST_UPDATE_DATE desc
+  </select>  
+  
+  <!-- 分页DB目标 -->
+  <select id="getTargetDbPage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or data_base like CONCAT('%',#{name},'%') or port_number like CONCAT('%',#{name},'%')
+            or database_user like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='TARGET' and MEDIA_TYPE = 'DB'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc     		
+  </select> 
+
+  <!-- 分页File目标 -->
+  <select id="getTargetFilePage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='TARGET' and MEDIA_TYPE = 'FILE'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc         		
+  </select>  
+  
+   <!-- 分页SftpFile目标 -->
+  <select id="getTargetSftpFilePage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='TARGET' and MEDIA_TYPE = 'SFTP'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc         		
+  </select>  
+  <!-- 分页File源 -->
+  <select id="getSourceFilePage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='SOURCE' and MEDIA_TYPE = 'FILE'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc  
+  </select> 
+  
+  <!-- 分页sftpFile源 -->
+  <select id="getSourceSftpFilePage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='SOURCE' and MEDIA_TYPE = 'SFTP'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc  
+  </select> 
+  
+  <!-- 分页Hdfs源 -->
+  <select id="getSourceHdfsPage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%')
+            or port_number like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='SOURCE' and MEDIA_TYPE = 'HDFS'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc  
+  </select>   
+
+  <!-- 分页Hdfs目标 -->
+  <select id="getTargetHdfsPage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="name !=null and !name.isEmpty() ">
+            and (name like CONCAT('%',#{name},'%') or ip_address like CONCAT('%',#{name},'%')
+            or file_path like CONCAT('%',#{name},'%') or file_charset like CONCAT('%',#{name},'%')
+            or port_number like CONCAT('%',#{name},'%'))
+      </if>
+     		and BUSINESS_TYPE ='TARGET' and MEDIA_TYPE = 'HDFS'
+     		and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     		order by LAST_UPDATE_DATE desc  
+  </select>  
+       
+  <!-- 获取数据源Map --> 
+  <select id="getSourceList" resultType="java.util.HashMap">
+     select SOURCE_TARGET_ID sourceTargetId,`NAME`  DATA_BASE  from hd_source_target_def where BUSINESS_TYPE='SOURCE' and 
+     SOURCE_TARGET_ID in (select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+  </select>
+
+  <!-- 获取数据源描述为OLD --> 
+  <select id="getOldSourceList" resultType="java.util.HashMap">
+     select SOURCE_TARGET_ID sourceTargetId,`NAME` from hd_source_target_def where BUSINESS_TYPE='SOURCE' and 
+     SOURCE_TARGET_ID in (select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+     and (description='old' or description='OLD')
+  </select>  
+  
+  <!-- 加载数据源(下拉菜单,添加扫描任务) --> 
+  <select id="getAddScanSourceList" resultType="java.util.HashMap">
+	select SOURCE_TARGET_ID sourceTargetId,CONCAT(`NAME`,'--',(CASE media_type WHEN 'DB' THEN '数据库' ELSE '文件' END)) 'NAME'
+	from hd_source_target_def where BUSINESS_TYPE='SOURCE' and SOURCE_TARGET_ID in 
+	(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+  </select> 
+  
+  
+   <!-- 通过源和目标类型，介质类型得到 list  --> 
+  <select id="getSourceTargetDefFileList" resultMap="BaseResultMap">
+	 select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="businessType !=null and !businessType.isEmpty() ">
+           and BUSINESS_TYPE = #{businessType,jdbcType = VARCHAR}
+      </if>
+      <if test="mediaType !=null and !mediaType.isEmpty() ">
+            and MEDIA_TYPE in ('FILE','SFTP') 
+      </if> 
+      <if test="userId !=null and !userId.isEmpty() ">
+            and SOURCE_TARGET_ID in 
+            (select SOURCE_TARGET_ID from HD_SOURCE_USER where USER_ID=#{userId,jdbcType = VARCHAR})
+      </if>  
+      <if test="dataBase !=null and !dataBase.isEmpty() ">
+            and DATA_BASE = #{dataBase,jdbcType = VARCHAR}
+      </if>                 
+      order by CREATION_DATE desc
+  </select> 
+    <!-- 通过源和目标类型，介质类型得到 list  --> 
+  <select id="getSourceTargetDefList" resultMap="BaseResultMap">
+	 select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="businessType !=null and !businessType.isEmpty() ">
+           and BUSINESS_TYPE = #{businessType,jdbcType = VARCHAR}
+      </if>
+      <if test="mediaType !=null and !mediaType.isEmpty() ">
+            and MEDIA_TYPE = #{mediaType,jdbcType = VARCHAR}
+      </if> 
+      <if test="userId !=null and !userId.isEmpty() ">
+            and SOURCE_TARGET_ID in 
+            (select SOURCE_TARGET_ID from HD_SOURCE_USER where USER_ID=#{userId,jdbcType = VARCHAR})
+      </if>  
+      <if test="dataBase !=null and !dataBase.isEmpty() ">
+            and DATA_BASE = #{dataBase,jdbcType = VARCHAR}
+      </if>                 
+      order by CREATION_DATE desc
+  </select> 
+  
+  
+     <!-- 通过源和目标类型，FILE,SFTP类型得到 list  --> 
+  <select id="getSftpFileSourceTargetDefList" resultMap="BaseResultMap">
+	 select 
+      <include refid="Base_Column_List" />
+      from hd_source_target_def
+      where 1=1 
+      <if test="businessType !=null and !businessType.isEmpty() ">
+           and BUSINESS_TYPE = #{businessType,jdbcType = VARCHAR}
+      </if>
+      <if test="mediaType !=null and !mediaType.isEmpty() ">
+            and MEDIA_TYPE in ('FILE','SFTP') 
+       </if> 
+      <if test="userId !=null and !userId.isEmpty() ">
+            and SOURCE_TARGET_ID in 
+            (select SOURCE_TARGET_ID from HD_SOURCE_USER where USER_ID=#{userId,jdbcType = VARCHAR})
+      </if>  
+      <if test="dataBase !=null and !dataBase.isEmpty() ">
+            and DATA_BASE = #{dataBase,jdbcType = VARCHAR}
+      </if>                 
+      order by CREATION_DATE desc
+  </select> 
+  
+  <!-- zxs add 2017-1-5 -->
+  <select id="querySourceAndTargetByUserId" parameterType="java.lang.String" resultMap="BaseResultMap">
+  	 select b.* from hd_source_user a left JOIN  hd_source_target_def b on a.SOURCE_TARGET_ID =b.SOURCE_TARGET_ID  where a.USER_ID=#{userId,jdbcType=VARCHAR}
+  </select>
+  <!-- zxs add end  -->
+  
+  <!-- lgw 根据根据scanTaskId查询数据源与目标定义表中的数据 -->
+  <select id="getSourceTargetDefData" resultMap="BaseResultMap">
+  	SELECT * FROM hd_source_target_def 
+  	WHERE BUSINESS_TYPE = 'SOURCE' AND source_target_id = 
+  	(SELECT source_target_id FROM hd_scan_task WHERE scan_task_id = #{ScanTaskId,jdbcType = VARCHAR})
+  </select>
+  <!-- lgw 根据源名称查询 -->
+  <select id="selectSourceByName" resultMap="BaseResultMap">
+    SELECT * FROM hd_source_target_def 
+  	WHERE BUSINESS_TYPE = 'SOURCE' AND NAME = #{name,jdbcType = VARCHAR}
+  </select>
+  
+  
+  <!-- 临时 -->
+  <select id="getSource1" resultType="java.lang.String">
+     select  DATA_BASE  from hd_source_target_def where BUSINESS_TYPE='SOURCE' and 
+     SOURCE_TARGET_ID =#{sourceTargetId,jdbcType = VARCHAR}
+  </select>
+  <!-- 获取所有文件源-->
+  <select id="getFileSource"  resultMap="BaseResultMap">
+  	select * from hd_source_target_def where BUSINESS_TYPE = 'SOURCE' and MEDIA_TYPE = 'FILE' and 
+  	SOURCE_TARGET_ID in 
+	(select SOURCE_TARGET_ID from HD_SOURCE_USER where USER_ID=#{userId})
+	order by LAST_UPDATE_DATE desc
+  </select>
+  
+  
+  <select id="isFileOrDatabase"  parameterType="java.lang.String" resultType="java.lang.String">
+  	select MEDIA_TYPE  from hd_source_target_def where SOURCE_TARGET_ID =#{dataSourceId,jdbcType = VARCHAR}
+  </select>
+  
+    <!-- 获取数据源Map --> 
+  <select id="getTarget" resultType="java.util.HashMap">
+    select SOURCE_TARGET_ID sourceTargetId,CONCAT(`NAME`,'--',(CASE media_type WHEN 'DB' THEN '数据库' ELSE '文件' END)) 'NAME'
+	from hd_source_target_def where 1=1
+	<if test="businessType !=null and !businessType.isEmpty() ">
+     and BUSINESS_TYPE = #{businessType,jdbcType = VARCHAR}
+    </if>
+	and SOURCE_TARGET_ID in (select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
+	and data_base ='ORACLE'
+  </select>
+  
+  <select id="selectSourceTargetByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    st.* 
+    from hd_source_target_def st,hd_source_user su 
+    where st.source_target_id = su.source_target_id  
+     <if test="user_id !=null and !user_id.isEmpty() ">
+            and su.user_id = #{user_id,jdbcType = VARCHAR}
+      </if> 
+       <if test="business_type !=null and !business_type.isEmpty() ">
+            and st.business_type = #{business_type,jdbcType = VARCHAR}
+      </if> 
+       <if test="NAME !=null and !NAME.isEmpty() ">
+            and st.NAME = #{NAME,jdbcType = VARCHAR}
+      </if> 
+      <if test="DATA_BASE !=null and !DATA_BASE.isEmpty() ">
+            and st.DATA_BASE = #{DATA_BASE,jdbcType = VARCHAR}
+      </if> 
+  </select>
+  
+   <select id="selectFileSourceDef" resultMap="BaseResultMap">
+select * from hd_source_target_def where source_target_id in 
+(
+	select source_target_id from hd_scan_task where scan_task_id in 
+	(select distinct scan_task_id from hd_scan_results  where STATUS=3)
+) and media_type in ('FILE','SFTP')
+  </select>
+  
+    <select id="selectDBSourceDef" resultMap="BaseResultMap">
+select * from hd_source_target_def where source_target_id in 
+(
+	select source_target_id from hd_scan_task where scan_task_id in 
+	(select distinct scan_task_id from hd_scan_results  where STATUS=3)
+) and media_type in ('DB')
+  </select>
+  
+      <select id="selectBigDBSourceDef" resultMap="BaseResultMap">
+  select * from hd_source_target_def where source_target_id in 
+(
+	select source_target_id from hd_scan_task where scan_task_id in 
+	(select distinct scan_task_id from hd_scan_results  where STATUS=3)
+) and media_type='HDFS' or data_base ='HIVE'
+  </select>
+  
+   <!-- 分页DB源 -->
+  <select id="getSourcePage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from 
+       (select s.* from  hd_source_target_def s,hd_source_user u where 
+       s.business_type='SOURCE' and 
+s.source_target_id = u.source_target_id and u.user_id =#{userId,jdbcType=VARCHAR} limit 12) s
+  </select>  
+  
+  
+  <select id="selectDBSourceDefCount" parameterType="java.lang.String" resultType="int">
+  
+  select count(1) from hd_source_target_def s,hd_source_user u where 
+s.source_target_id = u.source_target_id and 
+s.media_type in ('DB') and u.user_id =#{userId,jdbcType=VARCHAR}
+  </select>
+  
+  
+   <select id="selectFileSourceDefCount" parameterType="java.lang.String" resultType="int">
+  select count(1) from hd_source_target_def s,hd_source_user u where 
+s.source_target_id = u.source_target_id and 
+s.media_type in ('FILE','SFTP') and u.user_id =#{userId,jdbcType=VARCHAR}
+  </select>
+  
+   <select id="selectBigDBSourceDefCount" parameterType="java.lang.String" resultType="int">
+  	select count(1) from hd_source_target_def s,hd_source_user u where 
+s.source_target_id = u.source_target_id and 
+ (media_type='HDFS' or data_base ='HIVE') and u.user_id =#{userId,jdbcType=VARCHAR}
+  </select>
+  
+  
+   <select id="selectBySystemIdAttribute2" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR}
+  </select>
+  
+   <!-- 通过NAME检索源 -->    
+  <select id="selectBySystemIdAndPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where ATTRIBUTE2 = #{systemId,jdbcType=VARCHAR} and SOURCE_TARGET_ID != #{sourceTargetId} and BUSINESS_TYPE = #{businessType}
+  </select>  
+  
+  <select id="selectBySystemIdName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = #{name,jdbcType=VARCHAR}
+  </select>
+  
+</mapper>

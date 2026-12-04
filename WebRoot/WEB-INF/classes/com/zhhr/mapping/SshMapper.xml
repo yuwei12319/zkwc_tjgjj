@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.SshMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.Ssh">
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="SSH_NAME" jdbcType="VARCHAR" property="sshName" />
+    <result column="REMOTE_IP" jdbcType="VARCHAR" property="remoteIp" />
+    <result column="REMOTE_URL" jdbcType="VARCHAR" property="remoteUrl" />
+    <result column="FTP_USER" jdbcType="VARCHAR" property="ftpUser" />
+    <result column="FTP_PASS" jdbcType="VARCHAR" property="ftpPass" />
+    <result column="SHELL" jdbcType="VARCHAR" property="shell" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CREATE_BY" jdbcType="VARCHAR" property="createBy" />
+    <result column="MODIFY_DATE" jdbcType="TIMESTAMP" property="modifyDate" />
+    <result column="MODIFY_BY" jdbcType="VARCHAR" property="modifyBy" />
+    <result column="ATTRIBUTE1" jdbcType="VARCHAR" property="attribute1" />
+    <result column="ATTRIBUTE2" jdbcType="VARCHAR" property="attribute2" />
+    <result column="ATTRIBUTE3" jdbcType="VARCHAR" property="attribute3" />
+    <result column="ATTRIBUTE4" jdbcType="VARCHAR" property="attribute4" />
+    <result column="ATTRIBUTE5" jdbcType="VARCHAR" property="attribute5" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    ID, SSH_NAME, REMOTE_IP, REMOTE_URL, FTP_USER, FTP_PASS, SHELL, CREATE_DATE, CREATE_BY, 
+    MODIFY_DATE, MODIFY_BY, ATTRIBUTE1, ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, ATTRIBUTE5
+  </sql>
+  <select id="selectByExample" parameterType="com.zhhr.entity.SshExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    'flase' as QUERYID,
+    <include refid="Base_Column_List" />
+    from hd_ssh
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_ssh
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from hd_ssh
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.zhhr.entity.SshExample">
+    delete from hd_ssh
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.zhhr.entity.Ssh">
+    insert into hd_ssh (ID, SSH_NAME, REMOTE_IP, 
+      REMOTE_URL, FTP_USER, FTP_PASS, 
+      SHELL, CREATE_DATE, CREATE_BY, 
+      MODIFY_DATE, MODIFY_BY, ATTRIBUTE1, 
+      ATTRIBUTE2, ATTRIBUTE3, ATTRIBUTE4, 
+      ATTRIBUTE5)
+    values (#{id,jdbcType=VARCHAR}, #{sshName,jdbcType=VARCHAR}, #{remoteIp,jdbcType=VARCHAR}, 
+      #{remoteUrl,jdbcType=VARCHAR}, #{ftpUser,jdbcType=VARCHAR}, #{ftpPass,jdbcType=VARCHAR}, 
+      #{shell,jdbcType=VARCHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createBy,jdbcType=VARCHAR}, 
+      #{modifyDate,jdbcType=TIMESTAMP}, #{modifyBy,jdbcType=VARCHAR}, #{attribute1,jdbcType=VARCHAR}, 
+      #{attribute2,jdbcType=VARCHAR}, #{attribute3,jdbcType=VARCHAR}, #{attribute4,jdbcType=VARCHAR}, 
+      #{attribute5,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.Ssh">
+    insert into hd_ssh
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="sshName != null">
+        SSH_NAME,
+      </if>
+      <if test="remoteIp != null">
+        REMOTE_IP,
+      </if>
+      <if test="remoteUrl != null">
+        REMOTE_URL,
+      </if>
+      <if test="ftpUser != null">
+        FTP_USER,
+      </if>
+      <if test="ftpPass != null">
+        FTP_PASS,
+      </if>
+      <if test="shell != null">
+        SHELL,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="createBy != null">
+        CREATE_BY,
+      </if>
+      <if test="modifyDate != null">
+        MODIFY_DATE,
+      </if>
+      <if test="modifyBy != null">
+        MODIFY_BY,
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1,
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2,
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3,
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4,
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="sshName != null">
+        #{sshName,jdbcType=VARCHAR},
+      </if>
+      <if test="remoteIp != null">
+        #{remoteIp,jdbcType=VARCHAR},
+      </if>
+      <if test="remoteUrl != null">
+        #{remoteUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="ftpUser != null">
+        #{ftpUser,jdbcType=VARCHAR},
+      </if>
+      <if test="ftpPass != null">
+        #{ftpPass,jdbcType=VARCHAR},
+      </if>
+      <if test="shell != null">
+        #{shell,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyDate != null">
+        #{modifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifyBy != null">
+        #{modifyBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        #{attribute5,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.zhhr.entity.SshExample" resultType="java.lang.Long">
+    select count(*) from hd_ssh
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update hd_ssh
+    <set>
+      <if test="record.id != null">
+        ID = #{record.id,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sshName != null">
+        SSH_NAME = #{record.sshName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remoteIp != null">
+        REMOTE_IP = #{record.remoteIp,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remoteUrl != null">
+        REMOTE_URL = #{record.remoteUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ftpUser != null">
+        FTP_USER = #{record.ftpUser,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ftpPass != null">
+        FTP_PASS = #{record.ftpPass,jdbcType=VARCHAR},
+      </if>
+      <if test="record.shell != null">
+        SHELL = #{record.shell,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createDate != null">
+        CREATE_DATE = #{record.createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.createBy != null">
+        CREATE_BY = #{record.createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="record.modifyDate != null">
+        MODIFY_DATE = #{record.modifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.modifyBy != null">
+        MODIFY_BY = #{record.modifyBy,jdbcType=VARCHAR},
+      </if>
+      <if test="record.attribute1 != null">
+        ATTRIBUTE1 = #{record.attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.attribute2 != null">
+        ATTRIBUTE2 = #{record.attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.attribute3 != null">
+        ATTRIBUTE3 = #{record.attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="record.attribute4 != null">
+        ATTRIBUTE4 = #{record.attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="record.attribute5 != null">
+        ATTRIBUTE5 = #{record.attribute5,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update hd_ssh
+    set ID = #{record.id,jdbcType=VARCHAR},
+      SSH_NAME = #{record.sshName,jdbcType=VARCHAR},
+      REMOTE_IP = #{record.remoteIp,jdbcType=VARCHAR},
+      REMOTE_URL = #{record.remoteUrl,jdbcType=VARCHAR},
+      FTP_USER = #{record.ftpUser,jdbcType=VARCHAR},
+      FTP_PASS = #{record.ftpPass,jdbcType=VARCHAR},
+      SHELL = #{record.shell,jdbcType=VARCHAR},
+      CREATE_DATE = #{record.createDate,jdbcType=TIMESTAMP},
+      CREATE_BY = #{record.createBy,jdbcType=VARCHAR},
+      MODIFY_DATE = #{record.modifyDate,jdbcType=TIMESTAMP},
+      MODIFY_BY = #{record.modifyBy,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{record.attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{record.attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{record.attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{record.attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{record.attribute5,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zhhr.entity.Ssh">
+    update hd_ssh
+    <set>
+      <if test="sshName != null">
+        SSH_NAME = #{sshName,jdbcType=VARCHAR},
+      </if>
+      <if test="remoteIp != null">
+        REMOTE_IP = #{remoteIp,jdbcType=VARCHAR},
+      </if>
+      <if test="remoteUrl != null">
+        REMOTE_URL = #{remoteUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="ftpUser != null">
+        FTP_USER = #{ftpUser,jdbcType=VARCHAR},
+      </if>
+      <if test="ftpPass != null">
+        FTP_PASS = #{ftpPass,jdbcType=VARCHAR},
+      </if>
+      <if test="shell != null">
+        SHELL = #{shell,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        CREATE_BY = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyDate != null">
+        MODIFY_DATE = #{modifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="modifyBy != null">
+        MODIFY_BY = #{modifyBy,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute1 != null">
+        ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute2 != null">
+        ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute3 != null">
+        ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute4 != null">
+        ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      </if>
+      <if test="attribute5 != null">
+        ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zhhr.entity.Ssh">
+    update hd_ssh
+    set SSH_NAME = #{sshName,jdbcType=VARCHAR},
+      REMOTE_IP = #{remoteIp,jdbcType=VARCHAR},
+      REMOTE_URL = #{remoteUrl,jdbcType=VARCHAR},
+      FTP_USER = #{ftpUser,jdbcType=VARCHAR},
+      FTP_PASS = #{ftpPass,jdbcType=VARCHAR},
+      SHELL = #{shell,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      CREATE_BY = #{createBy,jdbcType=VARCHAR},
+      MODIFY_DATE = #{modifyDate,jdbcType=TIMESTAMP},
+      MODIFY_BY = #{modifyBy,jdbcType=VARCHAR},
+      ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR},
+      ATTRIBUTE2 = #{attribute2,jdbcType=VARCHAR},
+      ATTRIBUTE3 = #{attribute3,jdbcType=VARCHAR},
+      ATTRIBUTE4 = #{attribute4,jdbcType=VARCHAR},
+      ATTRIBUTE5 = #{attribute5,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  
+  <select id="selectBySshName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from hd_ssh
+    where SSH_NAME = #{sshName,jdbcType=VARCHAR}
+  </select>
+  
+   <!-- 分页查询 -->
+  <select id="getSshPage" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_ssh
+      where 1=1 
+      <if test="sshName !=null and !sshName.isEmpty() ">
+            and (SSH_NAME like CONCAT('%',#{sshName},'%') or REMOTE_IP like CONCAT('%',#{sshName},'%')
+            or REMOTE_URL like CONCAT('%',#{sshName},'%') or FTP_USER like CONCAT('%',#{sshName},'%'))
+      </if>
+      order by MODIFY_DATE desc
+  </select>
+  
+    <!-- 分页查询 -->
+  <select id="getSshPageByCreateBy" resultMap="BaseResultMap">
+      select 
+      <include refid="Base_Column_List" />
+      from hd_ssh
+      where 1=1 
+      <if test="sshName !=null and !sshName.isEmpty() ">
+            and (SSH_NAME like CONCAT('%',#{sshName},'%') or REMOTE_IP like CONCAT('%',#{sshName},'%')
+            or REMOTE_URL like CONCAT('%',#{sshName},'%') or FTP_USER like CONCAT('%',#{sshName},'%'))
+      </if>
+      <if test="createBy !=null and !createBy.isEmpty() ">
+      and  CREATE_BY = #{createBy,jdbcType=VARCHAR} 
+      </if>
+      order by MODIFY_DATE desc
+  </select>
+  
+  
+  
+</mapper>

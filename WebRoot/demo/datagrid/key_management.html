@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>密钥管理</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="密钥管理" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:100">算法</th>
+					<th data-options="field:'parameter',width:120">参数</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+		<div id="tb" style="padding:5px;height:auto">
+			<div>
+				<span>密钥:</span>
+				<input type="text" style="border:1px solid #dadada;width:300px!important">				
+				<a href="#" class="easyui-linkbutton">生成随机密钥</a>
+				<a href="#" class="easyui-linkbutton">查&nbsp;询</a>
+			</div>
+		</div>
+	</div>	
+	<script>		
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"","parameter":"设置参数"},				
+				{"name":"","parameter":"设置参数"},				
+				{"name":"","parameter":"设置参数"},				
+				{"name":"","parameter":"设置参数"},				
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+			toolbar:"#tb" 
+		});
+	</script>
+</body>
+</html>

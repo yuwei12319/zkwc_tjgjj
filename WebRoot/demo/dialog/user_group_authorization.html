@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户组授权</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 授权管理(树结构) -->
+		<div id="userGroupAuth" class="easyui-window" title="授权管理" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:394px;">
+			<div class="tmcpLayout">    
+			    <dl class="clearfix">
+			    	<dt>用户组:</dt>
+			    	<dd>admin</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt>菜单:</dt>
+			    	<dd>		    		
+						<ul id="tt" class="easyui-tree" data-options="data:arrayTree,method:'get',animate:true,checkbox:true">						
+						</ul>
+			    	</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt>描述:</dt>
+			    	<dd><textarea name="message"></textarea></dd>
+			    </dl>
+			    <div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript">
+		/*树形结构的数据*/
+		var arrayTree=[{
+			"id":1,
+			"text":"系统管理",
+			"children":[{
+				"id":11,
+				"text":"用户管理",
+				"state":"closed",
+				"children":[{
+					"id":111,
+					"text":"新增"
+				},{
+					"id":112,
+					"text":"修改"
+				},{
+					"id":113,
+					"text":"删除"
+				}]
+			},{
+				"id":12,
+				"text":"用户组管理",
+				"children":[{
+					"id":121,
+					"text":"新增"
+				},{
+					"id":122,
+					"text":"修改",
+					"attributes":{
+						"p1":"Custom Attribute1",
+						"p2":"Custom Attribute2"
+					}
+				},{
+					"id":123,
+					"text":"删除"
+				}]
+			}]
+		}]
+	</script>
+</body>
+</html>

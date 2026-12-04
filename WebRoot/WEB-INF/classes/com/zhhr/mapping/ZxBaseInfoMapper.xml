@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.ZxBaseInfoMapper">
+  <resultMap id="BaseResultMap" type="com.zhhr.entity.ZxBaseInfo">
+    <result column="TASK_ID" jdbcType="VARCHAR" property="taskId" />
+    <result column="TASK_NO" jdbcType="VARCHAR" property="taskNo" />
+    <result column="TASK_NAME" jdbcType="VARCHAR" property="taskName" />
+    <result column="TASK_INITIATOR" jdbcType="VARCHAR" property="taskInitiator" />
+    <result column="TASK_TYPE" jdbcType="VARCHAR" property="taskType" />
+    <result column="MOBILE" jdbcType="VARCHAR" property="mobile" />
+    <result column="INSERT_DATE" jdbcType="TIMESTAMP" property="insertDate" />
+    <result column="EXEC_DATE" jdbcType="TIMESTAMP" property="execDate" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="IS_OK" jdbcType="VARCHAR" property="isOk" />
+    <result column="RESOURCE_INDEX" jdbcType="CHAR" property="resourceIndex" />
+  </resultMap>
+  <insert id="insert" parameterType="com.zhhr.entity.ZxBaseInfo">
+    insert into zx_base_info (TASK_ID, TASK_NO, TASK_NAME, 
+      TASK_INITIATOR, TASK_TYPE, MOBILE, 
+      INSERT_DATE, EXEC_DATE, STATUS, 
+      IS_OK)
+    values (#{taskId,jdbcType=VARCHAR}, #{taskNo,jdbcType=VARCHAR}, #{taskName,jdbcType=VARCHAR}, 
+      #{taskInitiator,jdbcType=VARCHAR}, #{taskType,jdbcType=VARCHAR}, #{mobile,jdbcType=VARCHAR}, 
+      #{insertDate,jdbcType=TIMESTAMP}, #{execDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{isOk,jdbcType=VARCHAR},#{resourceIndex,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.zhhr.entity.ZxBaseInfo">
+    insert into zx_base_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="taskNo != null">
+        TASK_NO,
+      </if>
+      <if test="taskName != null">
+        TASK_NAME,
+      </if>
+      <if test="taskInitiator != null">
+        TASK_INITIATOR,
+      </if>
+      <if test="taskType != null">
+        TASK_TYPE,
+      </if>
+      <if test="mobile != null">
+        MOBILE,
+      </if>
+      <if test="insertDate != null">
+        INSERT_DATE,
+      </if>
+      <if test="execDate != null">
+        EXEC_DATE,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="isOk != null">
+        IS_OK,
+      </if>
+      <if test="resourceIndex != null">
+        RESOURCE_INDEX,
+      </if>      
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="taskId != null">
+        #{taskId,jdbcType=VARCHAR},
+      </if>
+      <if test="taskNo != null">
+        #{taskNo,jdbcType=VARCHAR},
+      </if>
+      <if test="taskName != null">
+        #{taskName,jdbcType=VARCHAR},
+      </if>
+      <if test="taskInitiator != null">
+        #{taskInitiator,jdbcType=VARCHAR},
+      </if>
+      <if test="taskType != null">
+        #{taskType,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null">
+        #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="insertDate != null">
+        #{insertDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execDate != null">
+        #{execDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="isOk != null">
+        #{isOk,jdbcType=VARCHAR},
+      </if>
+      <if test="resourceIndex != null">
+        #{resourceIndex,jdbcType=CHAR},
+      </if>      
+    </trim>
+  </insert>
+  
+  <select id="selectBySql" resultType="java.util.Map">
+  		${sqlQuery}
+  </select>
+  
+  <delete id="deleteBySql" parameterType="java.lang.String">
+  		${sqlQuery}
+  </delete>
+  <delete id="updateBySql" parameterType="java.lang.String">
+  		${sqlQuery}
+  </delete>
+  
+  <delete id="deleteByTaskId" parameterType="java.lang.String">
+  		delete from zx_base_info where task_id = #{taskId}
+  </delete>
+  
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+  		select * from zx_base_info where task_id = #{taskId}
+  </select>
+</mapper>

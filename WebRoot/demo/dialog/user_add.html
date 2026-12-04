@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户添加</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 用户添加 -->
+		<div id="userAdd" class="easyui-window" title="新增" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:576px;">
+			<div class="tmcpLayout">	    	
+		    	<dl class="clearfix">
+		    		<dt>用户名:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="text" name="name" data-options="required:true">
+		    			<span class="inputRequired">*</span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>密码:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="password" name="password" data-options="required:true,validType:'password'">
+		    			<span class="inputRequired">*</span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>确认密码:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="password" name="subject" data-options="required:true">
+		    			<span class="inputRequired">*</span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>姓名:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>邮箱:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>部门:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>是否允许运行时更改模板:</dt>
+		    		<dd>
+		    			<span class="marginRight">
+		    				<input class="easyui-validatebox" type="radio" name="name" id="yes">
+		    				<label for="yes">是</label>
+		    			</span>
+		    			<span class="marginRight">
+		    				<input class="easyui-validatebox" type="radio" name="name" id="no">
+		    				<label for="no">否</label>
+		    			</span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>用户组:</dt>
+		    		<dd>
+		    			<select class="easyui-combobox" name="language">
+		    				<option value="ar">Arabic</option>
+		    				<option value="bg">Bulgarian</option>
+		    				<option value="ca">Catalan</option>
+		    				<option value="zh-cht">Chinese Traditional</option>
+		    				<option value="cs">Czech</option>
+		    				<option value="da">Danish</option>
+		    				<option value="nl">Dutch</option>
+		    				<option value="en" selected="selected">English</option>
+		    			</select>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>描述:</dt>
+		    		<dd><textarea name="message" style="height:60px;"></textarea></dd>
+		    	</dl>
+				<div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+		    </div>
+		</div>
+	</div>
+</body>
+</html>

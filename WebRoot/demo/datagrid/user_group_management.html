@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户组管理</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="用户组管理列表" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:100">用户组</th>
+					<th data-options="field:'value',formatter:usericon,width:120">包含用户</th>
+					<th data-options="field:'auth',width:120">授权状态</th>
+					<th data-options="field:'time',width:120">授权时间</th>
+					<th data-options="field:'operate',formatter:operate,width:120">操作</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+	</div>	
+	<script>		
+		var toolbar = [{
+			text:'增加',
+			iconCls:'icon-add',
+			handler:function(){alert("add")}
+		},'-',{
+			text:'查询',
+			iconCls:'icon-search',
+			handler:function(){alert('search')}
+		}];
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"admin","value":"172.16.1.23","auth":"已授权","time":"2016/12/12 17:18"},	
+				{"name":"text","value":"172.16.1.23","auth":"已授权","time":"2016/12/12 17:18"},	
+				{"name":"tuomin","value":"172.16.1.23","auth":"未授权","time":"2016/12/12 17:18"},	
+				{"name":"guidang","value":"172.16.1.23","auth":"已授权","time":"2016/12/12 17:18"},	
+				{"name":"zhuc","value":"172.16.1.23","auth":"未授权","time":"2016/12/12 17:18"},	
+				{"name":"yige","value":"172.16.1.23","auth":"已授权","time":"2016/12/12 17:18"},	
+				{"name":"zhuc","value":"172.16.1.23","auth":"未授权","time":"2016/12/12 17:18"},	
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+		});
+		/*包含用户图标*/
+			function usericon(value, row, index){
+				return '<a href="#" onclick="includeUser()" class="operate-icon icon-userg">';  
+			}
+		/*用户组添加操作图标*/
+		function operate(value, row, index) {  
+		    return '<a href="javascript:void(0)" class="operate-icon icon-edit"></a><a href="javascript:void(0)" onclick="" class="operate-icon icon-cancel"></a><a href="javascript:void(0)" class="operate-icon icon-usera"></a><a href="javascript:void(0)" onclick="" class="operate-icon icon-auth"></a>';  
+		} 
+	</script>
+</body>
+</html>

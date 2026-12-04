@@ -1,0 +1,46 @@
+##############任务类型 DB_TO_DB:库到库；库到文件；FILE_TO_DB 模板
+
+﻿#任务类型：DB_TO_DB:库到库；FILE_TO_DB:文件到库；
+TASK_TYPE=DB_TO_FILE
+#数据源
+SOURCE_NAME=121_db2
+#数据目标
+TARGET_NAME=TARGE
+#扫描任务
+SCAN_TASK_NAME=dbtest
+#算法模板:
+TEMPLATE_NAME=高级模板
+#源+目标 关系   
+SOURCE_TARGET_RELATION=public+TARGET
+#是否重建目标表 值：是，否
+REBUILD_TARGET=是
+#是否跳过脏数据 值：是，否
+SKIP_DIRTY_DATA=是
+#表数据量是否取自系统表 值：是，否
+IS_SYS_COUNT=是
+#只执行脱敏 执行类型：值：是，否 1只执行脱敏；2脱敏加迁移
+EXECUTE_TYPE=否
+#是否抓全部表 值：是，否  Y是    N否
+ALL_TAB=是  
+#线程数量
+THREAD_COUNT=2
+
+##############DB_TO_FILE:库到文件;FILE_TO_FILE:文件到文件；LOCALDB:本地库；模板
+
+﻿#任务类型 DB_TO_FILE:库到文件;FILE_TO_FILE:文件到文件；LOCALDB:本地库
+TASK_TYPE=FILE_TO_FILE
+#数据源
+SOURCE_NAME=sourceFile
+#数据目标
+TARGET_NAME=targetFile
+#扫描任务
+SCAN_TASK_NAME=dbtest
+#算法模板:
+TEMPLATE_NAME=高级模板
+#源+目标 关系   
+SOURCE_TARGET_RELATION=sourceFile+targetFile
+#是否跳过脏数据 值：是，否
+SKIP_DIRTY_DATA=是
+#线程数量
+THREAD_COUNT=2
+

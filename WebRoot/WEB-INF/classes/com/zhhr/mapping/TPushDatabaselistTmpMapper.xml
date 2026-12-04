@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushDatabaselistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushDatabaselistTmp">
+        <result column="DATABASE_ID" jdbcType="VARCHAR" property="databaseId"/>
+        <result column="DATABASE_CODE" jdbcType="VARCHAR" property="databaseCode"/>
+        <result column="DATABASE_NAME" jdbcType="VARCHAR" property="databaseName"/>
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushDatabaselistTmp">
+        insert into t_push_databaselist_tmp (DATABASE_ID, DATABASE_CODE, DATABASE_NAME,
+                                             SYSTEM_CODE, VERSION_ID, SYSTEM_ID)
+        values (#{databaseId,jdbcType=VARCHAR}, #{databaseCode,jdbcType=VARCHAR}, #{databaseName,jdbcType=VARCHAR},
+                #{systemCode,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR}, #{systemId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushDatabaselistTmp">
+        insert into t_push_databaselist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="databaseId != null">
+                DATABASE_ID,
+            </if>
+            <if test="databaseCode != null">
+                DATABASE_CODE,
+            </if>
+            <if test="databaseName != null">
+                DATABASE_NAME,
+            </if>
+            <if test="systemCode != null">
+                SYSTEM_CODE,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="databaseId != null">
+                #{databaseId,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseCode != null">
+                #{databaseCode,jdbcType=VARCHAR},
+            </if>
+            <if test="databaseName != null">
+                #{databaseName,jdbcType=VARCHAR},
+            </if>
+            <if test="systemCode != null">
+                #{systemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_databaselist_tmp (DATABASE_ID, DATABASE_CODE, DATABASE_NAME,
+        SYSTEM_CODE, VERSION_ID, SYSTEM_ID
+        )
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.databaseId,jdbcType=VARCHAR},
+            #{item.databaseCode,jdbcType=VARCHAR},
+            #{item.databaseName,jdbcType=VARCHAR},
+            #{item.systemCode,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_databaselist_tmp where VERSION_ID = #{versionId}
+    </delete>
+
+    <select id="selectByDatabaseId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            DATABASE_ID, DATABASE_CODE, DATABASE_NAME,
+            SYSTEM_CODE, VERSION_ID, SYSTEM_ID
+        from t_push_databaselist_tmp
+        where DATABASE_ID = #{databaseId,jdbcType=VARCHAR}
+    </select>
+    <select id="selectBySystemId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+            DATABASE_ID, DATABASE_CODE, DATABASE_NAME,
+            SYSTEM_CODE, VERSION_ID, SYSTEM_ID
+        from t_push_databaselist_tmp
+        where SYSTEM_ID = #{systemId,jdbcType=VARCHAR}
+    </select>
+</mapper>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>系统参数</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="系统字典参数" style="height:480px" data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'type',width:100">字典值类型</th>
+					<th data-options="field:'database',width:120">数据库</th>
+					<th data-options="field:'code',width:120">代码</th>
+					<th data-options="field:'mean',width:120">含义</th>
+					<th data-options="field:'unlock',width:120">字典参数开启</th>
+					<th data-options="field:'remark',width:120">备注</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+		<div style="margin:10px 0;">
+			<span>Selection Mode: </span>
+			<select onchange="$('#dg').datagrid({singleSelect:(this.value==0)})">
+				<option value="0">Single Row</option>
+				<option value="1">Multiple Rows</option>
+			</select>
+		</div>
+	</div>	
+	<script>		
+		var toolbar = [{
+			text:'增加',
+			iconCls:'icon-add',
+			handler:function(){alert("add")}
+		},{
+			text:'编辑',
+			iconCls:'icon-edit',
+			handler:function(){alert("edit")}
+		},{
+			text:'删除',
+			iconCls:'icon-cancel',
+			handler:function(){alert('cancel')}
+		},'-',{
+			text:'查询',
+			iconCls:'icon-search',
+			handler:function(){alert('search')}
+		}];
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"type":"ACTIVITIES_EXEC_ON","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},	
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},	
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"脱敏库到库","unlock":"Y","remark":""},	
+				{"type":"ACTIVITIES_EXEC_ON","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},	
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"SQL_COMMANDS","unlock":"Y","remark":""},	
+				{"type":"ACTIVITIES_EXEC_ON","database":"Oracle","code":"copy_files","mean":"脱敏文件到库","unlock":"Y","remark":""},	
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},	
+				{"type":"PARATYPE","database":"Oracle","code":"copy_files","mean":"copy_files","unlock":"Y","remark":""},		
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+		});
+	</script>
+</body>
+</html>

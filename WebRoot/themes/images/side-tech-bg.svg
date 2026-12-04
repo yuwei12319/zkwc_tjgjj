@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#071d42"/>
+      <stop offset="0.5" stop-color="#0a2d63"/>
+      <stop offset="1" stop-color="#06305c"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#1e90ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#1e90ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="85%" r="50%">
+      <stop offset="0" stop-color="#00d4ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40,0 L0,0 L0,40" fill="none" stroke="#5a9dff" stroke-width="0.8" opacity="0.22"/>
+    </pattern>
+    <pattern id="gridSmall" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10,0 L0,0 L0,10" fill="none" stroke="#5a9dff" stroke-width="0.4" opacity="0.10"/>
+    </pattern>
+  </defs>
+
+  <rect width="220" height="900" fill="url(#base)"/>
+  <ellipse cx="110" cy="270" rx="180" ry="300" fill="url(#glow1)"/>
+  <ellipse cx="110" cy="780" rx="160" ry="240" fill="url(#glow2)"/>
+  <rect width="220" height="900" fill="url(#gridSmall)"/>
+  <rect width="220" height="900" fill="url(#grid)"/>
+
+  <!-- 装饰电路线 -->
+  <g fill="none" stroke="#3d8bff" stroke-width="1.5" opacity="0.45">
+    <path d="M0,120 L40,120 L70,150 L70,260"/>
+    <path d="M220,360 L180,360 L150,390 L150,520"/>
+    <path d="M0,640 L50,640 L80,670 L80,820"/>
+  </g>
+  <g fill="none" stroke="#00d4ff" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.45">
+    <path d="M70,260 L70,400 L110,440"/>
+    <path d="M150,520 L150,620 L110,660"/>
+  </g>
+  <g fill="#4da6ff" opacity="0.65">
+    <circle cx="40" cy="120" r="3.5"/><circle cx="70" cy="150" r="3.5"/>
+    <circle cx="180" cy="360" r="3.5"/><circle cx="150" cy="390" r="3.5"/>
+    <circle cx="50" cy="640" r="3.5"/><circle cx="80" cy="670" r="3.5"/>
+  </g>
+  <g fill="#00e5ff" opacity="0.8">
+    <circle cx="110" cy="440" r="3"/><circle cx="110" cy="660" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户管理列表</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center">
+		<table id="dg" fit="true" class="easyui-datagrid" title="用户管理列表" style="height:480px;"
+				data-options="rownumbers:true,singleSelect:true,pagination:true,method:'get',toolbar:toolbar,pagePosition:'bottom',">
+			<thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:130">用户名</th>
+					<th data-options="field:'value',width:120">姓名</th>
+					<th data-options="field:'email',width:200">邮箱</th>
+					<th data-options="field:'phone',width:160">电话</th>
+					<th data-options="field:'dept',width:200">部门</th>
+					<th data-options="field:'user',width:180">用户组</th>
+					<th data-options="field:'operate',formatter:operate,width:80">操作</th>
+				</tr>
+			</thead>
+		</table>
+	</div>	
+	<script type="text/javascript">
+		var toolbar = [{
+			text:'增加',
+			iconCls:'icon-add',
+			handler:function(){alert("add")}
+		},{
+			text:'删除',
+			iconCls:'icon-cancel',
+			handler:function(){alert('cancel')}
+		},{
+			text:'复制授权',
+			iconCls:'icon-auth',
+			handler:function(){alert("auth")}
+		},'-',{
+			text:'查询',
+			iconCls:'icon-search',
+			handler:function(){alert('search')}
+		}];
+	 	var grid_data = 
+			[
+				{"name":"admin","value":"张小强","email":"xxx@sina.com","phone":"17709097865","dept":"研发部","user":"ctais","time":"2016/12/12 17:18"},	
+				{"name":"text","value":"张小强","email":"xxx@sina.com","phone":"18809096756","dept":"研发部","user":"ctais","time":"2016/12/12 17:18"},	
+				{"name":"tuomin","value":"张小强","email":"xxx@sina.com","phone":"13378630921","dept":"研发部","user":"ctais","time":"2016/12/12 17:18"},	
+				{"name":"admin","value":"张小强","email":"xxx@sina.com","phone":"15265680654","dept":"研发部","user":"ctais","time":"2016/12/12 17:18"},	
+				{"name":"kiuz","value":"张小强","email":"xxx@sina.com","phone":"18921221877","dept":"研发部","user":"ctais","time":"2016/12/12 17:18"},	
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},	
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+				{"name":"shenqi","value":"张小强","email":"xxx@sina.com","phone":"139283828382","dept":"研发部","user":"ctais","time":"2016/12/12 17:18","iconCls":"icon-search"},
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:20,
+			pageList: [10, 20, 50],
+			fitColumns:true,
+		});
+		/*在表格操作添加图标*/
+		function operate(value, row, index) {  
+		    return '<a href="#" onclick="" class="operate-icon icon-edit"></a><a href="#" onclick="" class="operate-icon icon-auth"></a>';  
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>数据管理-数据查看</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body class="easyui-layout">
+	<div class="tmcpCenter" region="center" >
+		<table id="dg" fit="true" class="easyui-datagrid" title="模板管理"  data-options="rownumbers:true,singleSelect:true,method:'get',toolbar:toolbar,">
+		    <thead>
+				<tr>
+					<th field="ck" checkbox="true"></th>
+					<th data-options="field:'name',width:100">名称</th>
+					<th data-options="field:'source',width:120">数据源</th>
+					<th data-options="field:'type',width:120">数据库类型</th>
+					<th data-options="field:'num',width:120">用户数</th>
+					<th data-options="field:'character',width:120">字符集</th>
+					<th data-options="field:'operate',formatter:view,width:120">操作</th>
+				</tr>
+		    </thead>
+		    <tbody>
+			</tbody>
+		</table>
+	</div>	
+	<script>		
+		var toolbar = [{
+			text:'查询',
+			iconCls:'icon-search',
+			handler:function(){alert('search')}
+		}];
+   		/*表格数据的显示*/
+ 		var grid_data = 
+			[
+				{"name":"核心征管","source":"192.168.1.1","type":"Oracle","num":"152","character":"16gbk"},
+				{"name":"电子发票","source":"192.168.1.1","type":"MySQL","num":"221","character":"16gbk"},
+				{"name":"核心征管","source":"192.168.1.1","type":"Oracle","num":"321","character":"16gbk"},
+				{"name":"防伪税控","source":"192.168.1.1","type":"Oracle","num":"521","character":"16gbk"},
+				{"name":"核心征管","source":"192.168.1.1","type":"Oracle","num":"21","character":"16gbk"},
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+				{"name":"内部OA","source":"192.168.1.1","type":"Oracle","num":"121","character":"16gbk"},	
+			]
+		$('#dg').datagrid({				
+			data: grid_data,
+			pageSize:10,
+			fitColumns:true,
+			pagination:true,
+			pagePosition:"bottom",
+			pageList: [10, 20, 50],
+		});
+		/*用户组添加操作图标*/
+		function view(value, row, index) {  
+		    return '<a href="javascript:void(0)" class="operate-icon icon-view"></a>';  
+		} 
+	</script>
+</body>
+</html>

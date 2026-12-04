@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhhr.dao.TPushManagerlistTmpMapper">
+    <resultMap id="BaseResultMap" type="com.zhhr.entity.TPushManagerlistTmp">
+        <result column="USER_ID" jdbcType="VARCHAR" property="userId"/>
+        <result column="USER_NAME" jdbcType="VARCHAR" property="userName"/>
+        <result column="USER_CODE" jdbcType="VARCHAR" property="userCode"/>
+        <result column="SYSTEM_CODE" jdbcType="VARCHAR" property="systemCode"/>
+        <result column="SYSTEM_ID" jdbcType="VARCHAR" property="systemId"/>
+        <result column="VERSION_ID" jdbcType="VARCHAR" property="versionId"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.zhhr.entity.TPushManagerlistTmp">
+        insert into t_push_managerlist_tmp (USER_ID, USER_NAME, USER_CODE,
+                                            SYSTEM_CODE, SYSTEM_ID, VERSION_ID)
+        values (#{userId,jdbcType=VARCHAR}, #{userName,jdbcType=VARCHAR}, #{userCode,jdbcType=VARCHAR},
+                #{systemCode,jdbcType=VARCHAR}, #{systemId,jdbcType=VARCHAR}, #{versionId,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.zhhr.entity.TPushManagerlistTmp">
+        insert into t_push_managerlist_tmp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                USER_ID,
+            </if>
+            <if test="userName != null">
+                USER_NAME,
+            </if>
+            <if test="userCode != null">
+                USER_CODE,
+            </if>
+            <if test="systemCode != null">
+                SYSTEM_CODE,
+            </if>
+            <if test="systemId != null">
+                SYSTEM_ID,
+            </if>
+            <if test="versionId != null">
+                VERSION_ID,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                #{userId,jdbcType=VARCHAR},
+            </if>
+            <if test="userName != null">
+                #{userName,jdbcType=VARCHAR},
+            </if>
+            <if test="userCode != null">
+                #{userCode,jdbcType=VARCHAR},
+            </if>
+            <if test="systemCode != null">
+                #{systemCode,jdbcType=VARCHAR},
+            </if>
+            <if test="systemId != null">
+                #{systemId,jdbcType=VARCHAR},
+            </if>
+            <if test="versionId != null">
+                #{versionId,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into t_push_managerlist_tmp (USER_ID, USER_NAME, USER_CODE,
+        SYSTEM_CODE, SYSTEM_ID, VERSION_ID
+        )
+        values
+        <foreach collection="list" index="index" item="item" open="" close="" separator=",">
+            (
+            #{item.userId,jdbcType=VARCHAR},
+            #{item.userName,jdbcType=VARCHAR},
+            #{item.userCode,jdbcType=VARCHAR},
+            #{item.systemCode,jdbcType=VARCHAR},
+            #{item.systemId,jdbcType=VARCHAR},
+            #{item.versionId,jdbcType=VARCHAR}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteByVersionId" parameterType="java.lang.String">
+        delete from t_push_managerlist_tmp where VERSION_ID = #{versionId}
+    </delete>
+</mapper>

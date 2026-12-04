@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>新增字典参数</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 新增字典参数 -->
+		<div id="newDictionary" class="easyui-window" title="新增字典参数" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:476px;">
+			<div class="tmcpLayout">	    	
+		    	<dl class="clearfix">
+		    		<dt>字典值类型:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="text" name="name">
+		    			<span class="inputRequired"></span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>代码:</dt>
+		    		<dd>
+		    			<input class="easyui-validatebox" type="text" name="name">
+		    			<span class="inputRequired"></span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>数据库:</dt>
+		    		<dd>
+		    			<select class="easyui-combobox" name="language">
+		    				<option value="ar">Mysql</option>
+		    				<option value="bg">Oracle</option>
+		    			</select>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>含义:</dt>
+		    		<dd><input class="easyui-validatebox" type="text" name="name"></dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>开启:</dt>
+		    		<dd>
+		    			<span class="marginRight">
+		    				<input class="easyui-validatebox" type="radio" name="name" id="yes">
+		    				<label for="yes">是</label>
+		    			</span>
+		    			<span class="marginRight">
+		    				<input class="easyui-validatebox" type="radio" name="name" id="no">
+		    				<label for="no">否</label>
+		    			</span>
+		    		</dd>
+		    	</dl>
+		    	<dl class="clearfix">
+		    		<dt>描述:</dt>
+		    		<dd><textarea name="message" style="height:60px;"></textarea></dd>
+		    	</dl>
+				<div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+		    </div>
+		</div>
+	</div>
+</body>
+</html>

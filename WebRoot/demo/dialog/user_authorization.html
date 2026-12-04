@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>用户授权</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"></script>
+</head>
+<body>
+	<div class="tmcpCenter">
+		<!-- 用户授权 -->
+		<div id="userAuth" class="easyui-window" title="用户授权" data-options="modal:true,collapsible: false, minimizable: false, maximizable: false, resizable: false,closed:false" style="width:488px;">
+			<div class="tmcpLayout">    
+			    <dl class="clearfix">
+			    	<dt>用户:</dt>
+			    	<dd>admin</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt class="marginTop">源：</dt>
+			    	<dd>		    		
+						<form action="" method="POST">
+							<table border="0">
+								<tr><th>未授权的源</th><th></th><th>已授权的源</th></tr>
+								<tr>
+									<td>
+										<select class="choseSelect" multiple size="5" name="list1">
+											<option value="11">离散</option>
+											<option value="12">菲菲</option>
+											<option value="13">同事</option>
+										</select>
+									</td>
+									<td>
+										<input class="removeBtnLeft" type="button" value=" " onclick="move(this.form.list1,this.form.list2)" name="B1"><br>
+										<input class="removeBtnRight" type="button" value="" onclick="move(this.form.list2,this.form.list1)" name="B2">
+									</td>
+									<td>
+										<select class="choseSelect" multiple size="5" name="list2">
+											<option value="21">么事 </option>
+											<option value="22"> 色粉 </option>
+											<option value="23">恩恩 </option>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</form>
+			    	</dd>
+			    </dl>
+			     <dl class="clearfix">
+			    	<dt class="marginTop">目标：</dt>
+			    	<dd>		    		
+						<form action="" method="POST">
+							<table border="0">
+								<tr><th>未授权的目标</th><th></th><th>已授权的目标</th></tr>
+								<tr>
+									<td>
+										<select class="choseSelect" multiple size="5" name="list1">
+											<option value="11">离散</option>
+											<option value="12">菲菲</option>
+											<option value="13">同事</option>
+										</select>
+									</td>
+									<td>
+										<input class="removeBtnLeft" type="button" value=" " onclick="move(this.form.list1,this.form.list2)" name="B1"><br>
+										<input class="removeBtnRight" type="button" value="" onclick="move(this.form.list2,this.form.list1)" name="B2">
+									</td>
+									<td>
+										<select class="choseSelect" multiple size="5" name="list2">
+											<option value="21">么事 </option>
+											<option value="22"> 色粉 </option>
+											<option value="23">恩恩 </option>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</form>
+			    	</dd>
+			    </dl>
+			    <dl class="clearfix">
+			    	<dt>描述:</dt>
+			    	<dd><textarea name="message" style="width:293px;"></textarea></dd>
+			    </dl>
+			    <div class="submitButton">
+					<button href="javascript:void(0)" class="easyui-linkbutton linkbuttonFront" onclick="clearForm()">重置</button>
+					<button href="javascript:void(0)" class="easyui-linkbutton" onclick="submitForm()">确认</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
