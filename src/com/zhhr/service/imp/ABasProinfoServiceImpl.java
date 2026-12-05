@@ -10,11 +10,9 @@ import java.util.Locale;
 import java.util.Map;
 
 import javax.annotation.Resource;
-import javax.jdo.annotations.Transactional;
 
 import com.zhhr.vo.VPVo;
 import com.zhhr.vo.VProjectInfo;
-import net.sf.json.JSONArray;
 import org.apache.log4j.Logger;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.PropertySource;
@@ -49,13 +47,12 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 	}
 	
 	@Override
-	@Transactional
 	@Scheduled(cron="${jobs.runTime}")
 	//@Scheduled(cron="0 0 22 ? * TUE")
 	public void batchUpdateABasProinfo() {
 //		System.out.println(runTime);
 //		logger.info("VP项目同步!");
-		 Calendar c = Calendar.getInstance();
+		/* Calendar c = Calendar.getInstance();
 		 SimpleDateFormat sdf = new SimpleDateFormat("EEEE",Locale.ENGLISH);
 		 String week = sdf.format(c.getTime());
 		
@@ -90,9 +87,9 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 		logger.info(context);
 		ArrayList<JSONObject> objectList=JSON.parseObject(context, ArrayList.class);
 	
-		/**
+		*//**
 		 * 解析url返回的内容 ，使用fastjosn转换成对象。
-		 */
+		 *//*
 		List<ABasProinfo> aBasProinfos=new ArrayList<ABasProinfo>();		
 		String[] xmCodes=new String[objectList.size()];
 		int i=0;
@@ -108,18 +105,18 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 			xmCodes[i]=jsonObject.getString("prj_code");
 			i++;
 		}
-		/**
+		*//**
 		 * DB的数据
-		 */
+		 *//*
 		//List<ABasProinfo> dbABasProinfos=aBasProinfoMapper.findABasProinfoByIds(ids);
 		List<ABasProinfo> dbABasProinfos=aBasProinfoMapper.findABasProinfoByXmCodes(xmCodes);
 		Map<String, ABasProinfo> oldABasProinfosMap=new HashMap<String, ABasProinfo>();
 		for (ABasProinfo aBasProinfo : dbABasProinfos) {
 			oldABasProinfosMap.put(aBasProinfo.getXmcode(), aBasProinfo);
 		}
-		/**
+		*//**
 		 * 存储修改和新增的对象
-		 */
+		 *//*
 		List<ABasProinfo> insertABasProinfos=new ArrayList<ABasProinfo>();
 		List<ABasProinfo> updateABasProinfos=new ArrayList<ABasProinfo>();
 		for (ABasProinfo aBasProinfo : aBasProinfos) {
@@ -128,11 +125,11 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 				insertABasProinfos.add(aBasProinfo);
 			}else{
 				if(!newOldEquals(aBasProinfo,oldABasProinfo)){
-					/*update a_bas_proinfo set XMCODE= #{item.xmcode,jdbcType=VARCHAR},
+					*//*update a_bas_proinfo set XMCODE= #{item.xmcode,jdbcType=VARCHAR},
 					XMNAME=#{item.xmname,jdbcType=VARCHAR},
 					REMARKS=#{item.remarks,jdbcType=VARCHAR},
 					PRO_STATUS=#{item.proStatus,jdbcType=VARCHAR}
-					where id=#{item.id,jdbcType=VARCHAR}*/
+					where id=#{item.id,jdbcType=VARCHAR}*//*
 					logger.info("Xmcode()=:"+aBasProinfo.getXmcode()+"|Xmname()=:"+aBasProinfo.getXmname()
 					+"|Remarks()=:"+aBasProinfo.getRemarks()+"|ProStatus()"+aBasProinfo.getProStatus()+"|Id():"+aBasProinfo.getId()
 					);
@@ -140,9 +137,9 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 				}
 			}			
 		}
-		/**
+		*//**
 		 * 判断新增和修改的操作
-		 */
+		 *//*
 		if(!insertABasProinfos.isEmpty()){
 			int rownumeber = aBasProinfoMapper.batchInsertABasProinfo(insertABasProinfos);
 			logger.info("新增数量"+rownumeber);
@@ -151,7 +148,7 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 		if(!updateABasProinfos.isEmpty()){
 			int rownumeber = aBasProinfoMapper.batchUpdateABasProinfo(updateABasProinfos);
 			logger.info("修改数量"+rownumeber);
-		}
+		}*/
 	}
 	
 	
@@ -373,7 +370,6 @@ public class ABasProinfoServiceImpl implements ABasProinfoService {
 
 	/**
 	 * 查询
-	 * @param taskId
 	 * @return
 	 */
 	public List<ABasProinfo> findABasProinfoAll() {

@@ -294,7 +294,7 @@
     </trim>
   </insert>
   <insert id="insertSelectiveTable" parameterType="com.zhhr.entity.PortWoTask">
-    INSERT INTO ZTC_WO_TASK 
+    INSERT INTO ztc_wo_task 
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="id != null">
         ID,
