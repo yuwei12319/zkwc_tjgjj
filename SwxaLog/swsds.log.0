@@ -1,0 +1,57 @@
+2026-12-05 20:21:38:859 [Thread-10] SEVERE [com.sansec.net.pool.basic.DevicePoolBasic.openPool()] - DeviceSession -[1]-  DeviceInfo{name='HSM1', index=1, ip='192.168.201.166', port=8008, connectTimeout=50, serviceTimeout=50, heartbeat=60, poolSize=10, ssl=false, status=1} ,cant connect.
+com.sansec.net.NetException: DeviceInfo{name='HSM1', index=1, ip='192.168.201.166', port=8008, connectTimeout=50, serviceTimeout=50, heartbeat=60, poolSize=10, ssl=false, status=1} can not connect
+	at com.sansec.net.pool.lpool.LongDeviceSession.openDevice(LongDeviceSession.java:101)
+	at com.sansec.net.pool.basic.DevicePoolBasic.openPool(DevicePoolBasic.java:56)
+	at com.sansec.net.NetPool.<init>(NetPool.java:40)
+	at com.sansec.devicev4.crypto_hsm.sds.CMDCrypto.initCrypto(CMDCrypto.java:53)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.newInstance(SDSCryptoFactory.java:222)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.newInstance(SDSCryptoFactory.java:164)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.getInstance(SDSCryptoFactory.java:57)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.getInstance(SDSCryptoFactory.java:44)
+	at com.sansec.devicev4.SwxaDeviceFactory.getInstance(SwxaDeviceFactory.java:77)
+	at com.sansec.jce.provider.SwxaProvider.<init>(SwxaProvider.java:138)
+	at com.core.utils.Sm4Util.<clinit>(Sm4Util.java:45)
+Caused by: com.sansec.net.SocketException: Try to connect to hsm failed again
+	at com.sansec.net.pool.socket.DeviceSocketBasic.login(DeviceSocketBasic.java:114)
+	at com.sansec.net.pool.lpool.LongDeviceSession.openDevice(LongDeviceSession.java:95)
+	... 10 more
+Caused by: java.net.ConnectException: Connection timed out: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:684)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:554)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at com.sansec.net.pool.socket.DeviceSocketBasic.connectSocket(DeviceSocketBasic.java:159)
+	at com.sansec.net.pool.socket.DeviceSocketBasic.login(DeviceSocketBasic.java:107)
+	... 11 more
+2026-12-05 20:21:38:860 [Thread-10] SEVERE [com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.newInstance()] - Device initialization failed
+com.sansec.devicev4.api.CryptoException: com.sansec.net.NetException: DeviceSession -- all HSM can not connect
+	at com.sansec.devicev4.crypto_hsm.sds.CMDCrypto.initCrypto(CMDCrypto.java:60)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.newInstance(SDSCryptoFactory.java:222)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.newInstance(SDSCryptoFactory.java:164)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.getInstance(SDSCryptoFactory.java:57)
+	at com.sansec.devicev4.crypto_hsm.SDSCryptoFactory.getInstance(SDSCryptoFactory.java:44)
+	at com.sansec.devicev4.SwxaDeviceFactory.getInstance(SwxaDeviceFactory.java:77)
+	at com.sansec.jce.provider.SwxaProvider.<init>(SwxaProvider.java:138)
+	at com.core.utils.Sm4Util.<clinit>(Sm4Util.java:45)
+Caused by: com.sansec.net.NetException: DeviceSession -- all HSM can not connect
+	at com.sansec.net.pool.basic.DevicePoolBasic.openPool(DevicePoolBasic.java:67)
+	at com.sansec.net.NetPool.<init>(NetPool.java:40)
+	at com.sansec.devicev4.crypto_hsm.sds.CMDCrypto.initCrypto(CMDCrypto.java:53)
+	... 7 more
+2026-12-05 20:21:59:873 [Thread-11] SEVERE [com.sansec.net.pool.lpool.LongDeviceSession$1.run()] - DeviceInfo{name='HSM1', index=1, ip='192.168.201.166', port=8008, connectTimeout=50, serviceTimeout=50, heartbeat=60, poolSize=10, ssl=false, status=2} ,cant connect.
+com.sansec.net.SocketException: Try to connect to hsm failed again
+	at com.sansec.net.pool.socket.DeviceSocketBasic.login(DeviceSocketBasic.java:114)
+	at com.sansec.net.pool.lpool.LongDeviceSession$1.run(LongDeviceSession.java:117)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.net.ConnectException: Connection timed out: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:684)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:554)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at com.sansec.net.pool.socket.DeviceSocketBasic.connectSocket(DeviceSocketBasic.java:159)
+	at com.sansec.net.pool.socket.DeviceSocketBasic.login(DeviceSocketBasic.java:107)
+	... 2 more
