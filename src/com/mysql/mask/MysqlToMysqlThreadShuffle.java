@@ -38,6 +38,7 @@ import com.core.scan.MaskingInfo;
 import com.core.utils.ConnectionBroker;
 import com.core.utils.Helper;
 import com.core.utils.RetMsg;
+import com.mysql.utils.TianjinCryptoClient;
 import com.zhhr.dao.TableColumnsTaskMapper;
 import com.zhhr.entity.TableColumnsTask;
 import com.zhhr.entity.TableTask;
@@ -71,6 +72,10 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 	int pagingNumber=0;
 	int logFlag=0;
 	static Logger task_logger = null;
+
+	// ===== 天津公积金定制：脱敏前解密 =====
+	private final TianjinCryptoClient cryptoClient = TianjinCryptoClient.getInstance();
+	private long tjRowNo = 0L;
 	public MysqlToMysqlThreadShuffle(int pagingNumber,ThreadPool pool,Task task,TableTask tableTask, String sourceId,
 			String sourceOwner, String sourceTable, String targetId,
 			String targetOwner, String targetTable, String thread_sql,String tablePaging_id,boolean isTaskRun,
@@ -185,7 +190,19 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 		List colNames = (List)maskingInfo.getMaskCols();
 		//获取所有的算法
 		JavaClassReaderInterface[] clReader= (JavaClassReaderInterface[])maskingInfo.getClReaders();
-		
+
+		// ===== 天津公积金定制：批量预取脱敏列密文 =====
+		try {
+			List<String> maskCols = new ArrayList<String>();
+			for (Object col : colNames) {
+				if (col != null) maskCols.add(col.toString().toLowerCase());
+			}
+			cryptoClient.warmup(sourceConn, this.thread_sql, maskCols);
+		} catch (Exception we) {
+			logger.warn("天津公积金批量预取异常,降级为逐条解密:" + we.getMessage());
+			task_logger.warn("天津公积金批量预取异常,降级为逐条解密:" + we.getMessage());
+		}
+
 		List<TableColumnsTask> list = tctm.getTableColumnsTaskListByTableId(tableTask.getTableId());
 		
 		String target_insert_sql = this.getPretreatSql(targetOwner,targetTable,list);
@@ -235,6 +252,7 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 			while ((source_rs != null) && (source_rs.next())) {
 				data_length++;
 				++sourceCount;
+				++tjRowNo; // 天津公积金：行号用于日志采样
 				if(pool.IS_POOL_STOP){
 					break;
 				}
@@ -302,12 +320,21 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 									if ("".equals(strValue.trim())) {
 										strValue = " ";
 									}else{
-										if("WE8ISO8859P1".equals(this.databasecharacter)){
-											strValue = new String(strValue.getBytes("ISO-8859-1"),"GBK");
-										}
-										strValue = clReader[index].encrypt(strValue);
+									if("WE8ISO8859P1".equals(this.databasecharacter)){
+										strValue = new String(strValue.getBytes("ISO-8859-1"),"GBK");
 									}
-									target_pst.setString(count,strValue);
+									// ===== 天津公积金：脱敏前先解密 =====
+									long tjDecStart = System.currentTimeMillis();
+									String tjPlain = cryptoClient.decrypt(strValue);
+									long tjDecMs = System.currentTimeMillis() - tjDecStart;
+									long tjMaskStart = System.currentTimeMillis();
+									String tjMasked = clReader[index].encrypt(tjPlain);
+									cryptoClient.logFlow(tableTask.getTableName(), pagingNumber, tjRowNo, column,
+											strValue, tjPlain, tjMasked, tjDecMs,
+											System.currentTimeMillis() - tjMaskStart);
+									strValue = tjMasked;
+								}
+								target_pst.setString(count,strValue);
 								}else{
 									target_pst.setString(count,strValue);
 								}
@@ -330,11 +357,20 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 							if (tempLV == null) {
 								target_pst.setNull(count, -5);
 							} else {
-									if (index >= 0) {
-										String temp = clReader[index].encrypt(tempLV.toString());
-										tempLV = new BigDecimal(temp);
-									}
-									target_pst.setBigDecimal(count,tempLV);
+								if (index >= 0) {
+									// ===== 天津公积金：脱敏前先解密 =====
+									String tjSource = tempLV.toString();
+									long tjDecStart = System.currentTimeMillis();
+									String tjPlain = cryptoClient.decrypt(tjSource);
+									long tjDecMs = System.currentTimeMillis() - tjDecStart;
+									long tjMaskStart = System.currentTimeMillis();
+									String temp = clReader[index].encrypt(tjPlain);
+									tempLV = new BigDecimal(temp);
+									cryptoClient.logFlow(tableTask.getTableName(), pagingNumber, tjRowNo, column,
+											tjSource, tjPlain, temp, tjDecMs,
+											System.currentTimeMillis() - tjMaskStart);
+								}
+								target_pst.setBigDecimal(count,tempLV);
 							}
 						} else if ((dataType == 93) || (dataType == 91)){
 							if(dataType == 93){
@@ -431,7 +467,16 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 									if ("".equals(strValue.trim())) {
 										strValue = " ";
 									} else {
-										strValue = clReader[index].encrypt(strValue);
+										// ===== 天津公积金：脱敏前先解密 =====
+										long tjDecStart = System.currentTimeMillis();
+										String tjPlain = cryptoClient.decrypt(strValue);
+										long tjDecMs = System.currentTimeMillis() - tjDecStart;
+										long tjMaskStart = System.currentTimeMillis();
+										String tjMasked = clReader[index].encrypt(tjPlain);
+										cryptoClient.logFlow(tableTask.getTableName(), pagingNumber, tjRowNo, column,
+												strValue, tjPlain, tjMasked, tjDecMs,
+												System.currentTimeMillis() - tjMaskStart);
+										strValue = tjMasked;
 									}
 									if (strValue.length() < 1) {
 										strValue = " ";
@@ -589,6 +634,8 @@ public class MysqlToMysqlThreadShuffle extends DbToDbThread implements Runnable 
 				e.printStackTrace();
 			}
 		}
+		// ===== 天津公积金：输出解密链路汇总统计 =====
+		cryptoClient.logSummary(this.tableTask.getTableName(), this.pagingNumber);
 		logger.info(this.tableTask.getTableOwner()+"."+this.tableTask.getTableName()+"线程"+this.pagingNumber+"结束!");
 		task_logger.info(this.tableTask.getTableOwner()+"."+this.tableTask.getTableName()+"线程"+this.pagingNumber+"结束!");
 	}
