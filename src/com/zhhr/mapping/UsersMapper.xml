@@ -588,7 +588,7 @@ from
   	select USER_ID,USER_LOGIN from hd_users where user_id not in (select USER_ID from hd_user_group_relational);
   </select>
   <select id="querySourceAndTargetIdByUserId" parameterType="java.lang.String" resultType="java.util.HashMap">
-  	select SOURCE_TARGET_ID as sourceTargetId FROM HD_SOURCE_USER WHERE USER_ID =#{userId}
+  	select SOURCE_TARGET_ID as sourceTargetId FROM hd_source_user WHERE USER_ID =#{userId}
   </select>
   
   

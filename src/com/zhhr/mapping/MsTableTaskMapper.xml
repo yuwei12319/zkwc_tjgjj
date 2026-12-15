@@ -1083,18 +1083,18 @@
    
    	<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskEndDate" parameterType="java.lang.String">
-		update MS_TABLE_TASK set END_DATE=null where table_id=#{tableId}
+		update ms_table_task set END_DATE=null where table_id=#{tableId}
 	</update>
 	
 	 
    	<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskStartDate" parameterType="java.lang.String">
-		update MS_TABLE_TASK set START_DATE=null where table_id=#{tableId}
+		update ms_table_task set START_DATE=null where table_id=#{tableId}
 	</update>
 	
 		<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskRetMessage" parameterType="java.lang.String">
-		update MS_TABLE_TASK set RETMESSAGE=null where table_id=#{tableId}
+		update ms_table_task set RETMESSAGE=null where table_id=#{tableId}
 	</update>
 	
 	<!-- 通过任务ID修改表任务 -->

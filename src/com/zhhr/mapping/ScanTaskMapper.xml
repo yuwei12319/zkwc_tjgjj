@@ -575,7 +575,7 @@ COMPARE_SUM_TOTAL,COMPARE_COMPLETE_TOTAL
   </update>
 
    <select id="selectMapByPrimaryKey" parameterType="java.lang.String" resultType="java.util.Map">
-   select scan_task_id,scan_task_name from HD_SCAN_TASK
+   select scan_task_id,scan_task_name from hd_scan_task
   </select>
   <!-- 扫描配置回显对应的实体 -->
   <resultMap id="ScanTaskMap" type="com.zhhr.vo.ScanTaskBean">
@@ -811,22 +811,22 @@ COMPARE_SUM_TOTAL,COMPARE_COMPLETE_TOTAL
   
   	<!--更新任务任务结束时间为空 -->
 	<update id="updateNullScanTaskEndDate" parameterType="java.lang.String">
-		update HD_SCAN_TASK set END_DATE=null where scan_task_id=#{scanTaskId}
+		update hd_scan_task set END_DATE=null where scan_task_id=#{scanTaskId}
 	</update>
 	
 	<!-- 查询执行中的任务数量 -->
 	<select id="getTaskByscanTaskIdAndStatus" resultType="java.lang.Integer">
-		select count(1) from HD_SCAN_TASK
+		select count(1) from hd_scan_task
     	where SCAN_TASK_ID = #{scanTaskId} and `STATUS` =1
 	</select> 
 	<!-- 修改扫描状态 -->
 	<update id="updateScanStatusByScanTaskId" parameterType="java.lang.String">
-		update HD_SCAN_TASK set status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+		update hd_scan_task set status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
 	</update>
 	
 	<!-- 修改扫描状态 -->
 	<update id="updateCompleteCount" parameterType="java.lang.String">
-		update HD_SCAN_TASK set COMPLETE_TOTAL= COMPLETE_TOTAL +1 where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+		update hd_scan_task set COMPLETE_TOTAL= COMPLETE_TOTAL +1 where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
 	</update>
 	
 	
@@ -942,13 +942,13 @@ select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId}
 
   <!-- 查询执行中的任务数量 -->
   <select id="getCompareTaskByscanTaskIdAndStatus" resultType="java.lang.Integer">
-    select count(1) from HD_SCAN_TASK
+    select count(1) from hd_scan_task
     where SCAN_TASK_ID = #{scanTaskId} and `COMPARE_STATUS` =1
   </select>
 
   <!--更新任务任务结束时间为空 -->
   <update id="updateNullScanTaskCompareEndDate" parameterType="java.lang.String">
-    update HD_SCAN_TASK set COMPARE_END_DATE=null where scan_task_id=#{scanTaskId}
+    update hd_scan_task set COMPARE_END_DATE=null where scan_task_id=#{scanTaskId}
   </update>
 
   <select id="lookCompareStatus" parameterType="java.lang.String" resultType="java.util.Map">
@@ -956,7 +956,7 @@ select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId}
   </select>
 
   <update id="updateCompareScanStatusByScanTaskId" parameterType="java.lang.String">
-    update HD_SCAN_TASK set compare_status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
+    update hd_scan_task set compare_status=#{status,jdbcType=VARCHAR} where scan_task_id=#{scanTaskId,jdbcType=VARCHAR}
   </update>
 
   <!-- 查询当天的手工配置任务 用于返回给总行 -->

@@ -10,15 +10,15 @@
     </resultMap>
 
     <select id="selectDataByType" resultMap="BaseResultMap">
-        SELECT TYPE, FIELD, VALUE, ORDER_NUM FROM HD_STATISTICS_DATA WHERE TYPE = #{type}
+        SELECT TYPE, FIELD, VALUE, ORDER_NUM FROM hd_statistics_data WHERE TYPE = #{type}
     </select>
 
     <delete id="deleteData" parameterType="java.lang.String">
-        DELETE FROM HD_STATISTICS_DATA WHERE TYPE = #{type}
+        DELETE FROM hd_statistics_data WHERE TYPE = #{type}
     </delete>
 
     <insert id="insertDataList">
-        INSERT INTO HD_STATISTICS_DATA (TYPE, FIELD, VALUE, ORDER_NUM, CREATE_TIME) VALUES
+        INSERT INTO hd_statistics_data (TYPE, FIELD, VALUE, ORDER_NUM, CREATE_TIME) VALUES
         <foreach collection="dataList" item="data" separator=",">
             (#{data.type}, #{data.field}, #{data.value}, #{data.orderNum}, #{data.creatTime})
         </foreach>

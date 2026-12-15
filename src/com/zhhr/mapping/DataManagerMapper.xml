@@ -49,13 +49,13 @@
   <select id="getDabaseSourceTarget" resultMap="BaseResultMap">
       select 
       <include refid="Base_Column_List" />
-      from HD_SOURCE_TARGET_DEF where MEDIA_TYPE = 'DB' and BUSINESS_TYPE='SOURCE'
+      from hd_source_target_def where MEDIA_TYPE = 'DB' and BUSINESS_TYPE='SOURCE'
       and SOURCE_TARGET_ID in(select SOURCE_TARGET_ID from hd_source_user where USER_ID=#{userId})
   </select>  
   
   <!-- 获取数据库SQL -->
   <select id="getDataBaseActivity" resultType="String">
-      select SQL_STATEMENT from hd_DATABASE_ACTIVITIES where ACTIVITY =#{activity,jdbcType=VARCHAR}
+      select SQL_STATEMENT from hd_database_activities where ACTIVITY =#{activity,jdbcType=VARCHAR}
       and DATA_BASE = #{type,jdbcType=VARCHAR}
   </select> 
     

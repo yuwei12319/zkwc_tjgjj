@@ -909,28 +909,28 @@ FROM (hd_scan_results a
   
    <select id="getFileScanResultsByScanTaskId"  resultMap="ScanResults">
    select concat(table_name,'^',column_name) col_key,element_id from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+   hd_scan_results where scan_task_id = #{scanTaskId} and STATUS=3
   </select>
   
    <select id="getDBScanResultsByScanTaskId"  resultMap="ScanResults">
    select concat(table_owner,'^',table_name,'^',column_name) col_key,element_id from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+   hd_scan_results where scan_task_id = #{scanTaskId} and STATUS=3
   </select>
   
   <select id="getTableScanResultsByScanTaskId"  resultMap="ScanResults">
    select distinct concat(table_owner,'^',table_name) col_key,'element_id' element_id from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and STATUS=3
+   hd_scan_results where scan_task_id = #{scanTaskId} and STATUS=3
   </select>
   
     <select id="getScanTableByTableOwner"  resultMap="BaseResultMap">
    select distinct TABLE_NAME from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId} and TABLE_OWNER = #{tableOwner}
+   hd_scan_results where scan_task_id = #{scanTaskId} and TABLE_OWNER = #{tableOwner}
   </select>
   <!-- getTableNamesByScanTaskIdAndTableOwner -->
   
     <select id="getTableNamesByScanTaskIdAndTableOwner"  resultType="java.lang.String">
    select distinct TABLE_NAME from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and STATUS = #{status,jdbcType=INTEGER}
+   hd_scan_results where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and STATUS = #{status,jdbcType=INTEGER}
   </select>
   <!-- lgw添加 获取已配置的脱敏表 -->
   <select id="selectScanedTable" resultType="java.util.Map">
@@ -956,7 +956,7 @@ FROM (hd_scan_results a
    <!-- 获取表名包含敏感误扫的-->
   <select id="getAllTableNamesByScanTaskIdAndTableOwner"  resultType="java.lang.String">
    select distinct TABLE_NAME from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
+   hd_scan_results where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
     TABLE_OWNER = #{tableOwner,jdbcType=VARCHAR} and status in (3)
   </select>
   <select id="selectMaskTable" parameterType="java.lang.String" resultType="java.util.HashMap">
@@ -1282,7 +1282,7 @@ FROM (hd_scan_results a
    <!-- 获取表名包含敏感误扫的-->
   <select id="getAllTableNamesByScanTaskIdAndUpperTableOwner"  resultType="java.lang.String">
    select distinct TABLE_NAME from 
-   HD_SCAN_RESULTS where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
+   hd_scan_results where scan_task_id = #{scanTaskId,jdbcType=VARCHAR} and
     UPPER(TABLE_OWNER) = UPPER(#{tableOwner,jdbcType=VARCHAR}) and status in (3)
   </select>
 

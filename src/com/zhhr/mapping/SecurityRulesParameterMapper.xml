@@ -35,14 +35,14 @@
     where ID = #{id,jdbcType=VARCHAR}
   </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
-    delete from HD_SECURITY_RULES_PARAMETER where ID in
+    delete from hd_security_rules_parameter where ID in
     <foreach collection="array" item="id" open="(" separator="," close=")">
     	 #{id,jdbcType=VARCHAR}
     </foreach> 
   </delete>
   <!-- 根据SecurityRuleId删除算法参数 -->
   <delete id="deleteBySecurityRuleId" parameterType="java.lang.String">
-    delete from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID in
+    delete from hd_security_rules_parameter where SECURITY_RULE_ID in
     <foreach collection="array" item="securityRuleId" open="(" separator="," close=")">
     	 #{securityRuleId,jdbcType=VARCHAR}
     </foreach> 
@@ -277,11 +277,11 @@
     where ID = #{id,jdbcType=VARCHAR}
   </update>
   <select id="getParameterBySRId" resultMap="BaseResultMap">
-  	select <include refid="Base_Column_List" /> from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId} order by attribute1 asc
+  	select <include refid="Base_Column_List" /> from hd_security_rules_parameter where SECURITY_RULE_ID = #{securityRuleId} order by attribute1 asc
   </select>
   
   <select id="selectBySridAndName" resultMap="BaseResultMap">
-  	select <include refid="Base_Column_List" /> from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId} and PARAMETER_NAME = #{name}
+  	select <include refid="Base_Column_List" /> from hd_security_rules_parameter where SECURITY_RULE_ID = #{securityRuleId} and PARAMETER_NAME = #{name}
   </select>
   
   <update id="UpdateParameterValueByName" parameterType="com.zhhr.entity.SecurityRulesParameter">
@@ -291,7 +291,7 @@
   </update>
   
   <delete id="deleteBySecurityRuleIds" parameterType="java.lang.String">
-    delete from HD_SECURITY_RULES_PARAMETER where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
+    delete from hd_security_rules_parameter where SECURITY_RULE_ID = #{securityRuleId,jdbcType=VARCHAR}
   </delete>  
   
    <!-- 180913 qsf获取设置参数 -->
@@ -301,6 +301,6 @@
   </select>
   
   <select id="getPrameterMap" parameterType="java.lang.String" resultType="java.util.Map">
-  select parameter_name,parameter_value from HD_SECURITY_RULES_PARAMETER where parameter_value in ('Y','N')
+  select parameter_name,parameter_value from hd_security_rules_parameter where parameter_value in ('Y','N')
   </select>
 </mapper>

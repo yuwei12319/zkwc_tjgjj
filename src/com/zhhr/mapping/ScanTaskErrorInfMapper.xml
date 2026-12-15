@@ -333,7 +333,7 @@
   <select id="getScanErrorInfByScanTaskId" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 
     <include refid="Base_Column_List" />
-    from HD_SCAN_TASK_ERROR_INF
+    from hd_scan_task_error_inf
     where SCAN_TASK_ID = #{scanTaskId,jdbcType=VARCHAR}
   </select>
   

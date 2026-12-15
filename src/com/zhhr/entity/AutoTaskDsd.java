@@ -62,7 +62,7 @@ public class AutoTaskDsd {
     private String attribute8;
 
 
-    private String ifDesensByDsd;//是否按导数单字段脱敏：	 y是 n否
+    private String ifDesensByDsd;//yi-fou-an-dao-shu-dan-zi-duan-tuo-min: y=shi n=fou
 
     public String getIfDesensByDsd() {
         return ifDesensByDsd;

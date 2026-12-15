@@ -387,13 +387,13 @@
     where ELEMENT_ID = #{elementId,jdbcType=VARCHAR}
   </update>
   <select id="selectAll" resultMap="BaseResultMap">
-  	select ELEMENT_ID,ELEMENT_NAME from HD_ELEMENT_SEARCH_DETAILS
+  	select ELEMENT_ID,ELEMENT_NAME from hd_element_search_details
   </select>
   
    <select id="selectContent" resultMap="BaseResultMap">
   	select  
   	<include refid="Base_Column_List" />
-  	 from HD_ELEMENT_SEARCH_DETAILS
+  	 from hd_element_search_details
   </select>
   
   <!-- 根据模板id查询敏感匹配项名称和id -->
@@ -799,7 +799,7 @@ hd_element_search_details 正则表(敏感信息表)
      where  ID = #{ID,jdbcType=VARCHAR}
   </update>
   <select id="unConfigList" resultMap="BaseResultMap">
-  	select ELEMENT_ID,ELEMENT_NAME from HD_ELEMENT_SEARCH_DETAILS
+  	select ELEMENT_ID,ELEMENT_NAME from hd_element_search_details
   where ELEMENT_NAME not in (
  select esd.element_name  from 
    hd_element_rules_relation err, hd_security_rules sr,hd_element_search_details esd

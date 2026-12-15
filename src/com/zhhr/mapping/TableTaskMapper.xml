@@ -1044,13 +1044,13 @@
    
    	<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskEndDate" parameterType="java.lang.String">
-		update HD_TABLE_TASK set END_DATE=null where table_id=#{tableId}
+		update hd_table_task set END_DATE=null where table_id=#{tableId}
 	</update>
 	
 	 
    	<!--更新任务任务结束时间为空 -->
 	<update id="updatNullTableTaskExecuteCount" parameterType="java.lang.String">
-		update HD_TABLE_TASK set execute_count=0 where table_id=#{tableId}
+		update hd_table_task set execute_count=0 where table_id=#{tableId}
 	</update>
 	
 	
@@ -1058,12 +1058,12 @@
 	 
    	<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskStartDate" parameterType="java.lang.String">
-		update HD_TABLE_TASK set START_DATE=null where table_id=#{tableId}
+		update hd_table_task set START_DATE=null where table_id=#{tableId}
 	</update>
 	
 		<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTableTaskRetMessage" parameterType="java.lang.String">
-		update HD_TABLE_TASK set RETMESSAGE=null where table_id=#{tableId}
+		update hd_table_task set RETMESSAGE=null where table_id=#{tableId}
 	</update>
 	
 	<!-- 通过任务ID修改表任务 -->
@@ -1602,7 +1602,7 @@ select * from hd_table_task where task_id= #{taskId,jdbcType=VARCHAR}) aa
 	
 		<!--初始化未脱敏数量 -->
 	<update id="initNotMaskingCount" parameterType="java.lang.String">
-		update HD_TABLE_TASK set execute_count=0 where table_id=#{tableId}
+		update hd_table_task set execute_count=0 where table_id=#{tableId}
 	</update>
    
     <!-- 根据导入文件更新表任务 -->

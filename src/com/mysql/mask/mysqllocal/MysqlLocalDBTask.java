@@ -364,8 +364,9 @@ public class MysqlLocalDBTask extends DbToDbTask {
 
 		// 获取脱敏方式1.分页10.HLOAD 11.LOAD
 		String maskWay = tableTask.getMaskWay();
+		// 5=原表更新方式：不建临时表，按主键分页直接 UPDATE 源表
+		boolean updateMode = ContantsUtils.MASK_WAY_ORACLEUPDATE.equalsIgnoreCase(maskWay);
 
-		
 		if (ContantsUtils.MASK_WAY_DBLOAD.equalsIgnoreCase(maskWay)) { // MYSQL exp_load
 
 			logger.info("============ maskWay=11 进入 export-load 模式===================");
@@ -385,6 +386,10 @@ public class MysqlLocalDBTask extends DbToDbTask {
 				split_sql_list = MysqlUtils.getPagingTableSQL(tableTask.getTableId(), isSysCount,
 						tableTask.getTableOwner(), tableTask.getTableName(), super.getColumns(tableTask.getTableId()),
 						tableTask.getSplitNumber(), sourceConn, sourceCount);
+			} else if (updateMode) { // 原表更新
+				split_sql_list = MysqlUtils.getLocalUpdateBigTabSplitSQL(tableTask.getTableId(), isSysCount,
+						tableTask.getTableOwner(), tableTask.getTableName(), tableTask.getSplitNumber(),
+						sourceConn, sourceCount);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -413,7 +418,7 @@ public class MysqlLocalDBTask extends DbToDbTask {
 			return label;
 		}
 
-		if (startFlag) {
+		if (startFlag && !updateMode) {
 			String dropTableSql = "drop table " + tableTmp;
 			try {
 				DBUtils.executeSql(dropTableSql, sourceConn);
@@ -434,7 +439,7 @@ public class MysqlLocalDBTask extends DbToDbTask {
 			copy_tablePaging.setSeq(i + 1);
 			copy_tablePaging.setTableId(tableTask.getTableId());
 			copy_tablePaging.setTaskId(task.getId());
-			copy_tablePaging.setPagingType(1);// 1=复制到分页表sql
+			copy_tablePaging.setPagingType(updateMode ? 2 : 1);// 1=复制到临时表sql；2=脱敏到源库sql
 			copy_tablePaging.setQuerysql(split_sql_list.get(i));
 			copy_tablePaging.setCreatedBy(this.users.getUserId());
 			copy_tablePaging.setStatus(0);// 默认设置状态：1执行中；2成功；3失败；
@@ -443,37 +448,43 @@ public class MysqlLocalDBTask extends DbToDbTask {
 			tpm.insert(copy_tablePaging);
 		}
 
-		if (startFlag || status == TaskStatusContants.TABLE_TASK_STATUS_PRE_COMPLETE
-				|| status == TaskStatusContants.TABLE_TASK_STATUS_SUCCEED
-				|| status == TaskStatusContants.TABLE_TASK_STATUS_FAILURE
-				|| status == TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_FAILURE) {// 创建临时表>复制数据>清除源表数据>开启脱敏线程
-			try {
-				String tableSql = tableTask.getCreateTableSql();
-				String[] tabs = tableSql.split("；");
-				DBUtils.executeSql(tabs[0], sourceConn);
-				logger.info("retCode=9054;retMessage=创建临时表成功");
-				super.updateTableTaskStatusByTableID(tableTask.getTableId(), "retCode=9054;retMessage=创建临时表成功",
-						TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED);
-				tableTask.setRetmessage("retCode=9054;retMessage=创建临时表成功");
-				tableTask.setStatus(TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED);
-			} catch (Exception e) {
-				e.printStackTrace();
-				logger.error("retCode=9055;retMessage=创建临时表失败:" + e.getMessage());
-				super.updateTableTaskStatus(tableTask.getTableId(), "retCode=9055;retMessage=创建临时表失败:" + e.getMessage(),
-						TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_FAILURE);
-				// 更新表的历史记录
-				super.updateTaleHis(tableTask, task);
-				Helper.insertTableErrorInf(task, tableTask, tableTmp, "", "", 0, "创建临时表异常:" + e.getMessage());
-				return label;
+		if (!updateMode) {
+			if (startFlag || status == TaskStatusContants.TABLE_TASK_STATUS_PRE_COMPLETE
+					|| status == TaskStatusContants.TABLE_TASK_STATUS_SUCCEED
+					|| status == TaskStatusContants.TABLE_TASK_STATUS_FAILURE
+					|| status == TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_FAILURE) {// 创建临时表>复制数据>清除源表数据>开启脱敏线程
+				try {
+					String tableSql = tableTask.getCreateTableSql();
+					String[] tabs = tableSql.split("；");
+					DBUtils.executeSql(tabs[0], sourceConn);
+					logger.info("retCode=9054;retMessage=创建临时表成功");
+					super.updateTableTaskStatusByTableID(tableTask.getTableId(), "retCode=9054;retMessage=创建临时表成功",
+							TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED);
+					tableTask.setRetmessage("retCode=9054;retMessage=创建临时表成功");
+					tableTask.setStatus(TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED);
+				} catch (Exception e) {
+					e.printStackTrace();
+					logger.error("retCode=9055;retMessage=创建临时表失败:" + e.getMessage());
+					super.updateTableTaskStatus(tableTask.getTableId(), "retCode=9055;retMessage=创建临时表失败:" + e.getMessage(),
+							TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_FAILURE);
+					// 更新表的历史记录
+					super.updateTaleHis(tableTask, task);
+					Helper.insertTableErrorInf(task, tableTask, tableTmp, "", "", 0, "创建临时表异常:" + e.getMessage());
+					return label;
+				}
+			} else if (startFlag || status == TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED
+					|| status == TaskStatusContants.TABLE_TASK_STATUS_COPY_DATA_TO_TMP_FAILURE) {// 复制数据>清除源表数据>开启脱敏线程
+				// 临时表可能有复制的数据 需要清除下临时表
+				truncateTmpTab(tableTmp, sourceConn);
 			}
-		} else if (startFlag || status == TaskStatusContants.TABLE_TASK_STATUS_CREATE_TMP_SUCCEED
-				|| status == TaskStatusContants.TABLE_TASK_STATUS_COPY_DATA_TO_TMP_FAILURE) {// 复制数据>清除源表数据>开启脱敏线程
-			// 临时表可能有复制的数据 需要清除下临时表
-			truncateTmpTab(tableTmp, sourceConn);
 		}
 
 		// 执行主体
-		this.runTablePaging(tableTask, tableTmp, tableName, super.getColumns(tableTask.getTableId()));
+		if (updateMode) {
+			this.run_table_task_update(tableTask, tableTmp, tableName);
+		} else {
+			this.runTablePaging(tableTask, tableTmp, tableName, super.getColumns(tableTask.getTableId()));
+		}
 		return label;
 
 	}
@@ -507,6 +518,40 @@ public class MysqlLocalDBTask extends DbToDbTask {
 		String truncateSql = "truncate table " + tableTmp;
 
 		DBUtils.executeSql(truncateSql, con);
+	}
+
+	/**
+	 * 原表更新方式脱敏：按主键分页，直接 UPDATE 源表。
+	 */
+	private void run_table_task_update(TableTask tableTask, String tableTmp, String tableName) {
+		TablePagingMapper tpm = (TablePagingMapper) SpringUtil.getBean("tablePagingMapper");
+		List<TablePaging> list = tpm.getTablePagingListByTableIdAndPagingType(tableTask.getTableId(), 2);
+		SourceTargetDefMapper source = (SourceTargetDefMapper) SpringUtil.getBean("sourceTargetDefMapper");
+		SourceTargetDef sourceTargetDef = source.selectByPrimaryKey(this.task.getSourceId());
+		String databasecharacter = sourceTargetDef == null ? null : sourceTargetDef.getFileCharset();
+
+		addTask: for (int i = 0; i < list.size(); i++) {
+			TablePaging tablePaging = list.get(i);
+			MysqlLocalUpdateThread updateThread = new MysqlLocalUpdateThread(task, tableName, tableTask,
+					tablePaging.getQuerysql(), tablePaging.getId(), realPath, tableTmp, i, databasecharacter);
+			while (true) {
+				if (copyTaskPool.IS_POOL_STOP && maskingPool.IS_POOL_STOP) {
+					logger.info("任务终止，添加线程终止...");
+					break addTask;
+				}
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				if (this.maskingPool.taskQueue.size() <= ContantsUtils.QUEUE_SIZE) {
+					this.copyTaskPool.addExecuteTask(updateThread);
+					logger.info("MYSQL原表更新:" + tableTask.getTableOwner() + "." + tableTask.getTableName()
+							+ "更新线程" + i + "加入线程池..");
+					break;
+				}
+			}
+		}
 	}
 
 	/**

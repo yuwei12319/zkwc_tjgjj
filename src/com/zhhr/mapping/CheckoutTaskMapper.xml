@@ -426,8 +426,8 @@
   
   <select id="selectAllTask" parameterType="java.lang.String" resultMap="BaseResultMap1">
   	SELECT a.*, b.`NAME` SOURCE_NAME,c.`NAME` TARGET_NAME
-  	 FROM HD_CHECKOUT_TASK a LEFT JOIN HD_SOURCE_TARGET_DEF b ON a.SOURCE_ID=b.SOURCE_TARGET_ID 
-  	 LEFT JOIN HD_SOURCE_TARGET_DEF c ON a.TARGET_ID=c.SOURCE_TARGET_ID   WHERE a.CREATED_BY  = #{createdBy,jdbcType=VARCHAR} order  by CREATION_DATE  desc
+  	 FROM hd_checkout_task a LEFT JOIN hd_source_target_def b ON a.SOURCE_ID=b.SOURCE_TARGET_ID 
+  	 LEFT JOIN hd_source_target_def c ON a.TARGET_ID=c.SOURCE_TARGET_ID   WHERE a.CREATED_BY  = #{createdBy,jdbcType=VARCHAR} order  by CREATION_DATE  desc
   </select>
   
   <select id="getDownLoadTmp" parameterType="java.lang.String" resultType="java.util.LinkedHashMap">

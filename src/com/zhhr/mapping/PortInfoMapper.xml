@@ -92,16 +92,16 @@
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="PortResultMap">
     SELECT 
     <include refid="Port_Column_List" />
-    FROM MS_BASE_INFO
+    FROM ms_base_info
     WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
   </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
-    DELETE FROM MS_BASE_INFO
+    DELETE FROM ms_base_info
     WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR}
   </delete>
   
   <insert id="insertSelective" parameterType="com.zhhr.entity.PortWoInfo">
-    INSERT INTO ZTC_WO_INFO 
+    INSERT INTO ztc_wo_info 
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="woId != null">
         WO_ID,
@@ -361,7 +361,7 @@
     </trim>
   </insert>
     <insert id="insertMsLog" parameterType="com.zhhr.entity.MsLog">
-    INSERT INTO MS_LOG 
+    INSERT INTO ms_log 
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="id != null">
         ID,
@@ -413,7 +413,7 @@
   </insert>
   
   <update id="updateSelective" parameterType="com.zhhr.entity.PortWoInfo">
-    update ZTC_WO_INFO
+    update ztc_wo_info
     <set>
       
       <if test="woId != null">
@@ -701,18 +701,18 @@
 
   <!-- 删除列级 -->
   <delete id="delTableColumn" parameterType="java.lang.String">
-      DELETE FROM MS_APPLY_COL WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR} 
+      DELETE FROM ms_apply_col WHERE APPLY_ID = #{applyId,jdbcType=VARCHAR} 
   </delete>  
   
   <!-- 删除表级 -->
   <delete id="delTable" parameterType="java.lang.String">
-     delete from MS_APPLY_TABLE where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+     delete from ms_apply_table where APPLY_ID = #{applyId,jdbcType=VARCHAR}
   </delete>   
   
   
   <!-- 删除任务 -->
   <delete id="delTask" parameterType="java.lang.String">
-     delete from MS_BASE_INFO where APPLY_ID = #{applyId,jdbcType=VARCHAR}
+     delete from ms_base_info where APPLY_ID = #{applyId,jdbcType=VARCHAR}
   </delete>   
   
   <!-- 删除关联任务 -->
@@ -722,7 +722,7 @@
   
   <!-- 用户是否有权限改模板 -->
   <select id="IsAuthorized" parameterType="java.lang.String" resultType="int">
-  	select count(1) from HD_USERS where CHANGETEMPLATE = 'Y'
+  	select count(1) from hd_users where CHANGETEMPLATE = 'Y'
   	and USER_ID =#{userId,jdbcType=VARCHAR}
   </select>
   
@@ -738,7 +738,7 @@
 	
 	<!-- 查询模板算法数量 -->
 	<select id="checkAlgTemplate" parameterType="java.lang.String" resultType="int">
-		select count(1) from HD_TEMPLATE_RELATION where TEMPLATE_ID=#{templateId}
+		select count(1) from hd_template_relation where TEMPLATE_ID=#{templateId}
 	</select> 
 	
 	<!-- 根据模板ID查询Task -->
@@ -758,7 +758,7 @@
 	
 	<!-- 修改状态 -->
 	<update id="modStatus" parameterType="java.lang.String">
-		update HD_TASK set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
+		update hd_task set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
 	</update>
 	
 	<!-- 根据扫描任务id查询是否存在脱敏任务 -->
@@ -778,12 +778,12 @@
 	</select>
 		<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTaskEndDate" parameterType="java.lang.String">
-		update HD_TASK set END_DATE=null where id=#{taskId}
+		update hd_task set END_DATE=null where id=#{taskId}
 	</update>
 	
 		<!--更新任务任务开始时间为空 -->
 	<update id="updateNullTaskStartDate" parameterType="java.lang.String">
-		update HD_TASK set START_DATE=null where id=#{taskId}
+		update hd_task set START_DATE=null where id=#{taskId}
 	</update>
 	
 	<insert id="addTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">
@@ -837,8 +837,8 @@
   <!-- 查询模板中包含的算法类型 -->
   <select id="getElementNameFromTemplateRelation" parameterType="java.lang.String" resultType="java.util.Map">
   	SELECT 
-	(SELECT D.ELEMENT_NAME FROM HD_ELEMENT_SEARCH_DETAILS D WHERE D.ELEMENT_ID=R.ELEMENT_ID) ELEMENT_NAME
-	FROM HD_TEMPLATE_RELATION R WHERE R.TEMPLATE_ID = #{templateId};
+	(SELECT D.ELEMENT_NAME FROM hd_element_search_details D WHERE D.ELEMENT_ID=R.ELEMENT_ID) ELEMENT_NAME
+	FROM hd_template_relation R WHERE R.TEMPLATE_ID = #{templateId};
   </select>
   
    <!-- 文件任务 -->
@@ -852,7 +852,7 @@
 	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID,
     C.ID,C.CODE,C.DIS_NAME,C.DATA_TYPE,
 	C.IS_MASK,C.MASK_RULE,C.APPLY_ID,C.DATA_RULE,C.TABLE_ID
-    FROM MS_APPLY_COL C,MS_APPLY_TABLE T
+    FROM ms_apply_col C,ms_apply_table T
     WHERE C.APPLY_ID = T.APPLY_ID AND T.ID = C.TABLE_ID AND C.APPLY_ID = #{applyId,jdbcType=VARCHAR} 
     AND C.TABLE_ID = #{tableId,jdbcType=VARCHAR} 
   </select>
@@ -861,7 +861,7 @@
   	SELECT 
     T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
 	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
-    FROM MS_APPLY_TABLE T 
+    FROM ms_apply_table T 
     WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR}
   </select>
   
@@ -869,25 +869,25 @@
   	SELECT 
     T.ID,T.TABLE_NAME,T.TABLE_OWNER,T.SAVE_TIME,
 	T.DESTROY_TYPE,T.DOWNLOAD_RANGE,T.DOWNLOAD_NUM,T.TABLE_RULES,T.COL_TYPE,T.CONFIG_ID
-    FROM MS_APPLY_TABLE T 
+    FROM ms_apply_table T 
     WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} AND T.CONFIG_ID = '0'
   </select>
   
   <select id="getApplyTableOwner" parameterType="java.lang.String" resultType="java.util.HashMap">
   	SELECT T.TABLE_OWNER
-    FROM MS_APPLY_TABLE T 
+    FROM ms_apply_table T 
     WHERE T.APPLY_ID = #{applyId,jdbcType=VARCHAR} ORDER BY T.TABLE_OWNER
   </select>
   
   <select id="getMsLog" parameterType="java.lang.String" resultType="java.lang.Integer">
   	SELECT count(1)
-    FROM MS_LOG T 
+    FROM ms_log T 
     WHERE T.APPLY_NO = #{applyNo,jdbcType=VARCHAR} AND T.APPLY_TYPE='2' AND T.OPT_FLAG='0' AND T.DEL_FLAG='1'
   </select>
   
   <select id="getMsSecurity" parameterType="java.lang.String" resultType="java.lang.Integer">
   	SELECT count(1)
-    FROM MS_SECURITY WHERE IP_ADDRESS=#{ipAddress,jdbcType=VARCHAR}  
+    FROM ms_security WHERE IP_ADDRESS=#{ipAddress,jdbcType=VARCHAR}  
     AND upper(DATA_BASE_NAME)=upper(#{instanceName,jdbcType=VARCHAR}) 
 	AND DATA_BASE_PORT_NUMBER=#{port,jdbcType=VARCHAR}
 	AND upper(DATA_BASE_USER)=upper(#{userName,jdbcType=VARCHAR}) 
@@ -913,7 +913,7 @@
 		SELECT distinct(DEAL_PERSON) FROM ztc_wo_info
 	</select>
   	<update id="updateAtMsLogDate" parameterType="java.sql.Date">
-		UPDATE MS_LOG SET DEL_FLAG = '0' WHERE OPT_DATE <![CDATA[ <= ]]> #{date,jdbcType=TIMESTAMP} AND OPT_FLAG = '0' AND DEL_FLAG = '1'
+		UPDATE ms_log SET DEL_FLAG = '0' WHERE OPT_DATE <![CDATA[ <= ]]> #{date,jdbcType=TIMESTAMP} AND OPT_FLAG = '0' AND DEL_FLAG = '1'
   	</update>
   	
 </mapper>

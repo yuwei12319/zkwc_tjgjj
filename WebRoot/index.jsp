@@ -679,8 +679,23 @@ System.out.println("|"+frontStr+"|"+endStr);
 			<c:if test="${not empty user.map['/jsp/sys/para_list.jsp'] or not empty user.map['/jsp/sys/dict_list.jsp']}">
 			     <div title="系统配置" iconCls="ai-ico-system">
 			     	<ul class="tmcpSenNav">
-						<li style="display:${user.map['/jsp/sys/para_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/para_list.jsp" class="cs-navi-tab">全局参数</a></li>
+
+						<li style="display:${user.map['/jsp/sys/para_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/para_list.jsp" class="cs-navi-tab">系统参数</a></li>
 						<li style="display:${user.map['/jsp/sys/dict_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/dict_list.jsp" class="cs-navi-tab">系统字典</a></li>
+						<li style="display:${user.map['/jsp/sys/file_export.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/file_export.jsp" class="cs-navi-tab">文件导出</a></li>
+						<li style="display:${user.map['/jsp/sys/file_import.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/file_import_list.jsp" class="cs-navi-tab">文件入库</a></li>
+						<li style="display:${user.map['/jsp/sys/ftp_task_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/ftp_task_list.jsp" class="cs-navi-tab">上传下载</a></li>
+						<li style="display:${user.map['/jsp/sys/ftp_task_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/auto_ftp_task_list.jsp" class="cs-navi-tab">定时上传下载</a></li>
+						<li style="display:${user.map['/jsp/sys/desensitization_preview.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/desensitization_preview.jsp" class="cs-navi-tab">脱敏预览</a></li>
+						<li style="display:${user.map['/jsp/sys/default_check.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/default_check.jsp" class="cs-navi-tab">唯约校验</a></li>
+						<li style="display:${user.map['/jsp/sys/file_view.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/file_view.jsp" class="cs-navi-tab">文件查看</a></li>
+						<li style="display:${user.map['/jsp/sys/file_watermark.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/file_watermark.jsp" class="cs-navi-tab">文件水印</a></li>
+						<li style="display:${user.map['/jsp/sys/userbehavior_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/userbehavior_list.jsp" class="cs-navi-tab">用户行为日志</a></li>
+						<li style="display:${user.map['/jsp/public/data_migration.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/public/data_migration.jsp" class="cs-navi-tab">上传执行脚本</a></li>
+						<li style="display:${user.map['/jsp/conf/white_list.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/conf/white_list.jsp" class="cs-navi-tab">白名单</a></li>
+						<!-- <li style="display:${user.map['/clogin.jsp?src=note']==null?'none':'show'}"><a href="javascript:void(0);" src="http://10.51.241.24:8081/clogin.jsp?userId=<%=frontStr%>${user.userId}<%=endStr%>&src=note" class="cs-navi-tab">通知公告</a></li> -->
+						<li style="display:${user.map['/clogin.jsp?src=note']==null?'none':'show'}"><a href="javascript:void(0);" src="http://10.51.237.134:8081/clogin.jsp?userId=<%=frontStr%>${user.userId}<%=endStr%>&src=note" class="cs-navi-tab">通知公告</a></li>
+						<li style="display:${user.map['jsp/sys/execute_sql.jsp']==null?'none':'show'}"><a href="javascript:void(0);" src="jsp/sys/execute_sql.jsp" class="cs-navi-tab">语句执行</a></li>
 					</ul>
 			     </div>
 			</c:if>

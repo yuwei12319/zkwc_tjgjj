@@ -355,7 +355,7 @@
   
   <!-- 条件查询 -->
   <select id="getTaskHisByContition" resultMap="BaseResultMap">
-  		select * from HD_TASK_HIS where 1=1 
+  		select * from hd_task_his where 1=1 
   		<if test="taskHis.pid!=null">
   			and PID = #{taskHis.pid}
   		</if> 

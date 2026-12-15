@@ -187,7 +187,7 @@ public class MysqlLocalMaskThread extends DbToDbThread implements Runnable{
 				int index = -1;
 				for (int count = 1; count <= noOfColumns; count++) {//循环列
 					column = rsmd.getColumnName(count);//字段名
-					column = column.toLowerCase();
+					//column = column.toLowerCase();
 					int dataType = rsmd.getColumnType(count);//字段类型
 					index = colNames.indexOf(column);
 					try {

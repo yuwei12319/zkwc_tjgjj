@@ -250,7 +250,7 @@
   <select id="getTemplatePage" resultMap="BaseResultMap">
   	select 
   	<include refid="Base_Column_List" />
-  	from HD_DB_SCAN_TEMPLATE t
+  	from hd_db_scan_template t
   	where 1=1
     <if test="templateName !=null and !templateName.isEmpty() ">
         and (t.TEMPLATE_NAME like CONCAT('%',#{templateName},'%'))
@@ -261,16 +261,16 @@
   <select id="getAllTemplate" resultMap="BaseResultMap">
   	select 
   	<include refid="Base_Column_List" />
-  	from HD_DB_SCAN_TEMPLATE t
+  	from hd_db_scan_template t
   	where 1=1 
 	ORDER BY t.LAST_UPDATED_DATE DESC
   </select>
   
   <!-- 获取当前用户下创建扫描模板 -->
   <select id="getCurrentTemplate" resultMap="BaseResultMap">
-  	select * from HD_DB_SCAN_TEMPLATE where 1=1    
+  	select * from hd_db_scan_template where 1=1    
   	<if test="scanTaskId != null and !scanTaskId.isEmpty()">
-		and TEMPLATE_ID in (select TEMPLATE_ID from HD_SCAN_TASK where 1=1  	
+		and TEMPLATE_ID in (select TEMPLATE_ID from hd_scan_task where 1=1  	
 	  	and SCAN_TASK_ID =#{scanTaskId})
 	  	
   	</if> 
@@ -308,8 +308,8 @@
   		select ele.DATA_SEARCH_PATTERN_VALUE,rul.SECURITY_RULE_NAME,rul.SECURITY_RULE_ID,ele.ELEMENT_ID,
   		ele.SEARCH_TYPE ,ele.SEARCH_RULE_CLASS_NAME,ele.SEARCH_JAVA_CLASS,ele.ATTRIBUTE3,
   		ele.ATTRIBUTE8,ele.ATTRIBUTE7  ,ele.ATTRIBUTE9 
-  		 from HD_DB_SCAN_TEMPLATE tmp,
-  		  HD_TEMPLATE_RELATION rel, HD_SECURITY_RULES rul,HD_ELEMENT_SEARCH_DETAILS ele 
+  		 from hd_db_scan_template tmp,
+  		  hd_template_relation rel, hd_security_rules rul,hd_element_search_details ele 
   		   where tmp.template_id = rel.template_id and rul.SECURITY_RULE_ID = rel.SECURITY_RULE_ID 
   		    and ele.ELEMENT_ID = rel.ELEMENT_ID and 
   		     tmp.template_id =#{template_id} order by 
@@ -340,7 +340,7 @@
   		  <include refid="Blob_Column_List" />
   		 
   		 ,rules.SECURITY_RULE_NAME,rel.ELEMENT_ID,rules.DESCRIPTION  
-  		 from hd_SECURITY_RULES rules,HD_TEMPLATE_RELATION rel 
+  		 from hd_security_rules rules,hd_template_relation rel 
   		 where rel.SECURITY_RULE_ID = rules.SECURITY_RULE_ID and rel.template_id=
   		  #{template_id} and element_id in 
   		  
@@ -357,7 +357,7 @@
   		select rules.SECURITY_RULE_ID,rules.SECURITY_RULE_ACTUAL_NAME,
   		  <include refid="Blob_Column_List" />
   		 ,rules.SECURITY_RULE_NAME,rules.DESCRIPTION  
-  		 from hd_SECURITY_RULES rules
+  		 from hd_security_rules rules
   		 where rules.SECURITY_RULE_NAME in 
   		 <foreach collection="inval" item="inval" open="(" separator="," close=")" >
   		#{inval}

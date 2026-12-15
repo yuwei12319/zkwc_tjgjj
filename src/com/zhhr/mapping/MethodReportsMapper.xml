@@ -52,7 +52,7 @@ ORDER BY COUNT(sr.SECURITY_RULE_ID) DESC LIMIT 0, 10
 		t.col_name,
 		t.meth_name,
 		t._parentId
-  	FROM hd_methodUsed t
+  	FROM hd_methodused t
 	WHERE  t.NAME IS NOT NULL
 	AND t.meth_name IS NOT NULL
 	 AND  t.CREATION_DATE >= DATE_FORMAT(#{startDate,jdbcType=VARCHAR},'%Y-%m-%d') 

@@ -69,14 +69,14 @@
   </insert>
   
   <delete id="deleteByTaskId" parameterType="java.lang.String">
-  		delete from ZX_DB_RULE where task_id =#{taskId}
+  		delete from zx_db_rule where task_id =#{taskId}
   </delete>
   
   <select id="selectZxDbRuleBySrcId" parameterType="java.lang.String" resultMap="BaseResultMap">
-  		select * from ZX_DB_RULE where SRC_ID =#{srcId}
+  		select * from zx_db_rule where SRC_ID =#{srcId}
   </select>
   
    <select id="selectZxRule" parameterType="java.lang.String" resultMap="BaseResultMap">
-  		select * from ZX_DB_RULE where TASK_ID =#{taskId} and DBSID =#{databaseName}
+  		select * from zx_db_rule where TASK_ID =#{taskId} and DBSID =#{databaseName}
   </select>
 </mapper>

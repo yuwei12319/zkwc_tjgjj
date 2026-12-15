@@ -314,6 +314,57 @@ public class MysqlUtils {
 		
 		return list;
 	}
+	/**
+	 * 获取原表更新方式的分页SQL。
+	 *
+	 * <p>与 OracleHelper.getLocalUpdateBigTabSplitSQL 的作用相同：只提供分页范围，
+	 * 待脱敏列与主键列由 MysqlLocalUpdateThread 依据脱敏配置重新拼装。MySQL 没有
+	 * ROWID，这里使用表任务配置的主键列排序后 LIMIT 分批。</p>
+	 *
+	 * @param tableId 表任务ID，用于读取主键配置
+	 * @param isSysCount 行数是否取自系统表
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param splitNumber 每线程处理行数
+	 * @param sourceConn 源库连接
+	 * @param total 源表数据量
+	 * @return 分页SQL列表
+	 * @throws SQLException 主键缺失或统计失败时抛出
+	 */
+	public static List<String> getLocalUpdateBigTabSplitSQL(String tableId, String isSysCount,
+			String tableOwner, String tableName, long splitNumber, Connection sourceConn, long total)
+			throws SQLException {
+		if (total <= 0 && "Y".equals(isSysCount)) {
+			total = queryCount("select count(*) from `" + tableOwner + "`.`" + tableName + "`", sourceConn);
+		}
+		if (total <= 0 || splitNumber <= 0) {
+			logger.info(tableOwner + "." + tableName + ">>数据量为空或分页数为0!");
+			return null;
+		}
+
+		TableColumnsTaskMapper tctm = (TableColumnsTaskMapper) SpringUtil.getBean("tableColumnsTaskMapper");
+		List<TableColumnsTask> columnList = tctm.getTableColumnsTaskListByTableId(tableId);
+		StringBuffer orderBy = new StringBuffer();
+		for (TableColumnsTask columnTask : columnList) {
+			if ("Y".equalsIgnoreCase(columnTask.getPkFlag())) {
+				orderBy.append("`").append(columnTask.getColumnName()).append("`,");
+			}
+		}
+		if (orderBy.length() == 0) {
+			throw new SQLException("MySQL原表更新必须配置主键列（pkFlag=Y）:" + tableOwner + "." + tableName);
+		}
+		orderBy.setLength(orderBy.length() - 1);
+
+		String allTableName = "`" + tableOwner + "`.`" + tableName + "`";
+		long threadNum = (total % splitNumber == 0) ? (total / splitNumber) : (total / splitNumber + 1);
+		List<String> list = new ArrayList<String>();
+		for (long i = 0; i < threadNum; i++) {
+			list.add("SELECT * FROM " + allTableName + " ORDER BY " + orderBy
+					+ " LIMIT " + (i * splitNumber) + "," + splitNumber);
+		}
+		return list;
+	}
+
 	/***
 	 *  获取主键，用于分页排序
 	 * @param tableId

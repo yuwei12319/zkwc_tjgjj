@@ -211,7 +211,7 @@
   </update>
   
   <insert id="insertTableOwners" parameterType="java.util.List">
-  	insert into HD_SCAN_TASK_TABLES 
+  	insert into hd_scan_task_tables 
   	(ID,SCAN_TASK_ID,TABOWNER,TABLENAME,ATTRIBUTE4)
   	values
   	<foreach collection="list" item="scanTaskTable" separator="," index="index">
@@ -259,7 +259,7 @@
   </select>
   
   <insert id="insertExcelDatas" parameterType="java.util.List">
-  	insert into HD_SCAN_TASK_TABLES 
+  	insert into hd_scan_task_tables 
   	(ID,SCAN_TASK_ID,TABOWNER,TABLENAME,ATTRIBUTE2,ATTRIBUTE3,ATTRIBUTE4,ATTRIBUTE5,ATTRIBUTE6)
   	values
   	<foreach collection="list" item="scanTaskTable" separator="," index="index">
@@ -270,7 +270,7 @@
   </insert>
   
    <insert id="insertTableOwnersdsd" parameterType="java.util.List">
-  	insert into HD_SCAN_TASK_TABLES 
+  	insert into hd_scan_task_tables 
   	(ID,SCAN_TASK_ID,TABOWNER,TABLENAME,ATTRIBUTE4,DESCRIPTION)
   	values
   	<foreach collection="list" item="scanTaskTable" separator="," index="index">

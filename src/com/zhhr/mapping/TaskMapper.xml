@@ -908,7 +908,7 @@ else '新建' end) shenheStatus
 
   <!-- 删除列级 -->
   <delete id="delTableColumn" parameterType="java.lang.String">
-      delete from HD_TABLE_COLUMNS_TASK where table_id in(select table_id from hd_table_task where task_id in
+      delete from hd_table_columns_task where table_id in(select table_id from hd_table_task where task_id in
     <foreach collection="array" item="idArr" open="(" separator="," close=")">
     	 #{idArr,jdbcType=VARCHAR}
     </foreach>    )
@@ -916,7 +916,7 @@ else '新建' end) shenheStatus
   
   <!-- 删除表级 -->
   <delete id="delTable" parameterType="java.lang.String">
-     delete from HD_TABLE_TASK where task_id in
+     delete from hd_table_task where task_id in
     <foreach collection="array" item="idArr" open="(" separator="," close=")">
     	 #{idArr,jdbcType=VARCHAR}
     </foreach>    
@@ -925,7 +925,7 @@ else '新建' end) shenheStatus
   
   <!-- 删除任务 -->
   <delete id="delTask" parameterType="java.lang.String">
-     delete from HD_TASK where id in
+     delete from hd_task where id in
     <foreach collection="array" item="idArr" open="(" separator="," close=")">
     	 #{idArr,jdbcType=VARCHAR}
     </foreach>    
@@ -933,7 +933,7 @@ else '新建' end) shenheStatus
   
   <!-- 用户是否有权限改模板 -->
   <select id="IsAuthorized" parameterType="java.lang.String" resultType="int">
-  	select count(1) from HD_USERS where CHANGETEMPLATE = 'Y'
+  	select count(1) from hd_users where CHANGETEMPLATE = 'Y'
   	and USER_ID =#{userId,jdbcType=VARCHAR}
   </select>
   
@@ -949,7 +949,7 @@ else '新建' end) shenheStatus
 	
 	<!-- 查询模板算法数量 -->
 	<select id="checkAlgTemplate" parameterType="java.lang.String" resultType="int">
-		select count(1) from HD_TEMPLATE_RELATION where TEMPLATE_ID=#{templateId}
+		select count(1) from hd_template_relation where TEMPLATE_ID=#{templateId}
 	</select> 
 	
 	<!-- 根据模板ID查询Task -->
@@ -975,7 +975,7 @@ else '新建' end) shenheStatus
 	</select> 
 	<!-- 修改状态 -->
 	<update id="modStatus" parameterType="java.lang.String">
-		update HD_TASK set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
+		update hd_task set status=#{status,jdbcType=VARCHAR} where id=#{taskId}
 	</update>
 	
 	<!-- 根据扫描任务id查询是否存在脱敏任务 -->
@@ -995,12 +995,12 @@ else '新建' end) shenheStatus
 	</select>
 		<!--更新任务任务结束时间为空 -->
 	<update id="updateNullTaskEndDate" parameterType="java.lang.String">
-		update HD_TASK set END_DATE=null where id=#{taskId}
+		update hd_task set END_DATE=null where id=#{taskId}
 	</update>
 	
 		<!--更新任务任务开始时间为空 -->
 	<update id="updateNullTaskStartDate" parameterType="java.lang.String">
-		update HD_TASK set START_DATE=null where id=#{taskId}
+		update hd_task set START_DATE=null where id=#{taskId}
 	</update>
 	
 	<insert id="addTimedTask" parameterType="com.zhhr.vo.TimedTaskBean">

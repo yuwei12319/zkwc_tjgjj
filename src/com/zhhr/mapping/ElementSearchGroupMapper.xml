@@ -266,7 +266,7 @@
     <!--敏感组 已经配置模板的 -->
   <select id="configTemplateGroupList" resultMap="BaseResultMap">
   select  element_group_id,element_group_name from (
-select  g.element_group_id, g.element_group_name,r.template_id from HD_ELEMENT_SEARCH_GROUP g left join HD_TEMPLATE_ELEMENT_GROUP_RELATION r
+select  g.element_group_id, g.element_group_name,r.template_id from hd_element_search_group g left join hd_template_element_group_relation r
  on  g.ELEMENT_group_ID =   r.ELEMENT_group_ID
 ) aa 
  where  
@@ -274,9 +274,9 @@ select  g.element_group_id, g.element_group_name,r.template_id from HD_ELEMENT_S
     </select>
 <!-- 敏感组 未配置模板的   -->
  <select id="unConfigTemplateGroupList" resultMap="BaseResultMap">
- select  element_group_id,element_group_name  from HD_ELEMENT_SEARCH_GROUP g where 
+ select  element_group_id,element_group_name  from hd_element_search_group g where 
 g.ELEMENT_Group_ID not in (
-select   ELEMENT_Group_ID from   HD_TEMPLATE_ELEMENT_GROUP_RELATION 
+select   ELEMENT_Group_ID from   hd_template_element_group_relation 
  where  template_id = #{templateId,jdbcType=VARCHAR}
 )
     </select>

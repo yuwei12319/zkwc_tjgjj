@@ -433,7 +433,7 @@
   </update>
   <!-- GP用于查询文件的状态 -->
    <select id="getUploadStateByTableId" resultType="java.lang.Integer">
-	SELECT IF(SUM(IF(UPLOAD_STATE = 'N',1,0))=COUNT(1),0,1) AS TOTAL FROM HD_TABLE_PAGING
+	SELECT IF(SUM(IF(UPLOAD_STATE = 'N',1,0))=COUNT(1),0,1) AS TOTAL FROM hd_table_paging
 	WHERE	TASK_ID=#{taskId} and table_id = #{tableId} AND paging_type = '1'
   </select>
   

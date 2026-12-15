@@ -338,7 +338,7 @@
   <select id="pageQuery" resultMap="BaseResultMap">
   		select  
   		<include refid="Base_Column_List" />
-  		from HD_SECURITY_RULES s
+  		from hd_security_rules s
   		where 1=1
   		<if test="common != null and  common == 'Y' ">   
       		and s.COMMON = 'Y'
@@ -357,7 +357,7 @@
   <select id="queryBySecurityRuleName" resultMap="BaseResultMap">
   		select  
   		<include refid="Base_Column_List" />
-  		from HD_SECURITY_RULES where SECURITY_RULE_NAME = #{securityRuleName}
+  		from hd_security_rules where SECURITY_RULE_NAME = #{securityRuleName}
   </select>
   <select id="getSRuleNameByElementId" resultType="com.zhhr.entity.SecurityRules">
   	SELECT s.SECURITY_RULE_NAME securityRuleName,s.SECURITY_RULE_ID securityRuleId FROM hd_security_rules s WHERE s.SECURITY_RULE_ID 
@@ -381,7 +381,7 @@ select DISTINCT SECURITY_RULE_ID,SECURITY_RULE_NAME,type from (
  	
  	select  
  	DISTINCT s.SECURITY_RULE_ID,s.SECURITY_RULE_NAME,s.type,p.PARAMETER_NAME 
- 	from HD_SECURITY_RULES s LEFT JOIN HD_SECURITY_RULES_PARAMETER p 
+ 	from hd_security_rules s LEFT JOIN hd_security_rules_parameter p 
  	ON s.SECURITY_RULE_ID = p.SECURITY_RULE_ID  
  	WHERE 1=1
     <if test="securityRuleName !=null and !securityRuleName.isEmpty() ">
@@ -391,10 +391,10 @@ select DISTINCT SECURITY_RULE_ID,SECURITY_RULE_NAME,type from (
  </select>
  
   <select id="querySecurityRulesIdByClassName" resultType="java.lang.String">
-  select SECURITY_RULE_ID from HD_SECURITY_RULES where SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR} LIMIT 1
+  select SECURITY_RULE_ID from hd_security_rules where SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR} LIMIT 1
   <!-- 
  	select  
- 	max(SECURITY_RULE_ID) from HD_SECURITY_RULES where 
+ 	max(SECURITY_RULE_ID) from hd_security_rules where 
  	SECURITY_RULE_ACTUAL_NAME = #{securityRuleActualName,jdbcType=VARCHAR} group By SECURITY_RULE_ACTUAL_NAME 
  	 -->
  </select>
