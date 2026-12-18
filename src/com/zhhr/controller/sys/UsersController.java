@@ -1301,6 +1301,17 @@ public class UsersController extends BaseController {
 			if(usersGroup!=null){
 				session.setAttribute("usersGroup", usersGroup);
 			}
+			//天津公积金：ADMIN 角色判定写入会话（bj_roles 含 ADMIN 即管理员）
+			boolean tjIsAdmin = false;
+			if(null != bj_roles){
+				for(String role:bj_roles){
+					if("ADMIN".equalsIgnoreCase(role)){
+						tjIsAdmin = true;
+						break;
+					}
+				}
+			}
+			session.setAttribute("isAdmin", tjIsAdmin);
 			session.setAttribute("login_name", bj_user.getUserName());
 			//logger.info(message);
 			//model.addObject("login_name", bj_user.getUserName());

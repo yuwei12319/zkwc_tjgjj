@@ -579,6 +579,17 @@
     from hd_source_target_def
     where NAME = BINARY #{name} and SOURCE_TARGET_ID != #{sourceTargetId} and MEDIA_TYPE = #{mediaType}
   </select>  
+
+  <!-- 数据源同步：按 名称+IP+数据库类型 精确匹配本地数据库源 -->
+  <select id="selectForSync" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from hd_source_target_def
+    where NAME = BINARY #{name} and UPPER(IP_ADDRESS) = UPPER(#{ipAddress})
+      and UPPER(DATA_BASE) = UPPER(#{dataBase})
+      and BUSINESS_TYPE = 'SOURCE' and MEDIA_TYPE = 'DB'
+  </select>
+
   <!-- 通过IP、数据库名称、端口号和数据库用户检索源    民生模块使用-->
   <select id="selectByIpDatabasePortUser" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 

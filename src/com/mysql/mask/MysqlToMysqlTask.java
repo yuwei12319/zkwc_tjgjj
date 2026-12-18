@@ -694,9 +694,18 @@ public class MysqlToMysqlTask extends DbToDbTask {
 							table.getTableName(), super.getColumns(table.getTableId()), table.getSplitNumber(),
 							sourceConn, sourceCount);
 				}
-			} else if (ContantsUtils.MASK_WAY_BLOCK.equalsIgnoreCase(maskWay)) { // 分块
-
-			} else if (ContantsUtils.MASK_WAY_SHELL_TOOL.equalsIgnoreCase(maskWay)) { // shell工具
+		} else if (ContantsUtils.MASK_WAY_BLOCK.equalsIgnoreCase(maskWay)) { // 分块
+			// 子集抽取（与分页方式一致：有抽取条件走条件版，否则走主键版）
+			if (table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())) {
+				split_sql_list = MysqlUtils.getBlockTableSQLByCondition(table.getTableOwner(),
+						table.getTableName(), super.getColumns(table.getTableId()), table.getSplitNumber(),
+						sourceConn, sourceCount, condition);
+			} else {
+				split_sql_list = MysqlUtils.getBlockTableSQL(table.getTableId(), isSysCount, table.getTableOwner(),
+						table.getTableName(), super.getColumns(table.getTableId()), table.getSplitNumber(),
+						sourceConn, sourceCount);
+			}
+		} else if (ContantsUtils.MASK_WAY_SHELL_TOOL.equalsIgnoreCase(maskWay)) { // shell工具
 
 			} else if (ContantsUtils.MASK_WAY_HLOAD.equalsIgnoreCase(maskWay)) {// Hload方式脱敏
 				tag = true;

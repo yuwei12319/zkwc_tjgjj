@@ -283,7 +283,16 @@ public class MysqlToFileMsTask extends DbToFileMsTask {
 				} else if (ContantsUtils.MASK_WAY_PARTITION.equalsIgnoreCase(maskWay)) { // 分区
 	
 				} else if (ContantsUtils.MASK_WAY_BLOCK.equalsIgnoreCase(maskWay)) { // 分块
-					
+					//子集抽取（与分页方式一致：有抽取条件走条件版，否则走主键版）
+					if(table.getExecuteCondition() != null && !"".equals(table.getExecuteCondition())){
+						split_sql_list = MysqlUtils.getBlockTableSQLByCondition(table.getTableOwner(), table
+								.getTableName(), super.getMysqlColumns(table
+								.getTableId()), table.getSplitNumber(), sourceConn,sourceCount,condition);	
+					}else{
+						split_sql_list = MysqlUtils.getBlockTableSQL(table.getTableId(),isSysCount,table.getTableOwner(), table
+								.getTableName(), super.getMysqlColumns(table
+								.getTableId()), table.getSplitNumber(), sourceConn,sourceCount);	
+					}
 				} else if (ContantsUtils.MASK_WAY_SHELL_TOOL.equalsIgnoreCase(maskWay)) { // shell工具
 	
 				}

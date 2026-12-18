@@ -48,9 +48,27 @@ public class SourceTargetDefController extends BaseController {
 	private static final long serialVersionUID = 1L;
 	@Resource
 	private SourceTargetDefService hdSourceTargetDefService;
-	
+
 	@Resource
-	private ScanResultsService scanResultsService; 
+	private ScanResultsService scanResultsService;
+
+	@Resource
+	private com.zhhr.service.DataSourceSyncService dataSourceSyncService;
+
+	/**
+	 * 数据源同步：从外部系统拉取数据源清单，按 名称+IP+数据库类型 增量更新
+	 */
+	@RequestMapping("/syncSource")
+	public void syncSource() {
+		try {
+			Users user = super.getLoginUser();
+			Map<String, Object> result = dataSourceSyncService.syncFromExternal(user.getUserId());
+			this.easyui_outJson(result);
+		} catch (Exception e) {
+			logger.error("数据源同步异常", e);
+			this.easyui_outJsonByErrorMsg("同步异常: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
+		}
+	}
 	/**
 	 * 分页数据库源
 	 * @param page当前页

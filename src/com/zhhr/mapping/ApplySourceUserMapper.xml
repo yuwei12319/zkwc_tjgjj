@@ -372,11 +372,19 @@
   
    <update id="updateDescriptionByAttribute1" parameterType="com.zhhr.entity.SourceUser">
     update hd_apply_source_user
-    set 
+    set
       DESCRIPTION = #{description,jdbcType=VARCHAR}
-       
+
     where ATTRIBUTE1 = #{attribute1,jdbcType=VARCHAR}
   </update>
-  
-  
+
+  <!-- 用户对某源是否存在审核通过的脱敏申请（审批通过才允许用源建扫描/手工配置/任务） -->
+  <select id="countPassedApplyByUserAndSource" resultType="java.lang.Integer">
+    select count(*) from hd_apply_source_user a
+    inner join hd_desensitize_task t on a.ATTRIBUTE1 = t.DESENSITIZE_TASK_ID
+    where a.SOURCE_TARGET_ID = #{sourceTargetId,jdbcType=VARCHAR}
+      and a.USER_ID = #{userId,jdbcType=VARCHAR}
+      and t.STATUS = 4
+  </select>
+
 </mapper>

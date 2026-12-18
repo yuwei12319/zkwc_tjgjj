@@ -109,6 +109,35 @@ public class BaseController implements Serializable {
 		}
 		return group;	
 	}
+	
+	/**
+	 * 天津公积金：判断当前登录用户是否为 ADMIN。
+	 * 优先取登录时写入会话的 isAdmin 标记（源自 SSO bj_roles 中的 ADMIN 角色）；
+	 * 会话无标记时兜底按用户组名判定（超级用户组/管理员角色）。
+	 */
+	public boolean isAdmin(){
+		HttpSession session = this.getRequest().getSession();
+		try{
+			Object flag = session.getAttribute("isAdmin");
+			if(flag instanceof Boolean){
+				return (Boolean)flag;
+			}
+		}catch(Exception e){
+			logger.warn("读取会话isAdmin标记失败", e);
+		}
+		try{
+			UsersGroup group = (UsersGroup)session.getAttribute("usersGroup");
+			if(null!=group && null!=group.getUserGroupName()){
+				String g = group.getUserGroupName();
+				if(g.contains("超级用户") || g.contains("管理员")){
+					return true;
+				}
+			}
+		}catch(Exception e){
+			logger.warn("按用户组判定ADMIN失败", e);
+		}
+		return false;
+	}
 //	//从security中取得用户信息
 //	public AppUser getLoginUser() {
 //		AppUser user=(AppUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();

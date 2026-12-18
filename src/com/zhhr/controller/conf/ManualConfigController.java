@@ -64,8 +64,11 @@ public class ManualConfigController extends BaseController {
 	
 	@Resource
 	private TaskService taskService;
-	
-	
+
+	@Resource
+	private com.zhhr.service.ApplySourceUserService applySourceUserService;
+
+
 	/**
 	 * 查询所有的任务信息
 	 * @param page
@@ -192,6 +195,14 @@ public class ManualConfigController extends BaseController {
 	public void saveTaskAndGoToConfig(ScanTask scanTask	){
 		String scanResultsdata =request.getParameter("scanResultsdata");
 		String userId = ((Users)session.getAttribute("user")).getUserId().toString();
+		//校验：所选数据源必须有审核通过的脱敏申请（ADMIN/超级用户组免校验）
+		if (!isAdmin()) {
+			boolean passed = applySourceUserService.hasPassedApply(userId, scanTask.getSourceTargetId());
+			if (!passed) {
+				this.easyui_outJsonByErrorMsg("该数据源尚无审核通过的脱敏申请，不能创建手工配置。");
+				return;
+			}
+		}
 		scanTask.setScanWay(0);
 		scanTask.setScanType(0);
 		scanTask.setConfigWay(2);

@@ -107,4 +107,9 @@ public interface UsersMapper {
 	List<String> queryAllUserIDs();
 
 	List<Users> queryByCustomerName(@Param("customerNameList") List<String> customerNameList);
+
+	/**
+	 * 按用户组名称查询该组下的所有用户（用于脱敏申请选择审批人，如"超级用户组"）
+	 */
+	List<Users> queryUsersByGroupName(@Param("userGroupName") String userGroupName);
 }

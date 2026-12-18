@@ -207,16 +207,26 @@ public class ApplySourceUserServiceImpl implements ApplySourceUserService {
 	
 	
 	public int updateDescriptionByAttribute1(String desensitize_task_id,String message){
-		
+
 		ApplySourceUser su = new ApplySourceUser();
-		
+
 		su.setDescription(message);
 		su.setAttribute1(desensitize_task_id);
-		
+
 		logger.info("desensitize_task_id=:"+desensitize_task_id+"||message=:"+message);
-		
-		
+
+
 		 return applySourceUserMapper.updateDescriptionByAttribute1(su);
 	}
-	
+
+	@Override
+	public boolean hasPassedApply(String userId, String sourceTargetId) {
+		if (userId == null || sourceTargetId == null || userId.trim().isEmpty()
+				|| sourceTargetId.trim().isEmpty()) {
+			return false;
+		}
+		int count = applySourceUserMapper.countPassedApplyByUserAndSource(sourceTargetId, userId);
+		return count > 0;
+	}
+
 }

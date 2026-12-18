@@ -1,11 +1,14 @@
 package com.zhhr.controller.task;
 
+import java.io.ByteArrayOutputStream;
 import java.io.UnsupportedEncodingException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 
 import com.cirrodata.utils.CirroDataBroker;
 import com.core.utils.DBUtils;
@@ -26,6 +29,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import org.apache.poi.hssf.usermodel.HSSFCell;
+import org.apache.poi.hssf.usermodel.HSSFRow;
+import org.apache.poi.hssf.usermodel.HSSFSheet;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 
 import com.core.mask.TableTaskManager;
 import com.core.mask.bean.TableTaskMsg;
@@ -97,11 +105,171 @@ public class TableTaskController extends BaseController {
             if (task.getRetmessage() != null) {
                 task.setRetmessage(task.getRetmessage().replace("<", "").replace(">", ""));
             }
+            fillDetailCounts(task);
             tableTaskList2.add(task);
         }
         PageInfo<TableTask> pi = new PageInfo<TableTask>(tableTaskList);
         this.easyui_outPageJsonByMsg(tableTaskList2, pi.getTotal(), "", "yyyy-MM-dd HH:mm:ss");
 
+    }
+
+    /**
+     * 任务详情行数统计：应脱行数=源表数据量，已脱行数=目标表数据量，
+     * 失败行数仅在表任务状态为5（失败）时按“应脱-已脱”推导，其余状态记0。
+     * 该推导不修改数据库字段，仅用于页面展示与报告导出。
+     */
+    private static void fillDetailCounts(TableTask tableTask) {
+        long source = tableTask.getSourceCount() == null ? 0L : tableTask.getSourceCount();
+        long target = tableTask.getTargetCount() == null ? 0L : tableTask.getTargetCount();
+        Integer status = tableTask.getStatus();
+        long failed = (status != null && status == 5) ? Math.max(source - target, 0L) : 0L;
+        tableTask.setShouldCount(source);
+        tableTask.setMaskedCount(target);
+        tableTask.setFailedCount(failed);
+    }
+
+    /**
+     * 任务详情页顶部汇总条：按整个任务的所有表任务合计。
+     */
+    @RequestMapping("getTaskRowStat")
+    public void getTaskRowStat(@RequestParam(required = true) String taskId) {
+        try {
+            List<TableTask> list = tableTaskService.getTableTaskByTaskId(taskId);
+            long should = 0L, masked = 0L, failed = 0L;
+            if (list != null) {
+                for (TableTask task : list) {
+                    fillDetailCounts(task);
+                    should += task.getShouldCount();
+                    masked += task.getMaskedCount();
+                    failed += task.getFailedCount();
+                }
+            }
+            Map<String, Object> result = new HashMap<String, Object>();
+            result.put("success", true);
+            result.put("shouldCount", should);
+            result.put("maskedCount", masked);
+            result.put("failedCount", failed);
+            this.easyui_outJson(result);
+        } catch (Exception e) {
+            logger.error("getTaskRowStat error: " + e.toString());
+            this.easyui_outJsonByErrorMsg("统计任务行数失败");
+        }
+    }
+
+    /**
+     * 一键导出任务详情报告（Excel）。报告包含任务概况与全部表任务明细。
+     */
+    @SuppressWarnings("deprecation")
+    @RequestMapping("exportTaskDetailReport")
+    public void exportTaskDetailReport(@RequestParam(required = true) String taskId,
+                                       HttpServletResponse response) {
+        try {
+            Task task = taskService.selectByPrimaryKey(taskId);
+            List<TableTask> tableTasks = tableTaskService.getTableTaskByTaskId(taskId);
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+            HSSFWorkbook wb = new HSSFWorkbook();
+
+            HSSFSheet head = wb.createSheet("任务概况");
+            String[][] headRows = {
+                    {"项目", "内容"},
+                    {"任务ID", task == null ? taskId : nullToEmpty(task.getId())},
+                    {"任务名称", task == null ? "" : nullToEmpty(task.getTaskName())},
+                    {"任务编号", task == null ? "" : nullToEmpty(task.getTaskNo())},
+                    {"任务类型", task == null ? "" : taskTypeLabel(nullToEmpty(task.getTaskType()))},
+                    {"创建人", task == null ? "" : nullToEmpty(task.getCreatedBy())},
+                    {"创建时间", task == null || task.getCreationDate() == null ? "" : sdf.format(task.getCreationDate())},
+                    {"开始时间", task == null || task.getStartDate() == null ? "" : sdf.format(task.getStartDate())},
+                    {"结束时间", task == null || task.getEndDate() == null ? "" : sdf.format(task.getEndDate())},
+                    {"任务状态", task == null || task.getStatus() == null ? "" : String.valueOf(task.getStatus())},
+                    {"执行次数", task == null || task.getExecuteCount() == null ? "0" : String.valueOf(task.getExecuteCount())},
+                    {"应脱行数合计", ""},
+                    {"已脱行数合计", ""},
+                    {"失败行数合计", ""},
+                    {"执行结果说明", task == null ? "" : nullToEmpty(task.getRetmessage())},
+                    {"备注信息", task == null ? "" : nullToEmpty(task.getDescription())}
+            };
+            for (int i = 0; i < headRows.length; i++) {
+                HSSFRow row = head.createRow(i);
+                for (int j = 0; j < 2; j++) {
+                    row.createCell(j).setCellValue(headRows[i][j]);
+                }
+            }
+
+            HSSFSheet detail = wb.createSheet("表任务明细");
+            String[] titles = {"序号", "表名称", "表所有者", "目标表", "业务类型", "脱敏方式",
+                    "执行次数", "应脱行数", "已脱行数", "失败行数", "状态", "开始时间", "结束时间", "返回信息"};
+            HSSFRow titleRow = detail.createRow(0);
+            for (int j = 0; j < titles.length; j++) {
+                titleRow.createCell(j).setCellValue(titles[j]);
+            }
+            long should = 0L, masked = 0L, failed = 0L;
+            if (tableTasks != null) {
+                for (int i = 0; i < tableTasks.size(); i++) {
+                    TableTask t = tableTasks.get(i);
+                    fillDetailCounts(t);
+                    should += t.getShouldCount();
+                    masked += t.getMaskedCount();
+                    failed += t.getFailedCount();
+                    HSSFRow row = detail.createRow(i + 1);
+                    String[] values = {
+                            String.valueOf(i + 1),
+                            nullToEmpty(t.getTableName()),
+                            nullToEmpty(t.getTableOwner()),
+                            nullToEmpty(t.getTargetTableName()),
+                            nullToEmpty(t.getBussineType()),
+                            nullToEmpty(t.getMaskWay()),
+                            t.getExecuteCount() == null ? "0" : String.valueOf(t.getExecuteCount()),
+                            String.valueOf(t.getShouldCount()),
+                            String.valueOf(t.getMaskedCount()),
+                            String.valueOf(t.getFailedCount()),
+                            t.getStatus() == null ? "" : String.valueOf(t.getStatus()),
+                            t.getStartDate() == null ? "" : sdf.format(t.getStartDate()),
+                            t.getEndDate() == null ? "" : sdf.format(t.getEndDate()),
+                            nullToEmpty(t.getRetmessage())
+                    };
+                    for (int j = 0; j < values.length; j++) {
+                        HSSFCell cell = row.createCell(j);
+                        if (j >= 6 && j <= 9 && values[j].matches("\\d+")) {
+                            cell.setCellValue(Double.parseDouble(values[j]));
+                        } else {
+                            cell.setCellValue(values[j]);
+                        }
+                    }
+                }
+            }
+            head.getRow(11).getCell(1).setCellValue(should);
+            head.getRow(12).getCell(1).setCellValue(masked);
+            head.getRow(13).getCell(1).setCellValue(failed);
+
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            wb.write(out);
+            byte[] bytes = out.toByteArray();
+            out.close();
+
+            String fileName = "任务详情报告_" + taskId + ".xls";
+            response.setContentType("application/vnd.ms-excel;charset=UTF-8");
+            response.setHeader("Content-Disposition", "attachment;filename="
+                    + new String(fileName.getBytes("UTF-8"), "ISO-8859-1"));
+            response.setContentLength(bytes.length);
+            response.getOutputStream().write(bytes);
+            response.getOutputStream().flush();
+        } catch (Exception e) {
+            logger.error("exportTaskDetailReport error: " + e.toString());
+        }
+    }
+
+    private static String nullToEmpty(String value) {
+        return value == null ? "" : value;
+    }
+
+    private static String taskTypeLabel(String taskType) {
+        if ("DB_TO_DB".equals(taskType)) return "库到库";
+        if ("DB_TO_FILE".equals(taskType)) return "库到文件";
+        if ("FILE_TO_DB".equals(taskType)) return "文件到库";
+        if ("FILE_TO_FILE".equals(taskType)) return "文件到文件";
+        if ("LOCALDB".equals(taskType)) return "本地库";
+        return taskType;
     }
 
     /**

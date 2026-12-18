@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -523,6 +524,428 @@ public class MysqlUtils {
 		return list;
 	}
 	
+	/**
+	 * 大表分块获取分块后的sql（分块方式，参考分页方式实现）
+	 *
+	 * <p>与 OracleHelper.getBigTabSplitSQL 的作用相同：实际库为 GoldenDB（MySQL 协议），
+	 * 提供 rowid 伪列（部分版本为 _rowid），排序键优先使用伪列：
+	 * 通过 LIMIT 1 OFFSET N 探测每个分块的边界键
+	 * （等价于参考图的 (SELECT rowid FROM t ORDER BY rowid LIMIT 1 OFFSET N) UNION ALL ...），
+	 * 再按半开区间 (上边界, 下边界] 生成区间SQL：首块 (-inf, b1]，
+	 * 中间块 (b(i-1), bi]，末块 (bN, +inf)。区间谓词可重入、可断点续做，
+	 * 避免了分页 LIMIT 偏移在源表并发写入时丢行/重行的问题。
+	 * 若伪列不可用则降级为主键列分块。</p>
+	 *
+	 * @param tableId 表任务ID（伪列不可用时用于读取主键配置）
+	 * @param IsSysCount 行数是否取自系统表
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param columns 查询列
+	 * @param splitNumber 每块行数（分块大小）
+	 * @param sourceConn 源库连接
+	 * @param total 源表数据量
+	 * @return 分块SQL列表
+	 * @throws SQLException 探测边界失败时抛出
+	 */
+	public static List<String> getBlockTableSQL(String tableId,String IsSysCount,String tableOwner,String tableName,String columns,long splitNumber,Connection sourceConn ,long total) throws SQLException{
+		String strQuery = "";
+		if(total<=0){
+			if("Y".equals(IsSysCount)){
+				strQuery = "select count(*) from `"+tableOwner+"`.`"+tableName+"`";
+				total = DBUtils.queryCount(strQuery, sourceConn);
+			}
+
+			if(total<=0){
+				logger.info("`"+tableOwner+"`.`"+tableName+"`>>数量量为空!");
+				return null;
+			}
+		}
+
+		if(splitNumber >= total){//分块数量>=表的总量
+			List<String> list = new ArrayList<String>();
+			list.add("SELECT " + columns+ " FROM `"+tableOwner+"`.`"+tableName+"`");
+			return list;
+		}
+		return getBlockSQLByRowid(tableOwner, tableName, columns, splitNumber, sourceConn, total, null, tableId);
+	}
+
+	/**
+	 * 大表分块获取分块后的sql（带抽取条件）
+	 *
+	 * <p>与 getBlockTableSQL 相同，区别仅在于按抽取条件探测边界并拼接条件。
+	 * 条件版无 tableId，伪列不可用时主键从库内主键约束（information_schema.KEY_COLUMN_USAGE）读取。</p>
+	 *
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param columns 查询列
+	 * @param splitNumber 每块行数（分块大小）
+	 * @param sourceConn 源库连接
+	 * @param total 满足条件的源表数据量
+	 * @param condition 抽取条件（含 WHERE 1 = 1 AND ...）
+	 * @return 分块SQL列表
+	 * @throws SQLException 探测边界失败时抛出
+	 */
+	public static List<String> getBlockTableSQLByCondition(String tableOwner,String tableName,String columns,long splitNumber,Connection sourceConn ,long total,String condition) throws SQLException{
+		if(total<=0){
+			logger.info("`"+tableOwner+"`.`"+tableName+"`>>数量量为空!");
+			return null;
+		}
+
+		if(splitNumber >= total){//分块数量>=表的总量
+			List<String> list = new ArrayList<String>();
+			list.add("SELECT " + columns+ " FROM `"+tableOwner+"`.`"+tableName+"`"+condition);
+			return list;
+		}
+		return getBlockSQLByRowid(tableOwner, tableName, columns, splitNumber, sourceConn, total, condition, null);
+	}
+
+	/**
+	 * 分块核心：优先 rowid/_rowid 伪列排序，伪列不可用时降级主键分块
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param columns 查询列
+	 * @param splitNumber 每块行数（分块大小）
+	 * @param sourceConn 源库连接
+	 * @param total 源表数据量
+	 * @param condition 抽取条件（可为空）
+	 * @param tableId 表任务ID（伪列不可用时用于读取主键配置，可为空）
+	 * @return 分块SQL列表
+	 * @throws SQLException 探测边界失败时抛出
+	 */
+	private static List<String> getBlockSQLByRowid(String tableOwner,String tableName,String columns,long splitNumber,
+			Connection sourceConn,long total,String condition,String tableId) throws SQLException{
+		// 1) 探测可用的 rowid 伪列：rowid → _rowid
+		String pseudoCol = detectRowidColumn(tableOwner, tableName, sourceConn);
+		if(null == pseudoCol){
+			//伪列不可用：降级为主键分块
+			logger.warn("MySQL分块方式未检测到rowid伪列，降级为主键分块:" + tableOwner + "." + tableName);
+			return getBlockSQLByPk(tableOwner, tableName, columns, splitNumber, sourceConn, total, condition, tableId);
+		}
+		logger.debug(">>分块>>伪列:" + pseudoCol + " 表:" + tableOwner + "." + tableName);
+
+		// 2) 分页探测边界：LIMIT 1 OFFSET k*splitNumber 取第 k 块的边界键
+		List<Object[]> boundaries = new ArrayList<Object[]>();
+		// 边界值是否裸写（数值型不加引号，字符串型如 base64 rowid 加引号），由结果集元数据判定
+		boolean numeric = false;
+		String probeSql = "SELECT " + pseudoCol + " FROM `"+tableOwner+"`.`"+tableName+"`"
+				+ (null == condition ? "" : condition) + " ORDER BY " + pseudoCol + " LIMIT 1 OFFSET ?";
+		long k = 1;
+		while(k * splitNumber < total){
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			try{
+				ps = sourceConn.prepareStatement(probeSql);
+				ps.setLong(1, k * splitNumber);
+				rs = ps.executeQuery();
+				if(rs.next()){
+					if(0 == boundaries.size()){
+						try{
+							numeric = isNumericSqlType(rs.getMetaData().getColumnType(1));
+						}catch(Exception e){
+							logger.debug(">>分块>>读取边界列类型失败，按字符串处理:" + e.getMessage());
+						}
+					}
+					boundaries.add(new Object[]{rs.getObject(1)});
+				}else{
+					break;
+				}
+			}finally{
+				if(null != rs){
+					rs.close();
+				}
+				if(null != ps){
+					ps.close();
+				}
+			}
+			k++;
+		}
+		logger.debug(">>分块>>:" + tableOwner + "." + tableName + " 分块大小:" + splitNumber + " 边界数:" + boundaries.size());
+
+		if(boundaries.isEmpty()){//探测不到边界（数据量与探测结果不符），退化为整表一条
+			List<String> list = new ArrayList<String>();
+			list.add("SELECT " + columns + " FROM `"+tableOwner+"`.`"+tableName+"`" + (null == condition ? "" : condition));
+			return list;
+		}
+
+		// 3) 按半开区间生成分块SQL：(上边界, 下边界]，首块 (-inf,b1]，末块 (bN,+inf)
+		List<String> list = new ArrayList<String>();
+		String tableRef = "`"+tableOwner+"`.`"+tableName+"`";
+		Object prev = null;
+		int idx = 0;
+		while(idx <= boundaries.size()){
+			Object cur = (idx < boundaries.size()) ? boundaries.get(idx)[0] : null;
+			String lo = (null == prev) ? null : quoteBoundaryValue(prev, numeric);
+			String hi = (null == cur) ? null : quoteBoundaryValue(cur, numeric);
+			String rangeSql;
+			if(null == lo){
+				rangeSql = pseudoCol + " <= " + hi;
+			}else if(null == hi){
+				rangeSql = pseudoCol + " > " + lo;
+			}else{
+				rangeSql = pseudoCol + " > " + lo + " AND " + pseudoCol + " <= " + hi;
+			}
+			String whereHead = (null == condition || "".equals(condition)) ? " WHERE " : condition + " AND ";
+			list.add("SELECT " + columns + " FROM " + tableRef + whereHead + rangeSql);
+			prev = cur;
+			idx++;
+		}
+		return list;
+	}
+
+	/**
+	 * 探测可用的 rowid 伪列：优先 rowid，其次 _rowid，都不可用返回 null
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param sourceConn 源库连接
+	 * @return 伪列名或 null
+	 * @throws SQLException 探测语句执行异常时抛出
+	 */
+	private static String detectRowidColumn(String tableOwner,String tableName,Connection sourceConn) throws SQLException{
+		String[] candidates = {"rowid", "_rowid"};
+		for(int i = 0; i < candidates.length; i++){
+			Statement st = null;
+			ResultSet rs = null;
+			try{
+				st = sourceConn.createStatement();
+				rs = st.executeQuery("SELECT " + candidates[i] + " FROM `"+tableOwner+"`.`"+tableName+"` LIMIT 1");
+				if(rs.next()){
+					return candidates[i];
+				}
+			}catch(SQLException e){
+				logger.debug("伪列探测失败:" + candidates[i] + " " + e.getMessage());
+			}finally{
+				if(null != rs){
+					rs.close();
+				}
+				if(null != st){
+					st.close();
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * 判断结果集列类型是否为数值型（边界值裸写不加引号）
+	 * @param sqlType java.sql.Types 类型码
+	 * @return 数值型返回 true
+	 */
+	private static boolean isNumericSqlType(int sqlType){
+		return Types.INTEGER == sqlType || Types.BIGINT == sqlType || Types.SMALLINT == sqlType
+				|| Types.TINYINT == sqlType || Types.DECIMAL == sqlType || Types.NUMERIC == sqlType
+				|| Types.FLOAT == sqlType || Types.DOUBLE == sqlType || Types.BIT == sqlType
+				|| Types.REAL == sqlType;
+	}
+
+	/**
+	 * 按主键分块：探测边界 + 生成半开区间SQL
+	 * @param tableOwner 库名
+	 * @param tableName 表名
+	 * @param columns 查询列
+	 * @param splitNumber 每块行数（分块大小）
+	 * @param sourceConn 源库连接
+	 * @param total 源表数据量
+	 * @param condition 抽取条件（可为空）
+	 * @param tableId 表任务ID（可为空，为空时从主键约束读取）
+	 * @return 分块SQL列表
+	 * @throws SQLException 主键缺失或探测失败时抛出
+	 */
+	private static List<String> getBlockSQLByPk(String tableOwner,String tableName,String columns,long splitNumber,
+			Connection sourceConn,long total,String condition,String tableId) throws SQLException{
+		// 1) 取主键列（与getPageSQL一致：pkFlag=Y；条件版无tableId，从库内主键约束取）
+		List<String> pkList = new ArrayList<String>();
+		if(null != tableId && !"".equals(tableId)){
+			TableColumnsTaskMapper tctm = (TableColumnsTaskMapper) SpringUtil.getBean("tableColumnsTaskMapper");
+			List<TableColumnsTask> columnList = tctm.getTableColumnsTaskListByTableId(tableId);
+			for(TableColumnsTask columnTask:columnList){
+				if("Y".equals(columnTask.getPkFlag())){
+					pkList.add(columnTask.getColumnName());
+				}
+			}
+		}
+		if(pkList.isEmpty()){
+			String pkQuery = "SELECT COLUMN_NAME FROM `information_schema`.`KEY_COLUMN_USAGE`"
+					+ " WHERE TABLE_SCHEMA = '"+tableOwner+"' AND TABLE_NAME = '"+tableName+"'"
+					+ " AND CONSTRAINT_NAME = 'PRIMARY' ORDER BY ORDINAL_POSITION";
+			List<LinkedHashMap<String,String>> pkRows = DBUtils.queryListMap(pkQuery, sourceConn);
+			if(null != pkRows){
+				for(LinkedHashMap<String,String> pkRow:pkRows){
+					pkList.add(String.valueOf(pkRow.get("COLUMN_NAME")));
+				}
+			}
+		}
+		if(pkList.isEmpty()){
+			//无主键：无法构造区间谓词，降级为LIMIT分页（与分页方式行为一致）
+			logger.warn("MySQL分块方式未配置主键列，降级为LIMIT分页:" + tableOwner + "." + tableName);
+			if(null == condition || "".equals(condition)){
+				return (null == tableId)
+						? getMsPagingTableSQL("N", tableOwner, tableName, columns, splitNumber, sourceConn, total)
+						: getPagingTableSQL(tableId, "N", tableOwner, tableName, columns, splitNumber, sourceConn, total);
+			}
+			return getPagingTableSQLByCondition(tableOwner, tableName, columns, splitNumber, sourceConn, total, condition);
+		}
+
+		// 2) 主键列类型（决定边界值是否加引号）
+		Map<String,Boolean> numericMap = new LinkedHashMap<String,Boolean>();
+		String colTypeQuery = "SELECT COLUMN_NAME, DATA_TYPE FROM `information_schema`.`COLUMNS`"
+				+ " WHERE TABLE_SCHEMA = '"+tableOwner+"' AND TABLE_NAME = '"+tableName+"'";
+		List<LinkedHashMap<String,String>> typeRows = DBUtils.queryListMap(colTypeQuery, sourceConn);
+		if(null != typeRows){
+			for(LinkedHashMap<String,String> typeRow:typeRows){
+				String colName = String.valueOf(typeRow.get("COLUMN_NAME"));
+				if(pkList.contains(colName)){
+					numericMap.put(colName, isNumericDataType(String.valueOf(typeRow.get("DATA_TYPE"))));
+				}
+			}
+		}
+
+		// 3) 分页探测边界：LIMIT 1 OFFSET k*splitNumber 取第 k 块的边界键
+		List<Object[]> boundaries = new ArrayList<Object[]>();
+		String orderBy = buildOrderBy(pkList);
+		String probeSql = "SELECT " + orderBy + " FROM `"+tableOwner+"`.`"+tableName+"`"
+				+ (null == condition ? "" : condition) + " ORDER BY " + orderBy + " LIMIT 1 OFFSET ?";
+		long k = 1;
+		while(k * splitNumber < total){
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			try{
+				ps = sourceConn.prepareStatement(probeSql);
+				ps.setLong(1, k * splitNumber);
+				rs = ps.executeQuery();
+				if(rs.next()){
+					Object[] row = new Object[pkList.size()];
+					for(int j = 0; j < pkList.size(); j++){
+						row[j] = rs.getObject(j + 1);
+					}
+					boundaries.add(row);
+				}else{
+					break;
+				}
+			}finally{
+				if(null != rs){
+					rs.close();
+				}
+				if(null != ps){
+					ps.close();
+				}
+			}
+			k++;
+		}
+		logger.debug(">>分块>>:" + tableOwner + "." + tableName + " 分块大小:" + splitNumber + " 边界数:" + boundaries.size());
+
+		if(boundaries.isEmpty()){//探测不到边界（数据量与探测结果不符），退化为整表一条
+			List<String> list = new ArrayList<String>();
+			list.add("SELECT " + columns + " FROM `"+tableOwner+"`.`"+tableName+"`" + (null == condition ? "" : condition));
+			return list;
+		}
+
+		// 4) 按半开区间生成分块SQL：(上边界, 下边界]，首块 (-inf,b1]，末块 (bN,+inf)
+		List<String> list = new ArrayList<String>();
+		String tableRef = "`"+tableOwner+"`.`"+tableName+"`";
+		Object[] prev = null;
+		int idx = 0;
+		while(idx <= boundaries.size()){
+			Object[] cur = (idx < boundaries.size()) ? boundaries.get(idx) : null;
+			String rangeSql;
+			if(1 == pkList.size()){
+				//单列主键
+				String pk = pkList.get(0);
+				String lo = (null == prev) ? null : quoteBoundaryValue(prev[0], numericMap.get(pk));
+				String hi = (null == cur) ? null : quoteBoundaryValue(cur[0], numericMap.get(pk));
+				if(null == lo){
+					rangeSql = "`"+pk+"` <= " + hi;
+				}else if(null == hi){
+					rangeSql = "`"+pk+"` > " + lo;
+				}else{
+					rangeSql = "`"+pk+"` > " + lo + " AND `"+pk+"` <= " + hi;
+				}
+			}else{
+				//复合主键：行值比较 (pk1,pk2) > (v1,v2)
+				String cols = "(" + joinBackticked(pkList) + ")";
+				String lo = (null == prev) ? null : tupleBoundary(prev, numericMap, pkList);
+				String hi = (null == cur) ? null : tupleBoundary(cur, numericMap, pkList);
+				if(null == lo){
+					rangeSql = cols + " <= " + hi;
+				}else if(null == hi){
+					rangeSql = cols + " > " + lo;
+				}else{
+					rangeSql = cols + " > " + lo + " AND " + cols + " <= " + hi;
+				}
+			}
+			String whereHead = (null == condition || "".equals(condition)) ? " WHERE " : condition + " AND ";
+			list.add("SELECT " + columns + " FROM " + tableRef + whereHead + rangeSql);
+			prev = cur;
+			idx++;
+		}
+		return list;
+	}
+
+	/**
+	 * 拼接 ORDER BY 子句（主键列排序）
+	 */
+	private static String buildOrderBy(List<String> pkList){
+		StringBuffer sb = new StringBuffer();
+		for(String pk:pkList){
+			sb.append("`").append(pk).append("` , ");
+		}
+		sb.setLength(sb.length() - 3);
+		return sb.toString();
+	}
+
+	/**
+	 * 拼接反引号列名列表
+	 */
+	private static String joinBackticked(List<String> pkList){
+		StringBuffer sb = new StringBuffer();
+		for(String pk:pkList){
+			sb.append("`").append(pk).append("`,");
+		}
+		sb.setLength(sb.length() - 1);
+		return sb.toString();
+	}
+
+	/**
+	 * 复合主键边界值元组：(v1,v2)
+	 */
+	private static String tupleBoundary(Object[] values, Map<String,Boolean> numericMap, List<String> pkList){
+		StringBuffer sb = new StringBuffer("(");
+		for(int j = 0; j < pkList.size(); j++){
+			if(j > 0){
+				sb.append(",");
+			}
+			sb.append(quoteBoundaryValue(values[j], numericMap.get(pkList.get(j))));
+		}
+		sb.append(")");
+		return sb.toString();
+	}
+
+	/**
+	 * 边界值引用：数值类型裸写，其余类型加引号转义
+	 */
+	private static String quoteBoundaryValue(Object value, Boolean numeric){
+		if(null == value){
+			return "NULL";
+		}
+		if(null != numeric && numeric){
+			return String.valueOf(value);
+		}
+		String s = value.toString().replace("\\", "\\\\").replace("'", "\\'");
+		return "'" + s + "'";
+	}
+
+	/**
+	 * 判断 data_type 是否为数值类型（边界值裸写不加引号）
+	 */
+	private static boolean isNumericDataType(String dataType){
+		if(null == dataType){
+			return false;
+		}
+		String t = dataType.trim().toUpperCase();
+		return "INTEGER".equals(t) || "INT".equals(t) || "TINYINT".equals(t) || "SMALLINT".equals(t)
+				|| "MEDIUMINT".equals(t) || "BIGINT".equals(t) || "DECIMAL".equals(t) || "NUMERIC".equals(t)
+				|| "FLOAT".equals(t) || "DOUBLE".equals(t) || "BIT".equals(t) || "DEC".equals(t);
+	}
+
 	/**
 	 * 获取源表数据量
 	 * @param IsSysCount

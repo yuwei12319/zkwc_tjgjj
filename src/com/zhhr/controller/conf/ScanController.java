@@ -62,8 +62,11 @@ public class ScanController extends BaseController{
 	private TemplateRelationService templateRelationService;
 	
 	@Resource
-	private ScanResultsService scanResultsService; 
-	
+	private ScanResultsService scanResultsService;
+
+	@Resource
+	private com.zhhr.service.ApplySourceUserService applySourceUserService;
+
 	//@Resource
 	//private DBScan dbScan;
 	
@@ -136,6 +139,14 @@ public class ScanController extends BaseController{
 			  String scanResultsdata,@RequestParam(value = "uploadFile", required = false) MultipartFile file){
 		 
 		  Users user = (Users) this.session.getAttribute("user");
+		  //校验：所选数据源必须有审核通过的脱敏申请（ADMIN/超级用户组免校验）
+		  if (!isAdmin()) {
+			  boolean passed = applySourceUserService.hasPassedApply(user.getUserId(), scanTimedVo.getSourceTargetId());
+			  if (!passed) {
+				  this.easyui_outJsonByErrorMsg("该数据源尚无审核通过的脱敏申请，不能创建扫描策略。");
+				  return;
+			  }
+		  }
 		  //查看名称和源是否同时存在
 		  boolean check = scanService.check(scanTimedVo.getScanTaskName(), scanTimedVo.getSourceTargetId());
 		  if(check){

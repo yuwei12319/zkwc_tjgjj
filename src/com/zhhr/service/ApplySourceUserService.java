@@ -42,6 +42,10 @@ public interface ApplySourceUserService {
 	
 	
 	public int updateDescriptionByAttribute1(String desensitize_task_id,String message);
-	
-	
+
+	/**
+	 * 用户对某源是否存在"审核通过"的脱敏申请（准入校验用）
+	 */
+	public boolean hasPassedApply(String userId, String sourceTargetId);
+
 }

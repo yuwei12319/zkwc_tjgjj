@@ -159,7 +159,38 @@ public class TableTask implements Serializable {
     private String createTableSql;
     private String exceptioninf;//错误信息
     private String timeDiffent;//执行时长	
-    private Integer taskStatus;//主任务状态 
+    private Integer taskStatus;//主任务状态
+
+    /** 应脱行数：取自源表数据量 SOURCE_COUNT，不映射数据库列 */
+    private Long shouldCount;
+    /** 已脱行数：取自目标表数据量 TARGET_COUNT，不映射数据库列 */
+    private Long maskedCount;
+    /** 失败行数：表任务状态为失败时按应脱减已脱推导，不映射数据库列 */
+    private Long failedCount;
+
+    public Long getShouldCount() {
+        return shouldCount;
+    }
+
+    public void setShouldCount(Long shouldCount) {
+        this.shouldCount = shouldCount;
+    }
+
+    public Long getMaskedCount() {
+        return maskedCount;
+    }
+
+    public void setMaskedCount(Long maskedCount) {
+        this.maskedCount = maskedCount;
+    }
+
+    public Long getFailedCount() {
+        return failedCount;
+    }
+
+    public void setFailedCount(Long failedCount) {
+        this.failedCount = failedCount;
+    }
 
     public Integer getTaskStatus() {
 		return taskStatus;

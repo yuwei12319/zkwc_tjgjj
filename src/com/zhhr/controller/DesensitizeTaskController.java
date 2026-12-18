@@ -6,6 +6,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -34,6 +35,7 @@ import com.zhhr.enums.TaskStatus;
 import com.zhhr.service.ApplySourceUserService;
 import com.zhhr.service.DesensitizeTaskService;
 import com.zhhr.service.SourceUserService;
+import com.zhhr.service.UsersService;
 import com.zhhr.vo.ScanTaskBean;
 
 @Controller
@@ -55,11 +57,65 @@ public class DesensitizeTaskController extends BaseController{
 	private ApplySourceUserService applySourceUserServiceImpl;
 	@Autowired
 	private SourceUserService sourceUserService;
-	
-	
+
+	@Autowired
+	private UsersService usersService;
+
 	private SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-	
-	
+
+	/** 脱敏申请审批人默认所属用户组 */
+	private static final String AUDITOR_GROUP_NAME = "超级用户组";
+	/** 审批人默认登录名 */
+	private static final String DEFAULT_AUDITOR_LOGIN = "ADMIN";
+
+	/**
+	 * 加载审批人下拉数据（超级用户组下的用户），供脱敏申请表单选择审批人。
+	 */
+	@RequestMapping(value = "getAuditorList")
+	public void getAuditorList() {
+		List<Map<String, Object>> result = new ArrayList<Map<String, Object>>();
+		List<Users> users = usersService.queryUsersByGroupName(AUDITOR_GROUP_NAME);
+		if (users != null) {
+			for (Users u : users) {
+				Map<String, Object> item = new HashMap<String, Object>();
+				item.put("userId", u.getUserId());
+				item.put("userLogin", u.getUserLogin());
+				String name = StringUtils.isEmpty(u.getUserName()) ? u.getUserLogin() : u.getUserName();
+				item.put("userName", name);
+				result.add(item);
+			}
+		}
+		this.easyui_outJson(result);
+	}
+
+	/**
+	 * 设置脱敏申请的审批人。前端已按"超级用户组"选择，这里做服务端补全与兜底：
+	 * 有 userId 时按 userId 查回姓名；未选择时默认 ADMIN。
+	 */
+	private void applyAuditor(DesensitizeTask task, String auditUserId, String auditName) {
+		String userId = auditUserId;
+		String userName = auditName;
+		if (!StringUtils.isEmpty(userId)) {
+			Users u = usersService.selectByPrimaryKey(userId);
+			if (u != null) {
+				userName = u.getUserName();
+			}
+		}
+		if (StringUtils.isEmpty(userId)) {
+			Users admin = usersService.selectByUserLogin(DEFAULT_AUDITOR_LOGIN);
+			if (admin != null) {
+				userId = admin.getUserId();
+				userName = admin.getUserName();
+			}
+		}
+		if (StringUtils.isEmpty(userName)) {
+			userName = DEFAULT_AUDITOR_LOGIN;
+		}
+		task.setAuditUserId(userId);
+		task.setAuditName(userName);
+	}
+
+
 	@RequestMapping(value="add")
 	public String add(){
 		return "addTask";
@@ -67,7 +123,7 @@ public class DesensitizeTaskController extends BaseController{
 	
 	
 	@RequestMapping(value="doAdd")
-	public void doAdd(HttpServletRequest request,String taskName,String status){
+	public void doAdd(HttpServletRequest request,String taskName,String status,String auditUserId,String auditName){
 		try {
 			//String filePath = createFolderForCurrDay(rootPath);
 			//String fileName = System.currentTimeMillis()+file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf("."));
@@ -81,6 +137,12 @@ public class DesensitizeTaskController extends BaseController{
 			if("submit".equals(status)){
 				task.setStatus(TaskStatus.SUBMIT.getValue());
 			}
+			//天津公积金：ADMIN 用户创建的任务免审核，直接进入可执行状态（审核通过）
+			if(isAdmin()){
+				task.setStatus(TaskStatus.AUDIT_PASS.getValue());
+			}
+			//申请时选定的审批人；未选择时默认 ADMIN
+			applyAuditor(task, auditUserId, auditName);
 			task.setApplyUserId(getLoginUser().getUserId());
 			task.setApplyName(getLoginUser().getUserName());
 			task.setFileUrl("ee");
@@ -197,7 +259,7 @@ public class DesensitizeTaskController extends BaseController{
 	
 	
 	@RequestMapping(value="doEdit")
-	public void doEdit(HttpServletRequest request,String taskName,String desensitizeTaskId,String status){
+	public void doEdit(HttpServletRequest request,String taskName,String desensitizeTaskId,String status,String auditUserId,String auditName){
 		DesensitizeTask task = desensitizeTaskServiceImpl.getTaskById(desensitizeTaskId);
 		if(task==null){
 			this.easyui_outJson("编辑失败，不存在的任务。");
@@ -212,6 +274,8 @@ public class DesensitizeTaskController extends BaseController{
 			if("submit".equals(status)){
 				task.setStatus(TaskStatus.SUBMIT.getValue());
 			}
+			//申请时选定的审批人；未选择时默认 ADMIN
+			applyAuditor(task, auditUserId, auditName);
 			task.setApplyUserId(getLoginUser().getUserId());
 			task.setApplyName(getLoginUser().getUserName());
 			task.setFileUrl("ddd");
@@ -398,20 +462,35 @@ public class DesensitizeTaskController extends BaseController{
 		}
 		
 		
-		if(status==3 || status==4){//目标状态是驳回或者审核通过，则要看角色是不是审核用户，并且要看原来状态是不是已申请
-			if(!"审核用户".equals(usersGroup.getUserGroupName())){
-				this.easyui_outJsonByErrorMsg("当前用户无此操作权限。");
+		if(status==3 || status==4){//目标状态是驳回或者审核通过
+			//申请时已选定审批人时，只有该审批人（或ADMIN）可以审核
+			String appointedAuditor = task.getAuditUserId();
+			boolean isAppointedAuditor = !StringUtils.isEmpty(appointedAuditor)
+					&& appointedAuditor.equals(userId);
+			boolean canAudit = isAdmin() || isAppointedAuditor
+					|| (null != usersGroup.getUserGroupName()
+							&& ("审核用户".equals(usersGroup.getUserGroupName())
+									|| usersGroup.getUserGroupName().contains("审核")));
+			if(!canAudit){
+				this.easyui_outJsonByErrorMsg("当前用户不是该申请指定的审批人，无权审核。");
 				return;
 			}
 			if(task.getStatus()!=TaskStatus.SUBMIT.getValue()){
 				this.easyui_outJsonByErrorMsg("当前任务不是已申请状态。");
 				return;
 			}
-			task.setAuditUserId(userId);
-			task.setAuditName(userName);
+			//保留申请时选定的审批人；仅对历史未指定审批人的申请用当前审核人补齐
+			if(StringUtils.isEmpty(task.getAuditUserId())){
+				task.setAuditUserId(userId);
+				task.setAuditName(userName);
+			}
 		}
 		if(status==5 || status==6){
-			if(!"操作用户".equals(usersGroup.getUserGroupName())){
+			boolean canExecute = isAdmin()
+					|| (null != usersGroup.getUserGroupName()
+							&& ("操作用户".equals(usersGroup.getUserGroupName())
+									|| usersGroup.getUserGroupName().contains("操作")));
+			if(!canExecute){
 				this.easyui_outJsonByErrorMsg("当前用户无此操作权限。");
 				return;
 			}

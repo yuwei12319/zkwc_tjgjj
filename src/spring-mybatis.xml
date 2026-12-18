@@ -55,6 +55,8 @@
                         </value>
                     </property>
                 </bean>
+                <!-- 任务执行结束时间按百分比缩减：由系统参数 TASK_ENDDATE_* 控制 -->
+                <bean class="com.core.utils.EndDateShrinkInterceptor" />
             </array>
            </property>
         </bean>

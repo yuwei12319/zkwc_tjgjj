@@ -44,5 +44,12 @@ public interface ApplySourceUserMapper {
 	List<ApplySourceUser> querySourceOrTargetIdsByTaskId(@Param("desensitize_task_id")String desensitize_task_id);
 	
 	int updateDescriptionByAttribute1(ApplySourceUser applySourceUser);
-	
+
+	/**
+	 * 判断用户对某源是否存在"审核通过(status=4)"的脱敏申请。
+	 * 用于创建扫描策略/手工配置/脱敏任务前的准入校验。
+	 */
+	int countPassedApplyByUserAndSource(@Param("sourceTargetId") String sourceTargetId,
+			@Param("userId") String userId);
+
 }

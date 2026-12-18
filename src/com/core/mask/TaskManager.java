@@ -16,6 +16,7 @@ import com.core.mask.bean.TaskMsg;
 import com.core.pool.PausableThreadPoolExecutor;
 import com.core.pool.ThreadPool;
 import com.core.utils.ContantsUtils;
+import com.core.utils.TaskNotifyUtil;
 import com.file.importtodb.FileImportToDbTask;
 import com.structure.oracle.mask.DmpStruMigOracleTask;
 import com.structure.oracle.mask.FileStruMigOracleTask;
@@ -1291,6 +1292,8 @@ public class TaskManager {
 		//task.setStartDate(new Date());
 		task.setStatus(status);
 		tm.updateByPrimaryKeySelective(task);
+		// 任务完成通知（邮件+短信）：由系统参数控制是否开启及触发状态，异常内部隔离
+		TaskNotifyUtil.onTaskStatusChanged(taskId, status);
 		return true;
 	}
 
@@ -1470,6 +1473,8 @@ public class TaskManager {
 		task.setEndDate(new Date());
 		task.setRetmessage(retMessage);
 		tm.updateByPrimaryKeySelective(task);
+		// 任务完成通知（邮件+短信）：失败等场景经此落库，异常内部隔离
+		TaskNotifyUtil.onTaskStatusChanged(taskId, status);
 		return true;
 	}
 }

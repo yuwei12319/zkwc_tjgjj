@@ -127,6 +127,9 @@ public class TaskController extends BaseController {
     @Resource
     private UsersGroupService usersGroupService;
 
+    @Resource
+    private com.zhhr.service.ApplySourceUserService applySourceUserService;
+
 
 
 
@@ -978,6 +981,15 @@ public class TaskController extends BaseController {
             , TimedTaskBean taskvo, @RequestParam(value = "uploadFile", required = false) MultipartFile file) throws Exception {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Users user = (Users) this.session.getAttribute("user");
+
+        //校验：所选数据源必须有审核通过的脱敏申请（ADMIN/超级用户组免校验）
+        if (!isAdmin()) {
+            boolean passed = applySourceUserService.hasPassedApply(user.getUserId(), taskvo.getSourceId());
+            if (!passed) {
+                this.easyui_outJsonByErrorMsg("该数据源尚无审核通过的脱敏申请，不能创建脱敏执行任务。");
+                return;
+            }
+        }
 
         String id = UUIDUtil.getUUID();
         taskvo.setId(id);

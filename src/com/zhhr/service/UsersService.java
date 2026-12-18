@@ -256,5 +256,9 @@ public interface UsersService {
 
     public Attachment selectByNotifyId(Integer id);
 
+    /**
+     * 按用户组名称查询该组下用户（脱敏申请选择审批人）
+     */
+    public List<Users> queryUsersByGroupName(String userGroupName);
 
 }

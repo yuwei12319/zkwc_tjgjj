@@ -708,5 +708,14 @@ and ex_user.USER_LOGIN=#{name,jdbcType=VARCHAR}
       #{item}
     </foreach>
   </select>
-  
+
+  <!-- 按用户组名称查询该组下用户（脱敏申请选择审批人） -->
+  <select id="queryUsersByGroupName" resultMap="BaseResultMap">
+    select u.* from hd_users u
+    inner join hd_user_group_relational r on u.USER_ID = r.USER_ID
+    inner join hd_user_group g on r.USER_GROUP_ID = g.USER_GROUP_ID
+    where g.USER_GROUP_NAME = #{userGroupName,jdbcType=VARCHAR}
+    order by u.USER_LOGIN
+  </select>
+
 </mapper>

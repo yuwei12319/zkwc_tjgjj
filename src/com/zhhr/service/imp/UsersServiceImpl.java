@@ -171,10 +171,14 @@ public class UsersServiceImpl implements UsersService {
 			e1.printStackTrace();
 		}
 		  String pwd = null;
-		try {
-			pwd = stringEncrypter.encrypt(record.getUserPassword());
-		} catch (EncryptionException e) {
-			e.printStackTrace();
+		//密码留空表示不修改密码：仅当填写了新密码时才加密更新，
+		//避免 encrypt(空) 抛 IllegalArgumentException 且把原密码覆盖为空
+		if(record.getUserPassword()!=null && !"".equals(record.getUserPassword().trim())){
+			try {
+				pwd = stringEncrypter.encrypt(record.getUserPassword());
+			} catch (EncryptionException e) {
+				e.printStackTrace();
+			}
 		}
 		if(userGroupName!=null){
 		  record.setUserPassword(pwd);
@@ -1894,8 +1898,13 @@ String pwd="ADMIN";
 		return notifys;
 	}
 	
-	public Attachment  selectByNotifyId(Integer id){
+	public Attachment selectByNotifyId(Integer id){
 		return attachmentMapper.selectByNotifyId(id);
 	}
-	
+
+	@Override
+	public List<Users> queryUsersByGroupName(String userGroupName) {
+		return usersMapper.queryUsersByGroupName(userGroupName);
+	}
+
 }

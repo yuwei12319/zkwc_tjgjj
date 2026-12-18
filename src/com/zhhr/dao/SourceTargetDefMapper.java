@@ -46,6 +46,9 @@ public interface SourceTargetDefMapper {
 				@Param("name")String name,@Param("ipAdress")String ipAdress,
 				@Param("databaseName")String databaseName,@Param("portNumber")String portNumber,
 				@Param("databaseUser")String databaseUser,@Param("userId")String userid);
+	/** 数据源同步：按 名称+IP+数据库类型 精确匹配本地数据源 */
+	List<SourceTargetDef> selectForSync(@Param("name")String name, @Param("ipAddress")String ipAddress, @Param("dataBase")String dataBase);
+
 	List<SourceTargetDef> selectTargetByName(@Param("name")String name);
 	
 	List<SourceTargetDef> selectTargetByNameAndUserId(@Param("name")String name,@Param("userId")String userid);

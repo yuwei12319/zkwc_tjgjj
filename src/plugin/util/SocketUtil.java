@@ -26,23 +26,37 @@ public class SocketUtil {
 	}
 
 	public static void sendSms(String phoneNo, String msg) throws IOException {
-		
+
 		String userName = Messages.getString("sms.userName");
 		String password = Messages.getString("sms.passWd");
 		String ip = Messages.getString("sms.ip");
 		int port = Integer.parseInt(Messages.getString("sms.port"));
 
-		System.out.println("userName : " + userName);
-		System.out.println("password : " + password);
-		System.out.println("ip : " + ip);
-		System.out.println("port : " + port);
-
 		String bkid = Messages.getString("sms.bkid");
 		String btype = Messages.getString("sms.btype");
 		String spno = Messages.getString("sms.spno");
-		System.out.println("bkid : " + bkid);
-		System.out.println("btype : " + btype);
-		System.out.println("spno : " + spno);
+
+		sendSmsWithParams(phoneNo, msg, userName, password, ip, port, bkid,
+				btype, spno);
+	}
+
+	/**
+	 * 参数化短信发送：网关参数由调用方传入（如从系统参数读取），
+	 * 协议与原有 sendSms 完全一致，不影响既有调用方。
+	 *
+	 * @param phoneNo  收件手机号
+	 * @param msg      短信内容
+	 * @param userName 网关登录用户名
+	 * @param password 网关登录密码
+	 * @param ip       网关IP
+	 * @param port     网关端口
+	 * @param bkid     业务类型 bkid
+	 * @param btype    业务类型 btype
+	 * @param spno     服务号 spno
+	 */
+	public static void sendSmsWithParams(String phoneNo, String msg,
+			String userName, String password, String ip, int port,
+			String bkid, String btype, String spno) throws IOException {
 
 		Socket socket = new Socket();
 		socket.connect(new InetSocketAddress(ip, port));
@@ -52,30 +66,21 @@ public class SocketUtil {
 		BufferedReader inputBuffer = new BufferedReader(new InputStreamReader(
 				input));
 
-		System.out.println(inputBuffer.readLine());
-		System.out.println(inputBuffer.readLine());
-		System.out.println(inputBuffer.readLine());
-		System.out.println(inputBuffer.readLine());
-		System.out.println(inputBuffer.readLine());
-		System.out.println(inputBuffer.readLine());
-		// String userName="zlcsjf";
-		// String password="csjf1234";
+		// 读取网关欢迎信息（6行）
+		for (int i = 0; i < 6; i++) {
+			inputBuffer.readLine();
+		}
 		out.write(userName.getBytes());
 		out.write(SEND_END.getBytes());
-		System.out.println(inputBuffer.readLine());
+		inputBuffer.readLine();
 		out.write(password.getBytes());
 		out.write(SEND_END.getBytes());
-		System.out.println(inputBuffer.readLine());
-		// String phone="18613801308";
-		// String info="test report";
-		// String
-		// content="711101|02010114|"+phone+"|9555816| |测试环境告警:"+info+"|1";
+		inputBuffer.readLine();
 		String content = bkid + "|" + btype + "|" + phoneNo + "|" + spno
 				+ "| |" + msg + "|1";
-		System.out.println("content : " + content);
 		out.write(content.getBytes("gbk"));
 		out.write(SEND_END.getBytes());
-		System.out.println(inputBuffer.readLine());
+		inputBuffer.readLine();
 
 		socket.close();
 	}
