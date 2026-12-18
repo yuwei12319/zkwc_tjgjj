@@ -381,92 +381,52 @@ public class TaskController extends BaseController {
     @RequestMapping("/stopTask2")
     public void stopTask2(@RequestParam(required = true, defaultValue = "") String id) {
 
-        /**
-         * /task/task/stopTask
-         */
-
-        StringBuffer apiURL = new StringBuffer();
-
         Task task = taskService.selectByPrimaryKey(id);
+        if (null == task) {
+            this.easyui_outJsonByErrorMsg("任务不存在，无法停止");
+            return;
+        }
+        logger.info(task.getTaskName() + " 停止任务！");
 
-        String IP = task.getExecuteCondition();
+        String ip = task.getExecuteCondition();
+        String localIP = HttpUtils.getLocalIP();
+        // 本机执行的任务直接停止，不再访问旧的 hdm:8080 地址
+        if (isLocalTaskHost(ip, localIP)) {
+            logger.info("任务名：" + task.getTaskName() + " 在本机执行，直接停止任务");
+            TaskMsg msg = stoporPauseaTaskRPC(task, "stop");
+            if (msg != null && msg.isSuccess()) {
+                this.easyui_outJsonByMsg(msg.getMsg());
+            } else {
+                this.easyui_outJsonByErrorMsg(msg == null ? "任务停止失败" : msg.getMsg());
+            }
+            return;
+        }
 
-        apiURL.append("http://").append(IP).append(":8080/hdm/task/task/stopTaskMessage.do?id=").append(id);
-
-        logger.info("任务停止URL=：" + apiURL);
-
-        com.alibaba.fastjson.JSONObject json = null;
+        String stopUrl = "http://" + ip + ":8080/hdm/task/task/stopTaskMessage.do?id=" + id;
+        logger.info("任务停止URL=：" + stopUrl);
         try {
-            json = WebservicePostUtil.sendWebService(apiURL.toString());
-            String resultCode = json.getString("resultCode");
-            String message = json.getString("message");
-
-            if (null != resultCode && resultCode.equals("0000")) {
+            com.alibaba.fastjson.JSONObject json = WebservicePostUtil.sendWebService(stopUrl);
+            if (json != null && "0000".equals(json.getString("resultCode"))) {
                 this.easyui_outJsonByMsg("任务停止成功！");
             } else {
-                this.easyui_outJsonByMsg("任务停止失败！" + message);
+                String message = json == null ? "无响应" : json.getString("message");
+                this.easyui_outJsonByErrorMsg("任务停止失败！" + message);
             }
-
         } catch (Exception e) {
-            e.printStackTrace();
-            logger.error("任务停止失败！" + e.getMessage());
-            this.easyui_outJsonByMsg("任务停止失败！" + e.getMessage());
+            logger.error("任务停止失败：" + e.getMessage());
+            this.easyui_outJsonByErrorMsg("任务停止失败！" + e.getMessage());
+        }
+    }
 
-
-        }	
-		
-	/*	sourceTargetDefService.getSourceTargetDefData(scanTaskId)
-		
-		
-    	apiURL.append("?token="+token+"&systemCode="+client_id);
-    	apiURL.append("&entity=");
-    	try {
-			String param1 = URLEncoder.encode("{\"fullname\":\""+fullname+"\",\"username\":\""+username+"\",\"userId\":\""+userId+"\"}","UTF-8");
-			apiURL.append(param1);
-    	} catch (UnsupportedEncodingException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-    	Map map = new HashMap();
-    	map.put("fullname",fullname);
-    	map.put("username",username);
-    	map.put("userId",userId);
-    	com.alibaba.fastjson.JSONObject json=null;
-		try {
-			json = WebservicePostUtil.sendWebService(apiURL.toString(),map);
-		 	String data = json.getString("data");
-	    	String Success = json.getString("Success");
-	    	clearToken(token);//清除token
-	    	if(null!=Success && "true".equals(Success.trim())){
-	    		logger.info("创建用户成功！");
-	    		return true;	
-	    	}else{
-	    		logger.error("创建用户失败！");
-	    		return false;
-	    	}
-		} catch (Exception e) {
-			e.printStackTrace();
-			clearToken(token);//清除token
-	    	logger.error("创建用户失败！");
-	    	return false;
-	    	
-			
-		}*/
-
-			/* Task task=taskService.selectByPrimaryKey(id);
-			 logger.info(task.getTaskName()+" 停止任务！");
-			 if(null!=task){
-				// TaskMsg msg = TaskManager.stopTask(task);
-				 TaskMsg msg = stoporPauseaTaskRPC(task,"stop");
-				 if(msg.isSuccess()){
-					 this.easyui_outJsonByMsg(msg.getMsg());
-				 }
-				 else{
-					 this.easyui_outJsonByErrorMsg(msg.getMsg());
-				 }
-
-			 }*/
-
+    private boolean isLocalTaskHost(String ip, String localIP) {
+        if (ip == null || ip.trim().length() == 0) {
+            return true;
+        }
+        String host = ip.trim();
+        if ("localhost".equalsIgnoreCase(host) || host.startsWith("127.")) {
+            return true;
+        }
+        return localIP != null && localIP.equals(host);
     }
 
     private TaskMsg stoporPauseaTaskRPC(final Task task, final String flag) {

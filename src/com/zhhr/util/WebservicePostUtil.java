@@ -158,10 +158,31 @@ public class WebservicePostUtil {
         arry.add(j);  
        // System.out.println("任务列表查询!!");  
         String jsonStr = ac.post(arry.toString());
-        System.out.println(jsonStr); 
-        logger.info(">>jsonStr==:"+jsonStr);
-        
-        com.alibaba.fastjson.JSONObject json =  com.alibaba.fastjson.JSONObject.parseObject(jsonStr);
+        logger.info(">>jsonStr==:" + jsonStr);
+
+        if (jsonStr == null || jsonStr.trim().length() == 0) {
+            com.alibaba.fastjson.JSONObject error = new com.alibaba.fastjson.JSONObject();
+            error.put("resultCode", "9999");
+            error.put("message", "调用接口无响应，HTTP状态：" + ac.getStatus());
+            logger.error(error.getString("message"));
+            return error;
+        }
+
+        com.alibaba.fastjson.JSONObject json;
+        try {
+            json = com.alibaba.fastjson.JSONObject.parseObject(jsonStr);
+        } catch (Exception e) {
+            logger.error("解析接口响应失败：" + e.getMessage() + "，响应：" + jsonStr);
+            com.alibaba.fastjson.JSONObject error = new com.alibaba.fastjson.JSONObject();
+            error.put("resultCode", "9999");
+            error.put("message", "接口响应格式错误：" + e.getMessage());
+            return error;
+        }
+        if (json == null) {
+            json = new com.alibaba.fastjson.JSONObject();
+            json.put("resultCode", "9999");
+            json.put("message", "接口响应为空");
+        }
         String access_token =  json.getString("access_token");
         String errcode = json.getString("errcode");
         String msg = json.getString("msg");
@@ -174,10 +195,9 @@ public class WebservicePostUtil {
         System.out.println("uid=:"+uid+"|expires_in=:"+expires_in+"|");
         
         return json;
-     }
-      
-  
-    /** 
+    }
+
+    /**
      * 0.成功 1.执行方法失败 2.协议错误 3.网络错误 
      *  
      * @return the status 

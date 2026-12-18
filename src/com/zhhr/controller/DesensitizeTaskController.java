@@ -85,9 +85,9 @@ public class DesensitizeTaskController extends BaseController{
 				result.add(item);
 			}
 		}
-		this.easyui_outJson(result);
+		this.easyui_outJsonList(result);
 	}
-
+	
 	/**
 	 * 设置脱敏申请的审批人。前端已按"超级用户组"选择，这里做服务端补全与兜底：
 	 * 有 userId 时按 userId 查回姓名；未选择时默认 ADMIN。
@@ -137,10 +137,7 @@ public class DesensitizeTaskController extends BaseController{
 			if("submit".equals(status)){
 				task.setStatus(TaskStatus.SUBMIT.getValue());
 			}
-			//天津公积金：ADMIN 用户创建的任务免审核，直接进入可执行状态（审核通过）
-			if(isAdmin()){
-				task.setStatus(TaskStatus.AUDIT_PASS.getValue());
-			}
+			//新建任务统一为 NEW(1)；提交申请时为 SUBMIT(2)
 			//申请时选定的审批人；未选择时默认 ADMIN
 			applyAuditor(task, auditUserId, auditName);
 			task.setApplyUserId(getLoginUser().getUserId());
@@ -188,6 +185,7 @@ public class DesensitizeTaskController extends BaseController{
 			task.setName("审核任务");
 			task.setFilePath(taskId);
 			task.setStatus(TaskStatus.SUBMIT.getValue());
+			task.setAuditStage(1);// 待审批人
 			
 			task.setApplyUserId(getLoginUser().getUserId());
 			task.setApplyName(getLoginUser().getUserName());
@@ -438,8 +436,8 @@ public class DesensitizeTaskController extends BaseController{
 	}
 	
 	@RequestMapping("update")
-	public void update(HttpServletRequest request,String id,int status){
-		logger.info("id="+id+",status="+status);
+	public void update(HttpServletRequest request,String id,int status,String remark){
+		logger.info("id="+id+",status="+status+",remark="+remark);
 		Map<String, Object> map  = new HashMap<String, Object>();
 		DesensitizeTask task = desensitizeTaskServiceImpl.getTaskById(id);
 		if(task==null){
@@ -451,7 +449,9 @@ public class DesensitizeTaskController extends BaseController{
 		String userName = user.getUserName();
 		String userId = user.getUserId();
 		if(status==2){
-			if(!"普通用户".equals(usersGroup.getUserGroupName())){
+			// 普通用户、超级用户组均可提交申请（新建状态）
+			boolean canSubmit = "普通用户".equals(usersGroup.getUserGroupName()) || isAdmin();
+			if(!canSubmit){
 				this.easyui_outJsonByErrorMsg("当前用户无此操作权限。");
 				return;
 			}
@@ -539,14 +539,115 @@ public class DesensitizeTaskController extends BaseController{
 			
 		}
 		
+		// 提交申请、审核驳回时把备注写入任务表 AUDIT_REMARK（不依赖授权记录是否存在）
+		if((status==2 || status==3) && !StringUtils.isEmpty(remark)){
+			task.setAuditRemark(remark.trim());
+		}
+
 		desensitizeTaskServiceImpl.editTask(task);
 		//-------------------------
-		
-		
+
 		map.put("flag", true);
 		this.easyui_outJsonByMsg("操作成功。");
 	}
-	
+
+	/**
+	 * 任务中心审批信息查询（按任务中心ID）
+	 */
+	@RequestMapping("getAuditFlowInfo")
+	public void getAuditFlowInfo(String taskId){
+		DesensitizeTask query = new DesensitizeTask();
+		query.setFilePath(taskId);
+		List<DesensitizeTask> list = desensitizeTaskServiceImpl.getTaskListByTask(query);
+		if(list == null || list.isEmpty()){
+			this.easyui_outJsonByErrorMsg("该任务尚未提交审批申请。");
+			return;
+		}
+		this.easyui_outJson(list.get(0));
+	}
+
+	/**
+	 * 任务中心二次审批流转
+	 * action: 1=审批人通过 2=审批人驳回 3=操作用户通过 4=操作用户驳回
+	 * auditStage: 0未提交 1待审批人 2待操作用户 3可执行 4驳回
+	 */
+	@RequestMapping("auditFlow")
+	public void auditFlow(String taskId, int action, String remark){
+		logger.info("auditFlow taskId="+taskId+",action="+action);
+		// 任务中心ID -> 脱敏审批任务（FILE_PATH 关联）
+		DesensitizeTask query = new DesensitizeTask();
+		query.setFilePath(taskId);
+		List<DesensitizeTask> list = desensitizeTaskServiceImpl.getTaskListByTask(query);
+		if(list == null || list.isEmpty()){
+			this.easyui_outJsonByErrorMsg("该任务尚未提交审批申请。");
+			return;
+		}
+		DesensitizeTask task = list.get(0);
+		Users user = getLoginUser();
+		UsersGroup group = getUsersGroup();
+		String groupName = group == null ? "" : group.getUserGroupName();
+		int stage = task.getAuditStage() == null ? 0 : task.getAuditStage();
+
+		// 权限与阶段校验
+		if(action == 1 || action == 2){// 审批人
+			boolean canAudit = isAdmin() || groupName.contains("审核");
+			if(!canAudit){
+				this.easyui_outJsonByErrorMsg("当前用户无审批人权限。");
+				return;
+			}
+			if(stage != 1){
+				this.easyui_outJsonByErrorMsg("当前任务不在待审批人阶段。");
+				return;
+			}
+		} else if(action == 3 || action == 4){// 操作用户
+			boolean canOp = isAdmin() || groupName.contains("操作");
+			if(!canOp){
+				this.easyui_outJsonByErrorMsg("当前用户无操作用户权限。");
+				return;
+			}
+			if(stage != 2){
+				this.easyui_outJsonByErrorMsg("当前任务不在待操作用户阶段。");
+				return;
+			}
+		} else {
+			this.easyui_outJsonByErrorMsg("非法审批操作。");
+			return;
+		}
+
+		if((action == 2 || action == 4) && StringUtils.isEmpty(remark)){
+			this.easyui_outJsonByErrorMsg("驳回必须填写备注信息。");
+			return;
+		}
+
+		// 阶段推进
+		if(action == 1){// 审批人通过 -> 待操作用户
+			task.setAuditStage(2);
+			task.setAuditUserId(user.getUserId());
+			task.setAuditName(user.getUserName());
+		} else if(action == 2){// 审批人驳回
+			task.setAuditStage(4);
+			task.setStatus(TaskStatus.AUDIT_NOT_PASS.getValue());
+			task.setAuditUserId(user.getUserId());
+			task.setAuditName(user.getUserName());
+		} else if(action == 3){// 操作用户通过 -> 可执行
+			task.setAuditStage(3);
+			task.setStatus(TaskStatus.AUDIT_PASS.getValue());
+			task.setOpId(user.getUserId());
+			task.setOpName(user.getUserName());
+		} else {// 操作用户驳回
+			task.setAuditStage(4);
+			task.setStatus(TaskStatus.AUDIT_NOT_PASS.getValue());
+			task.setOpId(user.getUserId());
+			task.setOpName(user.getUserName());
+		}
+		if(!StringUtils.isEmpty(remark)){
+			task.setAuditRemark(remark.trim());
+		}
+		task.setLastUpdateDt(new Date());
+		desensitizeTaskServiceImpl.editTask(task);
+		this.easyui_outJsonByMsg("操作成功。");
+	}
+
 	public static void main(String[] args) {
 		String str = "C:\\Program Files\\Apache Software Foundation\\Tomcat 6.0\\webapps\\sm\\2017\\4\\24";
 	}

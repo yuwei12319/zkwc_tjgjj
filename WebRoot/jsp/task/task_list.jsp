@@ -439,7 +439,12 @@ request.setAttribute("colMap",colMap);
         	{field:'timeDiffent',title:'执行时长',width:'7%',hidden:<c:if test="${not empty colMap['timeDiffent']}">''</c:if><c:if test="${null eq colMap['timeDiffent']}">'true'</c:if>,sortable:true,align:'center',formatter:function(value,row,index){return timeformation(value)}},
         	{field:'status',title:'任务状态',width:'7%',hidden:<c:if test="${not empty colMap['status']}">''</c:if><c:if test="${null eq colMap['status']}">'true'</c:if>,formatter:function(value,row,index)
         		{return '<a style="cursor:pointer;" onclick=lookStatus(\''+row.id+'\')>'+taskStatusMap.get(value)+'</a>';},sortable:true,sorter:strSort},
-        	{field:'shenheStatus',title:'审核状态',width:'7%',hidden:<c:if test="${not empty colMap['shenheStatus']}">''</c:if><c:if test="${null eq colMap['shenheStatus']}">'true'</c:if>,sortable:true,align:'center'},
+        	{field:'shenheStatus',title:'审批状态',width:'9%',hidden:<c:if test="${not empty colMap['shenheStatus']}">''</c:if><c:if test="${null eq colMap['shenheStatus']}">'true'</c:if>,sortable:true,align:'center',formatter:function(v,row){
+        		if(v=='已申请') return '<span style="color:#e67e22;">待审批人审批</span>';
+        		if(v=='通过') return '<span style="color:#27ae60;">审批通过·可执行</span>';
+        		if(v=='不通过') return '<span style="color:#c0392b;">审批驳回</span>';
+        		return v || '';
+        	}},
         	
         	{field:'taskType',title:'类型',width:'7%',hidden:<c:if test="${not empty colMap['taskType']}">''</c:if><c:if test="${null eq colMap['taskType']}">'true'</c:if>,sortable:true,formatter:function(value,row,index){
         			if(value=='DB_STRUCTRUE_MIGRATE'){
@@ -455,18 +460,21 @@ request.setAttribute("colMap",colMap);
         		        var sourceType = row.sourceType;
         		        var targetType = row.targetType;
         		     //   alert("S=:"+sourceType+"|T=:"+targetType);
-        		       if(userGroupName=='审核用户'){// || userGroupName=='脱敏复核组'
-        		        var operation ="<a style='cursor:pointer;' onclick=auditStatusEdit(\'"+row.id+"\',3)>不通过</a>&nbsp;&nbsp;&nbsp;&nbsp;";
- 						operation+="<a style='cursor:pointer;' onclick=auditStatusEdit(\'"+row.id+"\',4)>通过</a>&nbsp;&nbsp;";
+		       // 二次审批：审批人(审核组/超管)与操作用户(操作组)按阶段审批；审计员只读监督
+		       if(isAuditorGroup() || isSuperGroup()){
+		        var operation ="<a style='cursor:pointer;' onclick=auditFlowDo(\'"+row.id+"\',2)>不通过</a>&nbsp;&nbsp;";
+ 						operation+="<a style='cursor:pointer;' onclick=auditFlowDo(\'"+row.id+"\',1)>通过</a>&nbsp;&nbsp;";
         		           operation+="<a class='iconMiddle' href='javascript:;' title=\"修改\" onclick=modTask(\'"+row.taskType+"\',\'"+row.dataBase+"\')><img src='${pageContext.request.contextPath}/themes/icons/pencil.png' /></a>&nbsp;&nbsp;";
         		      		 operation+='<a href="${pageContext.request.contextPath}/jsp/sys/operation_history.jsp?taskId='+taskId+'&type=task">历史记录</a>&nbsp;&nbsp;'
-        		         	// if(shenheStatus=='通过'){
-        		         	
-        		         //	 }else{
-        		         	  
-        		         //	 }
+        		       }else if(isOperatorGroup()){
+		        var operation ="<a style='cursor:pointer;' onclick=auditFlowDo(\'"+row.id+"\',4)>驳回</a>&nbsp;&nbsp;";
+ 						operation+="<a style='cursor:pointer;' onclick=auditFlowDo(\'"+row.id+"\',3)>审批通过</a>&nbsp;&nbsp;";
+        		      		 operation+='<a href="${pageContext.request.contextPath}/jsp/sys/operation_history.jsp?taskId='+taskId+'&type=task">历史记录</a>&nbsp;&nbsp;'
         		       }else{
-        		      var operation="<a class='iconMiddle' href='javascript:;' title=\"修改\" onclick=modTask(\'"+row.taskType+"\',\'"+row.dataBase+"\')><img src='${pageContext.request.contextPath}/themes/icons/pencil.png' /></a>";
+        		      var operation="";
+        		      if(!isWatchGroup()){
+        		          operation="<a class='iconMiddle' href='javascript:;' title=\"修改\" onclick=modTask(\'"+row.taskType+"\',\'"+row.dataBase+"\')><img src='${pageContext.request.contextPath}/themes/icons/pencil.png' /></a>";
+        		      }
         		       operation+='<a href="${pageContext.request.contextPath}/jsp/sys/operation_history.jsp?taskId='+taskId+'&type=task">历史记录</a>'
         		       }
         		// operation+='&nbsp;&nbsp;&nbsp;&nbsp;<a  target="_blank" href="${pageContext.request.contextPath}/logs/TASK_'+taskId+'.log" >下载日志</a>';
@@ -1023,6 +1031,37 @@ function tuominApplay(){
 		    animate:true
 		});
 	};
+	// ===== 二次审批流程 =====
+	// 角色判断
+	function isAuditorGroup(){ return userGroupName && userGroupName.indexOf('审核') >= 0; }
+	function isOperatorGroup(){ return userGroupName && userGroupName.indexOf('操作') >= 0; }
+	function isSuperGroup(){ return userGroupName && userGroupName.indexOf('超级用户') >= 0; }
+	function isWatchGroup(){ return userGroupName == '审计员'; }
+	// 审批操作:action 1=审批人通过 2=审批人驳回 3=操作用户通过 4=操作用户驳回
+	function auditFlowDo(taskId, action){
+		var doIt = function(remark){
+			$.ajax({
+			  type:'POST',
+			  async:false,
+			  dataType:'json',
+			  data:{taskId:taskId, action:action, remark:remark || ''},
+			  url:'${pageContext.request.contextPath}/desensitize/task/auditFlow.do',
+			  success:function(data){
+				$.messager.alert('提示', data.message, data.success ? 'info' : 'warning');
+				$('#taskList').datagrid('reload');
+			  }
+			});
+		};
+		if(action == 2 || action == 4){
+			$.messager.prompt('驳回申请','请输入驳回备注信息：',function(remark){
+				if(remark == null) return;
+				if(!$.trim(remark)){ $.messager.alert('提示','驳回必须填写备注信息。','warning'); return; }
+				doIt(remark);
+			});
+		} else {
+			$.messager.confirm('提示','确认审批通过？',function(f){ if(f) doIt(''); });
+		}
+	}
 	//审批，通过、不通过
 	function auditStatusEdit(id,status) {
 						$.ajax({

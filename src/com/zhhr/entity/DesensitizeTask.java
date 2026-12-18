@@ -32,6 +32,17 @@ public class DesensitizeTask {
 	private Date creationDt;
 	/**最后更新时间*/
 	private Date lastUpdateDt;
+	/**审核驳回备注*/
+	private String auditRemark;
+	/**审批阶段:0未提交 1待审批人 2待操作用户 3可执行 4驳回*/
+	private Integer auditStage;
+	
+	public Integer getAuditStage() {
+		return auditStage;
+	}
+	public void setAuditStage(Integer auditStage) {
+		this.auditStage = auditStage;
+	}
 	
 	public String getDesensitizeTaskId() {
 		return desensitizeTaskId;
@@ -116,6 +127,12 @@ public class DesensitizeTask {
 	}
 	public void setLastUpdateDt(Date lastUpdateDt) {
 		this.lastUpdateDt = lastUpdateDt;
+	}
+	public String getAuditRemark() {
+		return auditRemark;
+	}
+	public void setAuditRemark(String auditRemark) {
+		this.auditRemark = auditRemark;
 	}
 	
 	

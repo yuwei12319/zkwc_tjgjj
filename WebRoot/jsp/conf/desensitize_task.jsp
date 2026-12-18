@@ -31,7 +31,9 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 				{field:'ck',checkbox:true },
 				{field:'desensitizeTaskId',title:'序号',width:'',align:'center', hidden:true},
 				{field:'applyUserId',width:'',align:'center', hidden:true},
-				{field:'name',title:'任务名',width:'20%',align:'center'},    
+				{field:'name',title:'任务名',width:'20%',align:'center',formatter:function(value,row){
+					return "<a href='javascript:;' tid='"+row.desensitizeTaskId+"' class='handleDetailJs' style='color:#0e6eb8;text-decoration:underline;'>"+(value||'')+"</a>";
+				}},
 				{field:'status',title:'状态',width:'10%',align:'center',formatter:statusOpt},   
 				{field:'applyName',title:'申请人',width:'20%' ,align:'center'},   
 				{field:'auditName',title:'审批人',width:'20%',align:'center'},
@@ -71,31 +73,45 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 			var param = {};
 			param.id = $(this).attr("tid");
 			param.status = $(this).attr("targetStatus");
-			$.ajax({
-				cache : true,
-				data : param,
-				type : "POST",
-				url : "${pageContext.request.contextPath}/desensitize/task/update.do",
-				async : false,
-				dataType : "json",
-				success : function(data) {
-					if (data.success) {
-						//$.messager.alert('提示信息',data.message, 'info');
-						$('#dg').datagrid(
-								'reload');
-					} else {
-						$.messager
-								.alert(
-										'提示信息',
-										data.message,
-										'warning');
+			var doAudit = function(remark){
+				param.remark = remark || '';
+				$.ajax({
+					cache : true,
+					data : param,
+					type : "POST",
+					url : "${pageContext.request.contextPath}/desensitize/task/update.do",
+					async : false,
+					dataType : "json",
+					success : function(data) {
+						if (data.success) {
+							$('#dg').datagrid('reload');
+						} else {
+							$.messager.alert('提示信息', data.message, 'warning');
+						}
 					}
-				}
-			});
+				});
+			};
+			// 提交申请、驳回均需填写备注信息
+			if (param.status == 2 || param.status == 3) {
+				var tip = param.status == 2 ? '提交申请' : '驳回申请';
+				$.messager.prompt(tip, '请输入备注信息：', function(remark){
+					if (remark == null) return; // 取消
+					if (!$.trim(remark)) {
+						$.messager.alert('提示信息', '必须填写备注信息。', 'warning');
+						return;
+					}
+					doAudit(remark);
+				});
+			} else {
+				doAudit('');
+			}
 		});
 		
 		$("body").on("click","a.handleEditJs",function(){
 			editHandler($(this).attr("tid"));
+		});
+		$("body").on("click","a.handleDetailJs",function(){
+			detailHandler($(this).attr("tid"));
 		});
 		$("body").on("click","a.handleDelJs",function(){
 			delTask($(this).attr("tid"));
@@ -111,8 +127,8 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 	});
 
 	function loadCombox(){
-    	$('#statusForm').combobox('loadData',[{code:'',value:'全部'},{code:'1',value:'新建'},{code:'2',value:'已申请'}
-    	,{code:'3',value:'驳回申请'},{code:'4',value:'审核通过'},{code:'5',value:'已处理'},{code:'6',value:'已完成'}]);
+    	$('#statusForm').combobox('loadData',[{code:'',value:'全部'},{code:'1',value:'新建'},{code:'2',value:'已经提交'}
+    	,{code:'3',value:'审核未通过'},{code:'4',value:'审核通过'},{code:'5',value:'已处理'},{code:'6',value:'已完成'}]);
 	}
 
 	//审批人下拉数据：超级用户组下的用户，默认 ADMIN
@@ -181,6 +197,75 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 	
 	
 
+		/*日期字段兼容 json-lib 序列化格式*/
+		function fmtDt(v) {
+			if (!v) return '';
+			if (typeof v == 'number') return new Date(v).toLocaleString();
+			if (typeof v == 'object' && v.time) return new Date(v.time).toLocaleString();
+			return v;
+		}
+
+		/*查看详情*/
+		function detailHandler(taskId) {
+			$('#detailWin').window({
+				width: 620,
+				height: 560,
+				title: '任务详情',
+				inline: true,
+				shadow: true,
+				modal: true,
+				constrain: true,
+				collapsible: false,
+				minimizable: false,
+				maximizable: false
+			});
+			// 重置详情字段
+			$('#d_name').text('');
+			$('#d_description').text('');
+			$('#d_authSource').empty();
+			$('#d_authTarget').empty();
+			$.ajax({
+				type: 'get',
+				url: '${pageContext.request.contextPath}/desensitize/task/getTaskById.do',
+				data: {taskId: taskId},
+				dataType: 'json',
+				success: function(data) {
+					if (!data) return;
+					$('#d_name').text(data.name || '');
+					// 备注信息：展示驳回时填写的审核备注
+					$('#d_description').text(data.auditRemark || '');
+					$('#d_detailTaskId').val(data.desensitizeTaskId);
+					// 已授权的源/目标：授权表 attribute1 存的是任务ID，必须按 taskId 查询
+					var detailTaskId = data.desensitizeTaskId || taskId;
+					if (detailTaskId) {
+						$.ajax({
+							type: 'get',
+							url: '${pageContext.request.contextPath}/sys/applySourceUser/getDataBaseNameAndId.do',
+							data: {userId: detailTaskId},
+							dataType: 'json',
+							success: function(auth) {
+								if (!auth) return;
+								var sHtml = '', tHtml = '';
+								$.each(auth.authSourceIdAndName || [], function(i, o) {
+									sHtml += '<option value="' + o.code + '">' + o.value + '</option>';
+								});
+								$.each(auth.authTargeteIdAndName || [], function(i, o) {
+									tHtml += '<option value="' + o.code + '">' + o.value + '</option>';
+								});
+								$('#d_authSource').html(sHtml);
+								$('#d_authTarget').html(tHtml);
+							}
+						});
+					}
+				}
+			});
+			$("#detailWin").css("visibility", "visible");
+			$('#detailWin').show();
+			$('#detailWin').window('open');
+			$('#detailWin').window('center');
+		}
+
+		/*详情内审核：3=驳回 4=通过*/
 		/*修改申请*/
 		function editHandler(taskId) {
 			$('#parentWin').window({
@@ -311,9 +396,9 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 			if (row.status == 1) {
 				html = "新建";
 			} else if (row.status == 2) {
-				html = "已申请";
+				html = "已经提交";
 			} else if (row.status == 3) {
-				html = "驳回申请";
+				html = "审核未通过";
 			} else if (row.status == 4) {
 				html = "审核通过";
 			} else if (row.status == 5) {
@@ -324,8 +409,22 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 			return html;
 		}
 		var usersGroupName = '${usersGroup.userGroupName}';
+		//超级用户组：可查看详情并审核通过/驳回
+		function isSuperUser(){
+			return usersGroupName && usersGroupName.indexOf('超级用户') >= 0;
+		}
 		function handleOpt(value, row, index) {
 			var html = "";
+			// 详情已改为点击任务名打开；操作列不再显示详情链接
+			if (isSuperUser()) {//超级用户组：新建状态可提交申请；审核入口常显（后端校验状态）
+				if (row.status == 1) {
+					html = html + "<a href='javascript:;' tid='"+row.desensitizeTaskId+"' targetStatus='2' class='handleJs'>提交申请</a>";
+					html = html + "&nbsp;";
+				}
+				html = html + "<a href='javascript:;' tid='"+row.desensitizeTaskId+"' targetStatus='3' class='handleJs'>驳回申请</a>";
+				html = html + "&nbsp;"
+						+ "<a href='javascript:;' tid='"+row.desensitizeTaskId+"' targetStatus='4' class='handleJs'>审核通过</a>";
+			}
 			//以下，只有非普通用户才有权限操作
 			if (usersGroupName == "普通用户") {//审核人员
 				if (row.status == 1 || row.status == 3) {//如果是新建或者被驳回的，可以删除，可以修改
@@ -507,6 +606,27 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 						plain="true" onclick="addHandler()">新增</a>
 					<a href="#" class="easyui-linkbutton" iconCls="icon-cancel"
 						plain="true" onclick="deleteHandler()">删除</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- 任务详情 -->
+		<div id="detailWin" style="display: none;">
+			<input type="hidden" id="d_detailTaskId" />
+			<div class="tmcpLayout">
+				<div class="parametersSet clearfix">
+					<dl class="clearfix parameterDl" style="float:none;clear:both;margin-bottom:8px;"><dt>任务名称:</dt><dd id="d_name"></dd></dl>
+					<dl class="clearfix parameterDl" style="float:none;clear:both;margin-bottom:8px;"><dt>备注信息:</dt><dd id="d_description" style="word-break:break-all;"></dd></dl>
+				</div>
+				<div style="display:flex;gap:20px;padding:10px 20px;">
+					<div style="flex:1;">
+						<div style="font-weight:bold;margin-bottom:4px;">已授权的源</div>
+						<select id="d_authSource" class="choseSelect" multiple size="6" style="width:100%;"></select>
+					</div>
+					<div style="flex:1;">
+						<div style="font-weight:bold;margin-bottom:4px;">已授权的目标</div>
+						<select id="d_authTarget" class="choseSelect" multiple size="6" style="width:100%;"></select>
+					 </div>
 				</div>
 			</div>
 		</div>

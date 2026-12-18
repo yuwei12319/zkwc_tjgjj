@@ -17,6 +17,8 @@
 		<result column="OP_ID" property="opId" />
 		<result column="CREATION_DT" property="creationDt" />
 		<result column="LAST_UPDATE_DT" property="lastUpdateDt" />
+		<result column="AUDIT_REMARK" property="auditRemark" />
+		<result column="AUDIT_STAGE" property="auditStage" />
 	</resultMap>
 	
 	
@@ -72,7 +74,8 @@
 			OP_NAME,
 			OP_ID,
 			CREATION_DT,
-			LAST_UPDATE_DT
+			LAST_UPDATE_DT,
+			AUDIT_STAGE
 		)VALUES(
 			#{desensitizeTaskId},
 			#{name},
@@ -87,7 +90,8 @@
 			#{opName},
 			#{opId},
 			#{creationDt},
-			#{lastUpdateDt}
+			#{lastUpdateDt},
+			#{auditStage}
 		)
 	</insert>
 	
@@ -128,7 +132,13 @@
 					t.OP_ID = #{opId},
 				</if>
 				<if test="lastUpdateDt!=null">
-					t.LAST_UPDATE_DT = #{lastUpdateDt}
+					t.LAST_UPDATE_DT = #{lastUpdateDt},
+				</if>
+				<if test="auditRemark!=null">
+					t.AUDIT_REMARK = #{auditRemark},
+				</if>
+				<if test="auditStage!=null">
+					t.AUDIT_STAGE = #{auditStage}
 				</if>
 			</set>
 			where t.DESENSITIZE_TASK_ID = #{desensitizeTaskId}
