@@ -347,7 +347,42 @@ function testLink(){
 	function searchSource(value){ 
 		var name = value;
         $('#dataBaseSourceGrid').datagrid({ url:'${pageContext.request.contextPath}/data/hdst/getSourceDbPage.do?name='+name});
-    } 
+    }
+
+	/*同步：从外部系统拉取数据源清单，增量更新（不删除本地数据源）*/
+	function syncSource(){
+		$.messager.confirm('同步确认', '将从外部系统拉取数据源清单并按“名称+IP+数据库类型”增量同步：<br>已存在的更新连接信息，不存在的自动新增，本地不会被删除。<br><br>是否继续？', function(r){
+			if(!r){ return; }
+			$.messager.progress({title:'请稍候', text:'正在同步数据源...'});
+			$.ajax({
+				type: 'POST',
+				url: '${pageContext.request.contextPath}/data/hdst/syncSource.do',
+				dataType: 'json',
+				cache: false,
+				async: true,
+				success: function(data){
+					$.messager.progress('close');
+					var msg = data.message || '同步完成';
+					if(data.success){
+						var details = data.details || [];
+						var detailHtml = '';
+						if(details.length > 0){
+							detailHtml = '<div style="max-height:220px;overflow:auto;margin-top:10px;font-size:12px;line-height:18px;">'
+								+ details.join('<br>') + '</div>';
+						}
+						$.messager.alert('同步结果', msg + detailHtml, 'info');
+						$('#dataBaseSourceGrid').datagrid('reload');
+					}else{
+						$.messager.alert('同步失败', msg, 'error');
+					}
+				},
+				error: function(){
+					$.messager.progress('close');
+					$.messager.alert('同步失败', '调用同步接口失败，请检查网络或联系管理员', 'error');
+				}
+			});
+		});
+	}
 	
 	/*授权用户图标*/
 	function usericon(value, row, index){
@@ -424,6 +459,7 @@ function testLink(){
 				<div id="tb" style="padding:5px;height:auto;display:none;">
 					<div style="margin-bottom:5px">
 						<a id="addSource" class="easyui-linkbutton" iconCls="icon-add" plain="true">新增</a>
+						<a id="syncSource" class="easyui-linkbutton" iconCls="icon-reload" plain="true" onclick="syncSource()">同步</a>
 					</div>
 					<div class="searchBox1">
 						<input class="easyui-searchbox" data-options="searcher:searchSource" >

@@ -50,8 +50,8 @@
 
 		})
 		function operate(value, row, index) {
-			//class="operate-icon icon-cancel"
-		   return '<a href="javascript:void(0)" title="用户授权" onclick="goToAuthOne(\''+row.userId+'\',\''+row.userLogin+'\')" class="operate-icon icon-auth"></a>';
+		   return '<a href="javascript:void(0)" title="修改用户/密码" onclick="goToEditUser(\''+row.userId+'\')" class="operate-icon icon-edit"></a>'
+		        + '<a href="javascript:void(0)" title="用户授权" onclick="goToAuthOne(\''+row.userId+'\',\''+row.userLogin+'\')" class="operate-icon icon-auth"></a>';
 		}
 	</script>
 </head>
@@ -60,10 +60,10 @@
 		<div id="dg"  style="height: 100%; width: 100%;" 	data-options="rownumbers:true,autoRowHeight:false,pagination:true,pageSize:10,scrollbarSize:0"></div>
 		<div id="tb" class="clearfix" style="padding:5px;height:auto;display:none;">
 			<div style="margin-bottom:5px">
-				<!--<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-add" plain="true" onclick="addUserW()">增加</a>
-				
+				<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-add" plain="true" onclick="addUserW()">增加</a>
+
 				<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-cancel" plain="true" onclick="delUserW()">删除</a>
-				 -->
+
 				<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-auth" plain="true" onclick="copyAuthW()">复制授权</a>
 			</div>
 			<div class="searchBoxW">
@@ -286,6 +286,13 @@
 
 			$('#userGroupSelect').empty();
 			     $('#userAddForm').form('reset');
+			     //新增用户：恢复 name（上次编辑留空提交可能移除）、密码必填且可编辑
+			     $("input[type='password']").eq(0).attr("name","userPassword");
+			     $("input[type='password']").eq(1).attr("name","pwdconfig");
+			     $("input[name='userPassword']").validatebox({required:true});
+			     $("input[name='pwdconfig']").validatebox({required:true});
+			     $("input[name='userPassword']").prop("disabled",false);
+			     $("input[name='pwdconfig']").prop("disabled",false);
 			     $('#parent_submit_mode').val("add");
 			     $('#no').attr('checked',true);
 			     $('#userAdd').window({ title:'新增用户'});
@@ -480,6 +487,9 @@
 		}
 		//进入编辑用户回显数据
 		function goToEditUser(userId){
+			  //恢复可能被上次留空提交移除的 name，保证后续提交正常
+			  $("input[type='password']").eq(0).attr("name","userPassword");
+			  $("input[type='password']").eq(1).attr("name","pwdconfig");
 			  $('#userGroupSelect').empty();
 			  $('textarea[name="description"]').val("");
 			  var selectedGroupId ="";
@@ -494,10 +504,11 @@
 
 					 $("input[name='userLogin']").val(data.userLogin);
 					 $("input[name='userLogin']").attr("readonly","readonly");
-					 //$("input[name='userLogin']").css('background-color','#BFEFFF');
-					 $("input[name='userPassword']").val(data.userPassword);
-					 //$("input[name='userPassword']").attr("readonly","readonly");
+					 //不回显密码（库里为密文）：留空表示不修改密码，填写才更新
+					 $("input[name='userPassword']").val("");
+					 $("input[name='userPassword']").validatebox({required:false});
 					 $("input[name='pwdconfig']").val("");
+					 $("input[name='pwdconfig']").validatebox({required:false});
 					 $("input[name='userName']").val(data.userName);
 					 $("input[name='userEmail']").val(data.userEmail);
 					 $("input[name='customerName']").val(data.customerName);
@@ -551,10 +562,17 @@
 	        if(b!=pwd){
 	        	$.messager.alert("提示","密码与确认密码不一致","info");
 	        	return;
-	        }else{
-			$('#changeUserLogin').val(ulg);
-			$('#changeUserPassword').val(pwd);
 	        }
+	        //编辑模式且密码留空：不提交密码字段（留空=不修改密码）
+	        if("update"==parent_submit_mode && pwd==""){
+	        	$("input[name='userPassword']").removeAttr("name");
+	        	$("input[name='pwdconfig']").removeAttr("name");
+	        }else{
+	        	$("input[name='userPassword']").attr("name","userPassword");
+	        	$("input[name='pwdconfig']").attr("name","pwdconfig");
+	        }
+	        $('#changeUserLogin').val(ulg);
+	        $('#changeUserPassword').val(pwd);
 	        var url="";
 	        if("add"==parent_submit_mode){
 	           url="${pageContext.request.contextPath}/sys/users/addUser.do";

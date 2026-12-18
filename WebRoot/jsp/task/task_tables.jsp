@@ -321,8 +321,9 @@
 		}
 	//170622选择字段显示end
 
-	$(function(){	
+	$(function(){
 		//alert(db2dpfMaskWay);
+		loadRowStat();
 		var hiddenID = $("#taskId").val();
 		var dataBase = $("#dataBase").val();
 		var url;
@@ -413,6 +414,10 @@
 								}},    
 				{field:'sourceCount',title:'源行数',width:'6%',hidden:<c:if test="${not empty tablecolMap['sourceCount']}">''</c:if><c:if test="${null eq tablecolMap['sourceCount']}">'true'</c:if>,sortable:true,align:'center'},
 				{field:'targetCount',title:'目标行数',width:'7%',hidden:<c:if test="${not empty tablecolMap['targetCount']}">''</c:if><c:if test="${null eq tablecolMap['targetCount']}">'true'</c:if>,sortable:true,align:'center'},
+				{field:'shouldCount',title:'应脱行数',width:'6%',sortable:true,align:'center'},
+				{field:'maskedCount',title:'已脱行数',width:'6%',sortable:true,align:'center'},
+				{field:'failedCount',title:'失败行数',width:'6%',sortable:true,align:'center',
+					formatter:function(value,row,index){return value>0?'<font color="#ff0000">'+value+'</font>':value;}},
 				
 				
 				{field:'partitionTable',title:'分区表',width:'4%',sortable:true,hidden:<c:if test="${not empty tablecolMap['partitionTable']}">''</c:if><c:if test="${null eq tablecolMap['partitionTable']}">'true'</c:if>,
@@ -960,9 +965,31 @@
 		    var tr = $(target).closest('tr.datagrid-row');
 		    return parseInt(tr.attr('datagrid-row-index'));
 		}
-		function reload(){
+	    function reload(){
 		   $('#taskList').datagrid('reload');
+		   loadRowStat();
 	    }
+	    //加载整个任务的应脱/已脱/失败行数合计
+	    function loadRowStat(){
+			var taskId = $("#taskId").val();
+			$.ajax({
+				type:"POST",
+				url:"${pageContext.request.contextPath}/table/task/getTaskRowStat.do?taskId="+taskId,
+				dataType:"json",
+				success:function(data){
+					if(data && data.success){
+						$("#shouldCountTotal").text(data.shouldCount);
+						$("#maskedCountTotal").text(data.maskedCount);
+						$("#failedCountTotal").text(data.failedCount);
+					}
+				}
+			});
+		}
+		//一键导出任务详情报告
+		function exportTaskDetailReport(){
+			var taskId = $("#taskId").val();
+			window.location.href = "${pageContext.request.contextPath}/table/task/exportTaskDetailReport.do?taskId="+taskId;
+		}
 	    function back(){
 	       self.location='task_list.jsp'; 
 	    }
@@ -1209,6 +1236,12 @@
 			<div class="comeBackFr">
 				<a  href="./task_list.jsp">返回</a>
 			</div>
+			<div id="rowStatBar" style="margin:4px 8px;padding:6px 10px;background:#f4f8fb;border:1px solid #cfe3f5;">
+				<span>应脱行数合计：<b id="shouldCountTotal">-</b></span>
+				<span style="margin-left:18px;">已脱行数合计：<b id="maskedCountTotal">-</b></span>
+				<span style="margin-left:18px;">失败行数合计：<b id="failedCountTotal" style="color:#ff0000;">-</b></span>
+				<span style="margin-left:18px;color:#666;">失败行数仅统计状态为“失败”的表任务，按源表与目标表行数差计算。</span>
+			</div>
 			<div id="editModuleWrap">
 				<div id="editModule"></div>
 				<div class="submitButton">
@@ -1316,6 +1349,7 @@
 				<c:if test="${ userGroupName!='脱敏复核组'}">
 				<div style="margin-bottom:5px">
 				    <a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-reload" plain="true"  onclick="reload()">刷新</a>
+				    <a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-enter" plain="true" onclick="exportTaskDetailReport();">一键导出任务详情报告</a>
 				    <%--<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-enter" plain="true" onclick="exportDT();">导出数据校验模版</a>
 				    --%><a href="javascript:void(0);" id="prement" class="easyui-linkbutton" iconCls="icon-redo" plain="true"  onclick="taskPrepareW()">预处理</a>
 				    <!--<a href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-undo"   plain="true"  onclick="back();">返回</a>-->

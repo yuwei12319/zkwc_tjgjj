@@ -105,14 +105,40 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 			$(this).closest("dl").remove();
 		});
 		//加载下拉框数据
-		loadCombox();  
+		loadCombox();
+		//加载审批人下拉（超级用户组用户）
+		loadAuditorCombox();
 	});
 
 	function loadCombox(){
     	$('#statusForm').combobox('loadData',[{code:'',value:'全部'},{code:'1',value:'新建'},{code:'2',value:'已申请'}
     	,{code:'3',value:'驳回申请'},{code:'4',value:'审核通过'},{code:'5',value:'已处理'},{code:'6',value:'已完成'}]);
 	}
-	
+
+	//审批人下拉数据：超级用户组下的用户，默认 ADMIN
+	var auditorData = [];
+	function loadAuditorCombox(){
+		$.ajax({
+			type:'get',
+			url:'${pageContext.request.contextPath}/desensitize/task/getAuditorList.do',
+			dataType:'json',
+			async:false,
+			success:function(data){
+				auditorData = data || [];
+				$('#auditUserId').combobox('loadData', auditorData);
+			}
+		});
+	}
+	//从已加载的审批人数据中找出 ADMIN 对应的项
+	function defaultAuditor(){
+		for (var i = 0; i < auditorData.length; i++) {
+			if (auditorData[i].userLogin == 'ADMIN') {
+				return auditorData[i];
+			}
+		}
+		return auditorData.length > 0 ? auditorData[0] : null;
+	}
+
 	function addHandler() {
 		$('#parentWin').window({
 			width : 740,
@@ -128,6 +154,12 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 		});
 		$('#parentForm').form('reset');
 		$('#parent_submit_mode').val("add");
+		//默认审批人 ADMIN（超级用户组）
+		var def = defaultAuditor();
+		if (def) {
+			$('#auditUserId').combobox('setValue', def.userId);
+			$('#auditName').val(def.userName);
+		}
 		$('#parentWin').show();
 		$('#parentWin').window('open');
 		$('#parentWin').window('center');
@@ -182,6 +214,16 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 		function loadsucc(data) {
 			$("#tid").val(data.desensitizeTaskId);
 			$("#taskName").val(data.name);
+			if (data.auditUserId) {
+				$('#auditUserId').combobox('setValue', data.auditUserId);
+				$('#auditName').val(data.auditName || '');
+			} else {
+				var def = defaultAuditor();
+				if (def) {
+					$('#auditUserId').combobox('setValue', def.userId);
+					$('#auditName').val(def.userName);
+				}
+			}
 		}
 		
 		function delTask(ids){
@@ -491,6 +533,18 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 								<input class="easyui-validatebox" id="taskName" type="text"
 									name="taskName"
 									data-options="required:true,validType:['name','maxLength']">
+								<span class="inputRequired">*</span>
+							</dd>
+						</dl>
+						<dl class="clearfix parameterDl">
+							<dt>
+								审批人:
+							</dt>
+							<dd>
+								<input class="easyui-combobox" id="auditUserId" name="auditUserId"
+									style="width: 200px;"
+									data-options="valueField:'userId',textField:'userName',editable:false,onSelect:function(row){$('#auditName').val(row.userName);}" />
+								<input type="hidden" id="auditName" name="auditName" />
 								<span class="inputRequired">*</span>
 							</dd>
 						</dl>

@@ -858,21 +858,13 @@ System.out.println("|"+frontStr+"|"+endStr);
 				url : '<%=basePath%>sys/users/bjLogout.do',
 				dataType:'text',
 				success : function() {
-				//	alert(1);
-
-					window.opener = null;
-					window.open('','_self');
-					window.close();
-
-
-				//var date = new Date();
-				//date.setTime(date.getTime()-10000);
-				//document.cookie ="cookiename" + = "=v;expire="+date.toGMTString()+";path=/";
-
-				clearAllCookie();
-
-				//window.location.href="about:blank";
-				//window.close();
+					clearAllCookie();
+					window.location.href = '<%=basePath%>login.jsp';
+				},
+				error : function() {
+					// 后端清理失败时仍跳转登录页，由 login.jsp 的会话校验决定是否转发
+					clearAllCookie();
+					window.location.href = '<%=basePath%>login.jsp';
 				}
 			});
 		}
